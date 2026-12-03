@@ -57,6 +57,7 @@ SANCTUARY_MODULES = (
     "tests.sanctuary.test_monthly_scheduling",
     "tests.sanctuary.test_monthly",
     "tests.sanctuary.test_monthly_deposit",
+    "tests.sanctuary.test_global_en",
     "tests.sanctuary.test_monthly_reminder",
     "tests.sanctuary.test_captured_sanctuary",
 )

@@ -29080,6 +29080,41 @@
           "reason": "月塔调试开关、原图采集、重试去重与失败隔离"
         }
       ]
+    },
+    {
+      "source": "tests/sanctuary/test_global_en.py",
+      "business": "圣域英文客户端",
+      "status": "已纳入",
+      "reason": "国际服英文客户端的圣域页面、精灵之森领取图标和倒计时识别回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.sanctuary.test_global_en.GlobalEnSanctuaryTests.test_sanctuary_page_check",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文圣域标题模板只匹配圣域页面"
+        },
+        {
+          "id": "tests.sanctuary.test_global_en.GlobalEnSanctuaryTests.test_forest_page_and_three_claimable_rewards",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文精灵之森三个可领取行及其分类"
+        },
+        {
+          "id": "tests.sanctuary.test_global_en.GlobalEnSanctuaryTests.test_duration_ocr_misread_separators",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文识别把冒号读成点或逗号时仍能解析倒计时"
+        }
+      ]
     }
   ]
 }

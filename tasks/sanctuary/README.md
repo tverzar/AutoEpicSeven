@@ -41,3 +41,10 @@
 当前仅支持中文游戏界面，国服和国际服中文共用素材。用户提供的5张顺序图用于实际页面、数量与价格识别；来源服务器尚待确认，样本清单如实标记为 unconfirmed（来源待确认），两服检查只验证共用素材分派，不表示已完成两服实机验证。截图缺少奖励关闭后的商店画面，因此扣款确认和连续多批流程使用明确的模拟观察测试，不称为完整实机录像回放。
 
 实现放在 buy_penguins.py（企鹅购买），入口在 buy_penguins_tool.py（手动工具入口）。正式回归通过统一入口的 buy_penguins（企鹅购买测试集）运行，也随 sanctuary（圣域测试集）和默认全集执行；覆盖低余额、报价变化、数量不足、识别失败、重复确认、扣费延迟和网络遮挡。调度开关固定关闭，本工具不会定时消费红叶。
+
+## English client (`global_en`)
+
+Set `Emulator.GameLanguage` to `en` (OVERSEA-Play) to use the `assets/global_en` templates.
+Verified on the English client: entering the Sanctuary, daily Forest of Souls (claim rewards,
+timer OCR, next-run scheduling) and the Heart of Orbis page/OCR checks. Penguin purchases stay
+Chinese-only and the monthly flow has only been checked offline for page and number recognition.
