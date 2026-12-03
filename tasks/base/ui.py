@@ -1,3 +1,4 @@
+import re
 import cv2
 
 import module.config.server as server_
@@ -615,9 +616,11 @@ class UI(ResourceBarMixin, MainPage):
                 ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
             )):
                 return False
-            appear = OcrWhiteLetterOnComplexBackground(
+            text = OcrWhiteLetterOnComplexBackground(
                 OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart',
-            ).ocr_single_line(self.device.image) == '轻触画面开始'
+            ).ocr_single_line(self.device.image)
+            # Chinese clients read the phrase directly; the English client says "Tap to Start".
+            appear = text == '轻触画面开始' or re.sub(r'[^a-z]', '', text.lower()) == 'taptostart'
             if appear:
                 # The old transparent icon no longer locates this action. Do not
                 # inherit its last match offset when clicking the safe title area.

@@ -212,7 +212,13 @@ MAIN_GOTO_SECRET_SHOP = ButtonWrapper(
             button=(25, 278, 38, 292),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_GOTO_SECRET_SHOP.png',
+        area=(10, 334, 102, 361),
+        search=(0, 314, 122, 381),
+        color=(92, 90, 94),
+        button=(10, 334, 102, 361),
+    ),
 )
 MAIN_GOTO_SIDE_STORY = ButtonWrapper(
     name='MAIN_GOTO_SIDE_STORY',
