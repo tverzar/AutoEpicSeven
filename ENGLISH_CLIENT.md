@@ -13,6 +13,8 @@ that has no English template (icons without text work as-is; Chinese text never 
 | SanctuaryMonthly | works | 40 purifications, level/tier/balance OCR |
 | Mail | works | sorting, receive, `6d left` parsing; link-mails not seen yet |
 | PetsGift | works | uses shared icons |
+| Gacha | partial | Covenant tab and the already-used path work; the free-summon buttons were not on screen (free summon spent) |
+| Store | works | entry, daily free item, 40 energy and arena flags purchases, buy confirm |
 | Pets | works | free adoption, result banner, already-used path |
 | Arena (NPC) | works | challenge, battle, result confirm; weekly reward claim not seen yet |
 | Knights | works | donation, request aid, weekly mission; team battle/world boss/shop untested |
@@ -20,8 +22,11 @@ that has no English template (icons without text work as-is; Chinese text never 
 | DataUpdate | works | numeric OCR only |
 | MissionReward | partial | rewards are claimed; the daily mission list is read only for Chinese clients |
 
-Not adapted: Combat on the global server (disabled in code), Gacha, Store, AutomatonTower,
-DimensionalExploration, activities, penguin purchases (Chinese only).
+Not adapted: Combat on the global server (disabled in code), penguin purchases (Chinese only).
+
+Blocked by the test account (Rank 36), not by language: Automaton Tower, Dimensional Exploration, Rift and the Event
+tab are locked, so no screens exist to build templates from. They stay disabled for English in code on purpose. The
+dated event modules (Alencia, Huche shop, Meirin, E7WC, Chun, ...) belong to past Chinese-client events.
 
 ## Adding a template
 
