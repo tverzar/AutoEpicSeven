@@ -106,7 +106,7 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
     def _map_identity(self):
         episode = self._ocr_episode_number()
         chapter_text = self._ocr_episode_chapter_text()
-        chapter = re.match(r'(?:第\s*)?(\d{1,2})(?:\s*章|[.．、\s])', chapter_text)
+        chapter = re.match(r'(?:第\s*|chapter\s*)?(\d{1,2})(?:\s*章|[.．、\s])', chapter_text, re.IGNORECASE)
         selected = parse_stage_index(self._ocr_episode_current_stage_text())
         if episode and chapter:
             return (episode, int(chapter[1])), selected
@@ -176,7 +176,7 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             in: opened main/side-story list, or its interrupted story/battle
             out: next story list at the node limit, or a state requiring attention
         """
-        if server.lang not in ('cn', 'global_cn'):
+        if server.lang not in ('cn', 'global_cn', 'global_en'):
             logger.info(f'Episode: unsupported asset language {server.lang}')
             return False
         mode = self.config.Episode_Mode

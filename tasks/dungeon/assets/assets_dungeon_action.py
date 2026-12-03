@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 AUTO_COMBAT = ButtonWrapper(
     name='AUTO_COMBAT',
@@ -48,7 +48,13 @@ CHOOSE_TEAM = ButtonWrapper(
             button=(1038, 645, 1128, 669),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/action/CHOOSE_TEAM.png',
+        area=(1018, 645, 1136, 667),
+        search=(998, 625, 1156, 687),
+        color=(94, 117, 100),
+        button=(1018, 645, 1136, 667),
+    ),
 )
 COMBAT_RESULT_CONFIRM = ButtonWrapper(
     name='COMBAT_RESULT_CONFIRM',
