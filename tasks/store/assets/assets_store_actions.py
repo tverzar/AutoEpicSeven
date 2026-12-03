@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 BUY_CONFIRM_MULTI = ButtonWrapper(
     name='BUY_CONFIRM_MULTI',
@@ -37,7 +37,13 @@ BUY_CONFIRM_SINGLE = ButtonWrapper(
         color=(132, 148, 135),
         button=(798, 499, 837, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/store/actions/BUY_CONFIRM_SINGLE.png',
+        area=(801, 499, 835, 524),
+        search=(781, 479, 855, 544),
+        color=(102, 125, 104),
+        button=(801, 499, 835, 524),
+    ),
 )
 BUY_MAX = ButtonWrapper(
     name='BUY_MAX',
