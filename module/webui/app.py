@@ -1233,6 +1233,7 @@ class AlasGUI(Frame):
                     {"label": "English", "value": "en-US"},
                     {"label": "日本語", "value": "ja-JP"},
                     {"label": "Español", "value": "es-ES"},
+                    {"label": "Русский", "value": "ru-RU"},
                 ],
                 onclick=lambda l: set_language(l),
             ).style("text-align: center")

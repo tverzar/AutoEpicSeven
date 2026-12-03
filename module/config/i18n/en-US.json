@@ -62,6 +62,10 @@
       "name": "Pet Gift",
       "help": "Collect the pet gift from the menu. After a successful claim, schedule around every 22 hours; when not ready, fall back to the recorded claim time or server update."
     },
+    "Reputation": {
+      "name": "Reputation",
+      "help": "Claim the Reputation achievement rewards from the menu, tab by tab, with Receive All."
+    },
     "SecretShop": {
       "name": "Secret Shop",
       "help": ""

@@ -1357,7 +1357,7 @@ class EpisodePushTests(unittest.TestCase):
 
     def test_unsupported_language_exits_without_device_access(self):
         task = Episode.__new__(Episode)
-        with patch('tasks.dungeon.episode_push.server.lang', 'global_en'):
+        with patch('tasks.dungeon.episode_push.server.lang', 'global_jp'):
             self.assertFalse(task.run())
 
     def test_tool_entry_is_manual_and_preserves_constructor_arguments(self):

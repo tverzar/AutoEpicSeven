@@ -62,6 +62,10 @@
       "name": "Regalo Mascota",
       "help": "Reclama el regalo de mascotas desde el menú. Tras cobrarlo, se volverá a programar en torno a 22 horas; si no está listo, usará la hora registrada o la actualización del servidor como respaldo."
     },
+    "Reputation": {
+      "name": "Reputación",
+      "help": "Reclama las recompensas de logros de Reputación del menú, pestaña por pestaña, con Recibir todo."
+    },
     "SecretShop": {
       "name": "Tienda Secreta",
       "help": ""

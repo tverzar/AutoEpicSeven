@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 EPIC_BOOKMARK = ButtonWrapper(
     name='EPIC_BOOKMARK',
@@ -129,7 +129,13 @@ GACHA_STANDARD_TAB = ButtonWrapper(
         color=(35, 139, 170),
         button=(58, 430, 161, 458),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/gacha/GACHA_STANDARD_TAB.png',
+        area=(60, 447, 157, 487),
+        search=(40, 427, 177, 507),
+        color=(33, 139, 173),
+        button=(60, 447, 157, 487),
+    ),
 )
 GOLDEN_INHERITANCE_FULL = ButtonWrapper(
     name='GOLDEN_INHERITANCE_FULL',

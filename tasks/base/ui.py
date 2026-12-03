@@ -27,6 +27,12 @@ from tasks.base.page import (
     page_menu,
 )
 from tasks.base.popup import ANNOUNCEMENT_DONOT_REMIND
+from tasks.dungeon.assets.assets_dungeon_episode_story import (
+    EPISODE_STORY_SKIP,
+    EPISODE_STORY_SKIP_CHECK,
+    EPISODE_STORY_SKIP_CONFIRM,
+)
+from tasks.dungeon.assets.assets_dungeon_story_push_common import STORY_HISTORY_CHECK
 from tasks.base.route_entry import match_route_entry
 from tasks.base.resource_bar import ResourceBarMixin
 from tasks.knights.assets.assets_knights_gvg import KNIGHTS_CREST, KNIGHTS_NOT_ENOUGH_PEOPLE
@@ -211,6 +217,19 @@ class UI(ResourceBarMixin, MainPage):
         if self._handle_lobby_ui_hidden():
             return True
 
+        return False
+
+    def handle_story_dialogue(self, interval=1) -> bool:
+        """Skip a story scene that appears outside the story tool.
+
+        The scene toolbar has a history icon and a "Skip" button. Skipping asks
+        for confirmation; the generic "Confirm" button is only clicked while
+        the skip question itself is on screen.
+        """
+        if self.appear(EPISODE_STORY_SKIP_CHECK):
+            return self.appear_then_click(EPISODE_STORY_SKIP_CONFIRM, interval=interval)
+        if self.match_template_color(STORY_HISTORY_CHECK, threshold=25):
+            return self.appear_then_click(EPISODE_STORY_SKIP, interval=interval)
         return False
 
     def _handle_lobby_ui_hidden(self, interval=5) -> bool:
@@ -713,6 +732,11 @@ class UI(ResourceBarMixin, MainPage):
         # 4. 跳过教学
         if self.handle_skip_tutorial(interval=1):
             logger.info('Skipped tutorial popup')
+            return True
+
+        # 4b. Story dialogue (any task may land on one): skip and confirm.
+        if self.handle_story_dialogue(interval=1):
+            logger.info('Skipped story dialogue')
             return True
 
         # 5. Buff 广告 - 点击关闭

@@ -1,6 +1,7 @@
 """Manually started main/side-story progression, independent of material farming."""
 
 import re
+import time
 from dataclasses import dataclass
 
 from module.base.button import ClickButton
@@ -66,6 +67,8 @@ class StoryStage:
     locked: bool
 
 
+STORY_VIDEO_HOLD = ClickButton((560, 300, 720, 420), name='STORY_VIDEO_HOLD')
+
 def parse_stage_index(text):
     """Require the list's numbered prefix, rather than a number in its title."""
     found = re.match(r'^\s*(\d{1,3})\s*[.．、]\s*\S', text)
@@ -103,10 +106,36 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             and EPISODE_MAP_ACTION.match_color(self.device.image, threshold=25)
         )
 
+    VIDEO_HOLD_AFTER_SECONDS = 3
+    VIDEO_HOLD_DURATION = (4.5, 5)
+    VIDEO_HOLD_INTERVAL_SECONDS = 8
+
+    def _hold_to_skip_video(self):
+        """Hold the screen to skip a video cutscene.
+
+        Called only when no known screen matched. Wait a few seconds first, so
+        a loading or transition frame is not mistaken for a video, then hold
+        and retry no more often than the hold itself takes.
+        """
+        self._fell_through = True
+        now = time.time()
+        first = getattr(self, '_unknown_since', None)
+        if first is None:
+            self._unknown_since = now
+            return False
+        if now - first < self.VIDEO_HOLD_AFTER_SECONDS:
+            return False
+        if now - getattr(self, '_last_video_hold', 0) < self.VIDEO_HOLD_INTERVAL_SECONDS:
+            return False
+        self._last_video_hold = now
+        logger.info('Episode: unrecognised full-screen frame, hold to skip the video')
+        self.device.long_click(STORY_VIDEO_HOLD, duration=self.VIDEO_HOLD_DURATION)
+        return True
+
     def _map_identity(self):
         episode = self._ocr_episode_number()
         chapter_text = self._ocr_episode_chapter_text()
-        chapter = re.match(r'(?:第\s*)?(\d{1,2})(?:\s*章|[.．、\s])', chapter_text)
+        chapter = re.match(r'(?:第\s*|chapter\s*)?(\d{1,2})(?:\s*章|[.．、\s])', chapter_text, re.IGNORECASE)
         selected = parse_stage_index(self._ocr_episode_current_stage_text())
         if episode and chapter:
             return (episode, int(chapter[1])), selected
@@ -176,7 +205,7 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             in: opened main/side-story list, or its interrupted story/battle
             out: next story list at the node limit, or a state requiring attention
         """
-        if server.lang not in ('cn', 'global_cn'):
+        if server.lang not in ('cn', 'global_cn', 'global_en'):
             logger.info(f'Episode: unsupported asset language {server.lang}')
             return False
         mode = self.config.Episode_Mode
@@ -245,6 +274,11 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             else:
                 self.device.screenshot()
 
+            # The video-skip timer measures one uninterrupted run of frames
+            # that matched nothing; any recognised frame starts it over.
+            if not getattr(self, '_fell_through', False):
+                self._unknown_since = None
+            self._fell_through = False
             self._raise_if_package_full()
             if self.appear(COMBAT_RESULT_FAILED):
                 raise RequestHumanTakeover('Episode: battle failed; adjust the team before continuing')
@@ -519,6 +553,11 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 timeout.reset()
                 continue
             if self._handle_dungeon_network_error(interval=self.ACTION_INTERVAL):
+                timeout.reset()
+                continue
+            # A full-screen video cutscene shows no interface at all. It is
+            # skipped by holding a finger on the screen for a few seconds.
+            if entered and self._hold_to_skip_video():
                 timeout.reset()
                 continue
             if not entered and timeout.reached():
