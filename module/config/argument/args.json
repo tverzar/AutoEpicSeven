@@ -31,8 +31,7 @@
           "auto",
           "cn",
           "en"
-        ],
-        "display": "hide"
+        ]
       },
       "ScreenshotMethod": {
         "type": "select",

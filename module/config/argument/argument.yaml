@@ -28,7 +28,6 @@ Emulator:
   GameLanguage:
     value: cn
     option: [ auto, cn, en ]
-    display: hide
   ScreenshotMethod:
     value: auto
     option: [

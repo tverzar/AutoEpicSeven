@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ALTAR_OF_GROWTH = ButtonWrapper(
     name='ALTAR_OF_GROWTH',
@@ -25,6 +25,13 @@ CARE = ButtonWrapper(
 )
 CLAIM_REWARDS = ButtonWrapper(
     name='CLAIM_REWARDS',
+    global_en=Button(
+        file='./assets/global_en/sanctuary/forest_of_elves/CLAIM_REWARDS.png',
+        area=(964, 488, 974, 498),
+        search=(958, 247, 980, 501),
+        color=(76, 153, 203),
+        button=(964, 488, 974, 498),
+    ),
     share=Button(
         file='./assets/share/sanctuary/forest_of_elves/CLAIM_REWARDS.png',
         area=(990, 488, 1000, 498),
@@ -55,6 +62,13 @@ OCR_FLOWER_TIME = ButtonWrapper(
 )
 OCR_MOROGORA_TIME = ButtonWrapper(
     name='OCR_MOROGORA_TIME',
+    global_en=Button(
+        file='./assets/global_en/sanctuary/forest_of_elves/OCR_MOROGORA_TIME.png',
+        area=(978, 488, 1100, 514),
+        search=(958, 468, 1120, 534),
+        color=(98, 101, 110),
+        button=(978, 488, 1100, 514),
+    ),
     share=Button(
         file='./assets/share/sanctuary/forest_of_elves/OCR_MOROGORA_TIME.png',
         area=(961, 482, 1114, 503),

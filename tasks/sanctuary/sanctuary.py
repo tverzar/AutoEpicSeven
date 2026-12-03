@@ -9,7 +9,6 @@ import datetime
 import re
 
 from module.base.timer import Timer
-from module.base.utils import point_in_area
 from module.config.utils import get_server_next_monday_update, get_server_next_month_update, get_server_next_update
 from module.logger import logger
 from module.ocr.ocr import Duration, OcrWhiteLetterOnComplexBackground
@@ -39,6 +38,8 @@ class OcrForestDuration(OcrWhiteLetterOnComplexBackground, Duration):
         result = result.replace(" ", "")
         result = result.replace("O", "0").replace("o", "0")
         result = result.replace("I", "1").replace("l", "1")
+        # The English OCR model often reads the colons as dots or commas.
+        result = re.sub(r"(?<=\d)[.,;](?=\d)", ":", result)
 
         match = re.search(r"(\d{1,3}:\d{2}:\d{2})", result)
         if match:
@@ -193,7 +194,9 @@ class Sanctuary(SanctuaryMonthlyMixin, UI):
         left, top, right, bottom = target.area
         center = ((left + right) / 2, (top + bottom) / 2)
         for kind, row in self.DAILY_FOREST_REWARD_ROWS:
-            if point_in_area(center, row.area, threshold=0):
+            # Rows are fixed vertical bands. The icon's x differs by client
+            # language (the English label is wider), so only y is compared.
+            if row.area[1] <= center[1] <= row.area[3]:
                 return kind
         return None
 
