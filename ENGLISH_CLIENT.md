@@ -15,7 +15,7 @@ that has no English template (icons without text work as-is; Chinese text never 
 | PetsGift | works | uses shared icons |
 | Gacha | partial | Covenant tab and the already-used path work; the free-summon buttons were not on screen (free summon spent) |
 | Store | works | entry, daily free item, 40 energy and arena flags purchases, buy confirm |
-| Story (Episode, main mode) | partial | opens the stage, picks the supporter and team, skips dialogue; the stage tried (2-10, a boss fight with no auto combat) correctly stops for manual play. Normal stages and the result screens were not exercised yet |
+| Story (Episode, main mode) | works | skips scenes (Skip then Confirm), picks supporter and team, auto battle, result and Story Clear popups; four stages in a row verified. Boss fights without auto combat stop for manual play by design |
 | Pets | works | free adoption, result banner, already-used path |
 | Arena (NPC) | works | challenge, battle, result confirm; weekly reward claim not seen yet |
 | Knights | works | donation, request aid, weekly mission; team battle/world boss/shop untested |

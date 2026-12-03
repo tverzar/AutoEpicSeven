@@ -29204,6 +29204,15 @@
           "reason": "英文战斗结果确认按钮"
         },
         {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_story_reward_popups",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文剧情通关与领取奖励弹窗只匹配各自页面"
+        },
+        {
           "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_mail_remaining_time_drops_the_word_left",
           "category": "截图识别",
           "requires_device": false,

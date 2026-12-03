@@ -27,6 +27,9 @@ from tasks.dungeon.assets.assets_dungeon_action import COMBAT_RESULT_CONFIRM  # 
 from tasks.dungeon.assets.assets_dungeon_episode_story import (  # noqa: E402
     EPISODE_STORY_SKIP, EPISODE_STORY_SKIP_CHECK, EPISODE_STORY_SKIP_CONFIRM,
 )
+from tasks.dungeon.assets.assets_dungeon_episode_reward import (  # noqa: E402
+    EPISODE_CHAPTER_REWARD, EPISODE_STORY_COMPLETE,
+)
 from tasks.pets.assets.assets_pets import ADOPTION_ONE_FREE, ADOPTION_RESULT  # noqa: E402
 from tasks.secret_shop.assets.assets_secret_shop import BUY_BOTTOM, BUY_CONFIRM  # noqa: E402
 from tasks.secret_shop.secret_shop import SecretShopRefreshDuration  # noqa: E402
@@ -94,6 +97,13 @@ class GlobalEnTemplateTests(unittest.TestCase):
     def test_battle_result_confirm(self):
         self.assertTrue(COMBAT_RESULT_CONFIRM.match_template(load('battle_result')))
         self.assertFalse(COMBAT_RESULT_CONFIRM.match_template(load('story_scene')))
+
+    def test_story_reward_popups(self):
+        clear, reward = load('story_clear_popup'), load('received_reward_popup')
+        self.assertTrue(EPISODE_STORY_COMPLETE.match_template(clear))
+        self.assertFalse(EPISODE_STORY_COMPLETE.match_template(reward))
+        self.assertTrue(EPISODE_CHAPTER_REWARD.match_template(reward))
+        self.assertFalse(EPISODE_CHAPTER_REWARD.match_template(clear))
 
 
 class GlobalEnParsingTests(unittest.TestCase):
