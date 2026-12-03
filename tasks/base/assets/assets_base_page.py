@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 BACK = ButtonWrapper(
     name='BACK',
@@ -29,7 +29,13 @@ GACHA_CHECK = ButtonWrapper(
         color=(133, 134, 143),
         button=(68, 21, 118, 45),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/GACHA_CHECK.png',
+        area=(68, 22, 167, 45),
+        search=(48, 2, 187, 65),
+        color=(109, 109, 112),
+        button=(68, 22, 167, 45),
+    ),
 )
 MAIN_ARENA_ENTRY = ButtonWrapper(
     name='MAIN_ARENA_ENTRY',
@@ -47,7 +53,13 @@ MAIN_ARENA_ENTRY = ButtonWrapper(
         color=(142, 147, 153),
         button=(1166, 377, 1234, 400),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_ARENA_ENTRY.png',
+        area=(1174, 380, 1234, 399),
+        search=(1154, 360, 1254, 419),
+        color=(129, 126, 126),
+        button=(1174, 380, 1234, 399),
+    ),
 )
 MAIN_GOTO_COMBAT = ButtonWrapper(
     name='MAIN_GOTO_COMBAT',
@@ -65,7 +77,13 @@ MAIN_GOTO_COMBAT = ButtonWrapper(
         color=(114, 118, 123),
         button=(1189, 313, 1234, 335),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_GOTO_COMBAT.png',
+        area=(1175, 314, 1234, 334),
+        search=(1155, 294, 1254, 354),
+        color=(140, 136, 136),
+        button=(1175, 314, 1234, 334),
+    ),
 )
 MAIN_GOTO_COMMON_ACTIVITY = ButtonWrapper(
     name='MAIN_GOTO_COMMON_ACTIVITY',
@@ -112,7 +130,13 @@ MAIN_GOTO_GACHA = ButtonWrapper(
         color=(155, 155, 158),
         button=(1212, 445, 1234, 460),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_GOTO_GACHA.png',
+        area=(1143, 445, 1234, 464),
+        search=(1123, 425, 1254, 484),
+        color=(135, 131, 130),
+        button=(1143, 445, 1234, 464),
+    ),
 )
 MAIN_GOTO_INVENTORY = ButtonWrapper(
     name='MAIN_GOTO_INVENTORY',
@@ -206,7 +230,13 @@ MAIN_GOTO_SIDE_STORY = ButtonWrapper(
         color=(144, 142, 145),
         button=(1213, 248, 1234, 270),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_GOTO_SIDE_STORY.png',
+        area=(1130, 249, 1234, 275),
+        search=(1110, 229, 1254, 295),
+        color=(119, 113, 111),
+        button=(1130, 249, 1234, 275),
+    ),
 )
 MAIN_GOTO_STORE = ButtonWrapper(
     name='MAIN_GOTO_STORE',
@@ -224,7 +254,13 @@ MAIN_GOTO_STORE = ButtonWrapper(
         color=(134, 135, 140),
         button=(1215, 508, 1235, 530),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_GOTO_STORE.png',
+        area=(1184, 509, 1235, 534),
+        search=(1164, 489, 1255, 554),
+        color=(131, 127, 127),
+        button=(1184, 509, 1235, 534),
+    ),
 )
 MENU_ARENA_ENTRY = ButtonWrapper(
     name='MENU_ARENA_ENTRY',
@@ -242,7 +278,13 @@ MENU_ARENA_ENTRY = ButtonWrapper(
         color=(149, 150, 153),
         button=(790, 378, 858, 400),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MENU_ARENA_ENTRY.png',
+        area=(798, 380, 858, 399),
+        search=(778, 360, 878, 419),
+        color=(131, 131, 132),
+        button=(798, 380, 858, 399),
+    ),
 )
 MENU_GOTO_COMBAT = ButtonWrapper(
     name='MENU_GOTO_COMBAT',
@@ -260,7 +302,13 @@ MENU_GOTO_COMBAT = ButtonWrapper(
         color=(129, 132, 130),
         button=(814, 313, 858, 335),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MENU_GOTO_COMBAT.png',
+        area=(799, 314, 858, 334),
+        search=(779, 294, 878, 354),
+        color=(131, 131, 132),
+        button=(799, 314, 858, 334),
+    ),
 )
 MENU_GOTO_EPISODE = ButtonWrapper(
     name='MENU_GOTO_EPISODE',
@@ -288,7 +336,13 @@ MENU_GOTO_GACHA = ButtonWrapper(
         color=(150, 152, 155),
         button=(836, 443, 858, 465),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MENU_GOTO_GACHA.png',
+        area=(767, 445, 858, 464),
+        search=(747, 425, 878, 484),
+        color=(132, 127, 126),
+        button=(767, 445, 858, 464),
+    ),
 )
 MENU_GOTO_KNIGHTS = ButtonWrapper(
     name='MENU_GOTO_KNIGHTS',
@@ -346,7 +400,13 @@ MENU_GOTO_SIDE_STORY = ButtonWrapper(
         color=(144, 144, 145),
         button=(837, 248, 858, 270),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MENU_GOTO_SIDE_STORY.png',
+        area=(754, 249, 858, 275),
+        search=(734, 229, 878, 295),
+        color=(110, 108, 107),
+        button=(754, 249, 858, 275),
+    ),
 )
 MENU_GOTO_STORE = ButtonWrapper(
     name='MENU_GOTO_STORE',
@@ -364,7 +424,13 @@ MENU_GOTO_STORE = ButtonWrapper(
         color=(144, 147, 151),
         button=(837, 508, 859, 530),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MENU_GOTO_STORE.png',
+        area=(808, 509, 859, 534),
+        search=(788, 489, 879, 554),
+        color=(117, 118, 121),
+        button=(808, 509, 859, 534),
+    ),
 )
 MENU_PETS_GIFT = ButtonWrapper(
     name='MENU_PETS_GIFT',
@@ -402,5 +468,11 @@ SANCTUARY_CHECK = ButtonWrapper(
         color=(202, 212, 225),
         button=(101, 28, 117, 42),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/SANCTUARY_CHECK.png',
+        area=(68, 22, 181, 51),
+        search=(48, 2, 201, 71),
+        color=(110, 132, 172),
+        button=(68, 22, 181, 51),
+    ),
 )
