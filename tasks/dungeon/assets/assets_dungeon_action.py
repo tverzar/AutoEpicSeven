@@ -72,7 +72,13 @@ COMBAT_RESULT_CONFIRM = ButtonWrapper(
         color=(51, 82, 53),
         button=(1120, 640, 1195, 682),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/action/COMBAT_RESULT_CONFIRM.png',
+        area=(1116, 648, 1191, 670),
+        search=(1096, 628, 1211, 690),
+        color=(98, 119, 101),
+        button=(1116, 648, 1191, 670),
+    ),
 )
 COMBAT_RESULT_LEAVE = ButtonWrapper(
     name='COMBAT_RESULT_LEAVE',

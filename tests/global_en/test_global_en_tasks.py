@@ -23,6 +23,10 @@ from tasks.knights.assets.assets_knights_activity_weekly_task import RECEIVE as 
 from tasks.knights.donate import parse_donation_quantity, parse_donation_stock  # noqa: E402
 from tasks.mail.assets.assets_mail import RECEIVE as MAIL_RECEIVE  # noqa: E402
 from tasks.mail.mail import Mail, OcrMailRemainingTime  # noqa: E402
+from tasks.dungeon.assets.assets_dungeon_action import COMBAT_RESULT_CONFIRM  # noqa: E402
+from tasks.dungeon.assets.assets_dungeon_episode_story import (  # noqa: E402
+    EPISODE_STORY_SKIP, EPISODE_STORY_SKIP_CHECK, EPISODE_STORY_SKIP_CONFIRM,
+)
 from tasks.pets.assets.assets_pets import ADOPTION_ONE_FREE, ADOPTION_RESULT  # noqa: E402
 from tasks.secret_shop.assets.assets_secret_shop import BUY_BOTTOM, BUY_CONFIRM  # noqa: E402
 from tasks.secret_shop.secret_shop import SecretShopRefreshDuration  # noqa: E402
@@ -78,6 +82,18 @@ class GlobalEnTemplateTests(unittest.TestCase):
         self.assertTrue(LOBBY_BACKGROUND.match_template(load('lobby_ui_hidden'), similarity=0.9))
         self.assertFalse(LOBBY_BACKGROUND.match_template(load('lobby_main'), similarity=0.9))
         self.assertFalse(LOBBY_BACKGROUND.match_template(load('mailbox'), similarity=0.9))
+
+    def test_story_scene_skip_and_confirmation(self):
+        scene, dialog = load('story_scene'), load('story_skip_dialog')
+        self.assertTrue(EPISODE_STORY_SKIP.match_template(scene))
+        self.assertFalse(EPISODE_STORY_SKIP_CHECK.match_template(scene))
+        self.assertTrue(EPISODE_STORY_SKIP_CHECK.match_template(dialog))
+        self.assertTrue(EPISODE_STORY_SKIP_CONFIRM.match_template(dialog))
+        self.assertFalse(EPISODE_STORY_SKIP_CONFIRM.match_template(scene))
+
+    def test_battle_result_confirm(self):
+        self.assertTrue(COMBAT_RESULT_CONFIRM.match_template(load('battle_result')))
+        self.assertFalse(COMBAT_RESULT_CONFIRM.match_template(load('story_scene')))
 
 
 class GlobalEnParsingTests(unittest.TestCase):

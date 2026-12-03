@@ -29186,6 +29186,24 @@
           "reason": "大厅界面被游戏隐藏时才识别"
         },
         {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_story_scene_skip_and_confirmation",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文剧情跳过按钮及其确认对话框"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_battle_result_confirm",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文战斗结果确认按钮"
+        },
+        {
           "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_mail_remaining_time_drops_the_word_left",
           "category": "截图识别",
           "requires_device": false,
