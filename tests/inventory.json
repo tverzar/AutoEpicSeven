@@ -29284,6 +29284,23 @@
           "reason": "翻译后的 {time} 与 {0} 占位符仍保留"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_story_video_hold.py",
+      "business": "剧情视频过场",
+      "status": "已纳入",
+      "reason": "无法识别的全屏画面先等待几秒再长按跳过视频，并限制重试间隔；不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_story_video_hold.VideoHoldTests.test_waits_then_holds_then_throttles",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "等待、长按、限频三个阶段"
+        }
+      ]
     }
   ]
 }
