@@ -6,6 +6,7 @@ export const LOCALE: {[key: string]: LocaleType} = {
   JA_JP: 'ja-JP',
   ZH_TW: 'zh-TW',
   ES_ES: 'es-ES',
+  RU_RU: 'ru-RU',
 };
 
 // locale list
@@ -30,6 +31,10 @@ export const localeList: {label: string; value: keyof typeof LOCALE}[] = [
     label: 'Español',
     value: LOCALE.ES_ES,
   },
+  {
+    label: 'Русский',
+    value: LOCALE.RU_RU,
+  },
 ];
 
 export const localeSetting: LocaleSetting = {
@@ -39,5 +44,5 @@ export const localeSetting: LocaleSetting = {
   // Default locale
   fallback: LOCALE.JA_JP,
   // available Locales
-  availableLocales: [LOCALE.ZH_CN, LOCALE.EN_US, LOCALE.JA_JP, LOCALE.ZH_TW, LOCALE.ES_ES],
+  availableLocales: [LOCALE.ZH_CN, LOCALE.EN_US, LOCALE.JA_JP, LOCALE.ZH_TW, LOCALE.ES_ES, LOCALE.RU_RU],
 };

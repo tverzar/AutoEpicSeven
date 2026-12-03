@@ -2,7 +2,7 @@ z;
 /**
  * 'zh-CN' | 'en-US' | 'ja-JP' | 'zh-TW' | 'en-ES'
  */
-export type LocaleType = 'zh-CN' | 'en-US' | 'ja-JP' | 'zh-TW' | 'es-ES';
+export type LocaleType = 'zh-CN' | 'en-US' | 'ja-JP' | 'zh-TW' | 'es-ES' | 'ru-RU';
 
 export interface LocaleSetting {
   showPicker: boolean;

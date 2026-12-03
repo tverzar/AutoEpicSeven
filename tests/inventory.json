@@ -29213,6 +29213,50 @@
           "reason": "英文自动刷新倒计时的 m 被读成 n 时仍可解析"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_i18n_ru.py",
+      "business": "俄语界面",
+      "status": "已纳入",
+      "reason": "俄语界面文本与英文界面文本保持同一组键，占位符不丢失；只读取翻译文件，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_russian_is_a_selectable_language",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语在可选语言列表中"
+        },
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_russian_has_exactly_the_english_keys",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语文件与英文文件的键完全一致"
+        },
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_russian_is_translated",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语文件中绝大多数文本已翻译"
+        },
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_placeholders_survive_translation",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "翻译后的 {time} 与 {0} 占位符仍保留"
+        }
+      ]
     }
   ]
 }
