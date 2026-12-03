@@ -1,0 +1,39 @@
+# English client (`global_en`) support
+
+Set **Emulator → GameLanguage** to `en` and PackageName to `OVERSEA-Play`. The bot then uses the
+templates in `assets/global_en` and falls back to `share`, then `global_cn`, then `cn` for anything
+that has no English template (icons without text work as-is; Chinese text never matches).
+
+## Verified on a live English client
+
+| Task | Status | Notes |
+| --- | --- | --- |
+| Restart / login | works | `Tap to Start` title, patch/login flow |
+| SanctuaryDaily | works | claim rewards, countdown OCR, scheduling |
+| SanctuaryMonthly | works | 40 purifications, level/tier/balance OCR |
+| Mail | works | sorting, receive, `6d left` parsing; link-mails not seen yet |
+| PetsGift | works | uses shared icons |
+| Pets | works | free adoption, result banner, already-used path |
+| Arena (NPC) | works | challenge, battle, result confirm; weekly reward claim not seen yet |
+| Knights | works | donation, request aid, weekly mission; team battle/world boss/shop untested |
+| SecretShop | works | entry, scan, buy confirm, auto-refresh countdown; a real bookmark purchase not seen yet |
+| DataUpdate | works | numeric OCR only |
+| MissionReward | partial | rewards are claimed; the daily mission list is read only for Chinese clients |
+
+Not adapted: Combat on the global server (disabled in code), Gacha, Store, AutomatonTower,
+DimensionalExploration, activities, penguin purchases (Chinese only).
+
+## Adding a template
+
+1. Put the English client in the state that shows the button and take a screenshot.
+2. `python -m dev_tools.assets.make_en_asset SHOT assets/global_en/<same path as global_cn>/NAME.png L T R B --auto`
+   crops the area (`--auto` shrinks it to the bright text).
+3. `sh dev_tools/assets/regen_en.sh` regenerates the wrappers and keeps only real `global_en` changes.
+4. `python -m dev_tools.assets.list_missing_en [module]` lists wrappers that still lack an English template.
+5. Add a fixture and a case to `tests/global_en/` and register it in `tests/inventory.json`.
+
+The game hides its whole UI after about a minute without input. The bot now notices the bare lobby
+(`LOBBY_BACKGROUND`) while no page is recognised and taps once to bring the interface back.
+
+Several other features stay gated to the overseas Chinese client in code (`server.lang == 'global_cn'`):
+activities, Automaton Tower, dungeon helpers, guild shop purchases and the daily mission list.

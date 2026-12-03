@@ -80,7 +80,7 @@ for wrapper in wrappers:
         for before, package, game_lang, expected, prefix in (
             ('cn', 'OVERSEA-Play', 'cn', 'global_cn', './assets/global_cn/'),
             ('global_cn', 'CN-Official', 'cn', 'cn', './assets/cn/'),
-            ('global_cn', 'OVERSEA-Play', 'en', 'global_en', './assets/cn/'),
+            ('global_cn', 'OVERSEA-Play', 'en', 'global_en', './assets/global_cn/'),
         ):
             with self.subTest(before=before, expected=expected):
                 result = subprocess.run(

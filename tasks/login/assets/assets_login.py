@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 GAME_UPGRADE_AVAILABLE = ButtonWrapper(
     name='GAME_UPGRADE_AVAILABLE',
@@ -155,7 +155,13 @@ OCR_LOGIN_START = ButtonWrapper(
         color=(133, 188, 218),
         button=(574, 580, 706, 612),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/login/OCR_LOGIN_START.png',
+        area=(574, 580, 706, 612),
+        search=(554, 560, 726, 632),
+        color=(86, 126, 145),
+        button=(574, 580, 706, 612),
+    ),
 )
 PATCH_APPLY = ButtonWrapper(
     name='PATCH_APPLY',

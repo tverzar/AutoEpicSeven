@@ -8,6 +8,8 @@ import cv2
 
 from module.config import server
 
+import tasks.base.page  # noqa: F401,E402  (page graph is built at import under the default language)
+
 server.set_lang('global_en')
 
 from tasks.base.assets.assets_base_page import SANCTUARY_CHECK  # noqa: E402

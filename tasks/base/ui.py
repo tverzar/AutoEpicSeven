@@ -1,7 +1,8 @@
+import re
 import cv2
 
 import module.config.server as server_
-from module.base.button import ButtonWrapper
+from module.base.button import ButtonWrapper, ClickButton
 from module.base.decorator import run_once
 from module.base.timer import Timer
 from module.base.utils import crop, extract_white_letters
@@ -9,7 +10,7 @@ from module.exception import GameNotRunningError, GamePageUnknownError
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr, OcrWhiteLetterOnComplexBackground
-from tasks.base.assets.assets_base_page import MENU_PETS_GIFT
+from tasks.base.assets.assets_base_page import LOBBY_BACKGROUND, MENU_PETS_GIFT
 from tasks.base.assets.assets_base_main_page import POPUP_OVERLAY, WHITE_STAR
 from tasks.base.assets.assets_base_popup import (
     NEW_CHARACTER_VIDEO_PASS,
@@ -207,7 +208,28 @@ class UI(ResourceBarMixin, MainPage):
         if self._handle_login_handoff():
             return True
 
+        if self._handle_lobby_ui_hidden():
+            return True
+
         return False
+
+    def _handle_lobby_ui_hidden(self, interval=5) -> bool:
+        """The game hides its whole interface after about a minute without input.
+
+        The lobby background is still visible but no page matches, so every
+        task would stall until the stuck guard restarts the game. One tap on
+        the empty middle of the lobby brings the interface back.
+        """
+        if not self.appear(LOBBY_BACKGROUND, similarity=0.9):
+            return False
+        if self.is_in_main():
+            return False
+        if not self.interval_is_reached(LOBBY_BACKGROUND, interval=interval):
+            return False
+        logger.info('Lobby interface is hidden, tap to show it')
+        self.device.click(ClickButton((620, 340, 660, 380), name='LOBBY_SHOW_UI'))
+        self.interval_reset(LOBBY_BACKGROUND, interval=interval)
+        return True
 
     def _ui_process_appear(self, button, interval=0):
         if isinstance(button, ButtonWrapper):
@@ -615,9 +637,11 @@ class UI(ResourceBarMixin, MainPage):
                 ANNOUNCEMENT_CLOSE, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
             )):
                 return False
-            appear = OcrWhiteLetterOnComplexBackground(
+            text = OcrWhiteLetterOnComplexBackground(
                 OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart',
-            ).ocr_single_line(self.device.image) == '轻触画面开始'
+            ).ocr_single_line(self.device.image)
+            # Chinese clients read the phrase directly; the English client says "Tap to Start".
+            appear = text == '轻触画面开始' or re.sub(r'[^a-z]', '', text.lower()) == 'taptostart'
             if appear:
                 # The old transparent icon no longer locates this action. Do not
                 # inherit its last match offset when clicking the safe title area.

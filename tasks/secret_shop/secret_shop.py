@@ -69,6 +69,8 @@ class SecretShopRefreshDuration(OcrWhiteLetterOnComplexBackground, Duration):
         result = result.replace('：', ':')
         result = re.sub(r'(\d{1,2})时(?![间辰])', r'\1小时', result)
         result = re.sub(r'(\d{1,2})分(?![钟贝])', r'\1分钟', result)
+        # The small English "m" is often read as "n" or "rn".
+        result = re.sub(r'(\d)\s*(?:n|rn)(?![a-z])', r'\1m', result)
         result = re.sub(r'(\d{1,2})\s*hours?', r'\1h', result, flags=re.IGNORECASE)
         result = re.sub(r'(\d{1,2})\s*minutes?', r'\1m', result, flags=re.IGNORECASE)
         result = re.sub(r'(\d{1,2})\s*seconds?', r'\1s', result, flags=re.IGNORECASE)

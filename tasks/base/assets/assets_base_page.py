@@ -37,6 +37,16 @@ GACHA_CHECK = ButtonWrapper(
         button=(68, 22, 167, 45),
     ),
 )
+LOBBY_BACKGROUND = ButtonWrapper(
+    name='LOBBY_BACKGROUND',
+    share=Button(
+        file='./assets/share/base/page/LOBBY_BACKGROUND.png',
+        area=(900, 160, 1080, 420),
+        search=(880, 140, 1100, 440),
+        color=(63, 42, 29),
+        button=(900, 160, 1080, 420),
+    ),
+)
 MAIN_ARENA_ENTRY = ButtonWrapper(
     name='MAIN_ARENA_ENTRY',
     cn=Button(
@@ -212,7 +222,13 @@ MAIN_GOTO_SECRET_SHOP = ButtonWrapper(
             button=(25, 278, 38, 292),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/page/MAIN_GOTO_SECRET_SHOP.png',
+        area=(10, 334, 102, 361),
+        search=(0, 314, 122, 381),
+        color=(92, 90, 94),
+        button=(10, 334, 102, 361),
+    ),
 )
 MAIN_GOTO_SIDE_STORY = ButtonWrapper(
     name='MAIN_GOTO_SIDE_STORY',

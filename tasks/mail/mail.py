@@ -79,6 +79,8 @@ class OcrMailRemainingTime(OcrWhiteLetterOnComplexBackground):
         result = result.replace(" ", "")
         result = result.replace("剩余", "")
         result = result.replace("剩", "")
+        # English client: "6d left". Drop the word before l/I are read as digits.
+        result = re.sub(r"(?:time)?left", "", result, flags=re.IGNORECASE)
         result = result.replace("O", "0").replace("o", "0")
         result = result.replace("I", "1").replace("l", "1")
         result = result.replace("小時", "小时")
@@ -283,7 +285,7 @@ class Mail(UI):
             )
 
         patterns = (
-            (r"(?P<value>\d{1,3})天", "d"),
+            (r"(?P<value>\d{1,3})(?:天|d)", "d"),
             (r"(?P<value>\d{1,3})(?:小时|h)", "h"),
             (r"(?P<value>\d{1,3})(?:分钟|m)", "m"),
             (r"(?P<value>\d{1,3})(?:秒|s)", "s"),
