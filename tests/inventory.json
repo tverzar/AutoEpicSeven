@@ -29301,6 +29301,32 @@
           "reason": "等待、长按、限频三个阶段"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_reputation.py",
+      "business": "声望",
+      "status": "已纳入",
+      "reason": "声望页面的图标模板与按钮亮暗识别；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_reputation.ReputationTests.test_menu_entry_and_page_check",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "声望菜单入口与页面检查模板在各语言下都匹配"
+        },
+        {
+          "id": "tests.global_en.test_reputation.ReputationTests.test_receive_all_is_bright_only_when_something_can_be_claimed",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "全部领取按钮仅在有可领取奖励时为亮色"
+        }
+      ]
     }
   ]
 }

@@ -73,6 +73,10 @@ class AutoEpicSeven(AzurLaneAutoScript):
         from tasks.pets.pets import Pets
         Pets(config=self.config, device=self.device, task="Pets").run()
 
+    def reputation(self):
+        from tasks.reputation.reputation import Reputation
+        Reputation(config=self.config, device=self.device, task="Reputation").run()
+
     def pets_gift(self):
         from tasks.pets.pets_gift import PetsGift
         PetsGift(config=self.config, device=self.device, task="PetsGift").run()

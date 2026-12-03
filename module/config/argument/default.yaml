@@ -31,6 +31,9 @@ Arena:
 PetsGift:
   Scheduler:
     Enable: true
+Reputation:
+  Scheduler:
+    Enable: true
 SecretShop:
   Scheduler:
     Enable: true

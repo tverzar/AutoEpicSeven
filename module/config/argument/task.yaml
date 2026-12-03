@@ -54,6 +54,8 @@ Daily:
     PetsGift:
       - Scheduler
       - PetsGift
+    Reputation:
+      - Scheduler
     SecretShop:
       - Scheduler
       - SecretShop

@@ -13,6 +13,7 @@ from tasks.mission_reward.assets.assets_mission_reward_entries import (
     MISSION_REWARD_DAILY_ENTRY_CHECK,
 )
 from tasks.secret_shop.assets.assets_secret_shop import SECRET_SHOP_CHECK
+from tasks.reputation.assets.assets_reputation import REPUTATION_CHECK
 from tasks.store.assets.assets_store_entries import STORE_CHECK
 from tasks.arena.assets.assets_arena import (
     ARENA_CHECK,
@@ -580,6 +581,11 @@ page_pets = Page(PETS_CHECK)
 page_pets.link(BACK, destination=page_main)
 page_menu.link(MENU_GOTO_PETS, destination=page_pets)
 
+# Reputation
+page_reputation = Page(REPUTATION_CHECK)
+page_reputation.link(BACK, destination=page_main)
+page_menu.link(MENU_GOTO_REPUTATION, destination=page_reputation)
+
 # Special Activity
 page_common_activity = Page(COMMON_ACTIVITY_CHECK)
 page_common_activity.link(BACK, destination=page_main)
@@ -679,6 +685,7 @@ shared_toolbar_pages = [
     page_side_story_episode_preview,
     page_side_story_map,
     page_pets,
+    page_reputation,
     page_knights,
     page_knights_world_boss,
     page_knights_team_battle,

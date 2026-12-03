@@ -400,6 +400,16 @@ MENU_GOTO_PETS = ButtonWrapper(
         button=(1069, 243, 1087, 260),
     ),
 )
+MENU_GOTO_REPUTATION = ButtonWrapper(
+    name='MENU_GOTO_REPUTATION',
+    share=Button(
+        file='./assets/share/base/page/MENU_GOTO_REPUTATION.png',
+        area=(940, 472, 972, 506),
+        search=(920, 452, 992, 526),
+        color=(140, 145, 151),
+        button=(940, 472, 972, 506),
+    ),
+)
 MENU_GOTO_SIDE_STORY = ButtonWrapper(
     name='MENU_GOTO_SIDE_STORY',
     cn=Button(

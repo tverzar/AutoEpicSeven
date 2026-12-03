@@ -208,6 +208,14 @@
       "LastClaimAt": "2020-01-01 00:00:00"
     }
   },
+  "Reputation": {
+    "Scheduler": {
+      "Enable": true,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "Reputation",
+      "ServerUpdate": "02:00"
+    }
+  },
   "SecretShop": {
     "Scheduler": {
       "Enable": true,
