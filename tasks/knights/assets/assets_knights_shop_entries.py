@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 SHOP_CHECK = ButtonWrapper(
     name='SHOP_CHECK',
@@ -25,7 +25,13 @@ SHOP_ENTRY = ButtonWrapper(
         color=(106, 122, 146),
         button=(70, 203, 103, 232),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/shop/entries/SHOP_ENTRY.png',
+        area=(119, 209, 232, 232),
+        search=(99, 189, 252, 252),
+        color=(91, 105, 126),
+        button=(119, 209, 232, 232),
+    ),
 )
 SHOP_SELECTED = ButtonWrapper(
     name='SHOP_SELECTED',
