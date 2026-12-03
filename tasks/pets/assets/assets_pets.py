@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ADOPTION_CHECK = ButtonWrapper(
     name='ADOPTION_CHECK',
@@ -49,10 +49,23 @@ ADOPTION_ONE_FREE = ButtonWrapper(
         color=(71, 88, 57),
         button=(426, 599, 577, 622),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/pets/ADOPTION_ONE_FREE.png',
+        area=(424, 598, 592, 624),
+        search=(404, 578, 612, 644),
+        color=(60, 81, 52),
+        button=(424, 598, 592, 624),
+    ),
 )
 ADOPTION_RESULT = ButtonWrapper(
     name='ADOPTION_RESULT',
+    global_en=Button(
+        file='./assets/global_en/pets/ADOPTION_RESULT.png',
+        area=(494, 92, 516, 112),
+        search=(474, 72, 536, 132),
+        color=(151, 54, 255),
+        button=(494, 92, 516, 112),
+    ),
     share=Button(
         file='./assets/share/pets/ADOPTION_RESULT.png',
         area=(502, 90, 522, 110),

@@ -37,6 +37,16 @@ GACHA_CHECK = ButtonWrapper(
         button=(68, 22, 167, 45),
     ),
 )
+LOBBY_BACKGROUND = ButtonWrapper(
+    name='LOBBY_BACKGROUND',
+    share=Button(
+        file='./assets/share/base/page/LOBBY_BACKGROUND.png',
+        area=(900, 160, 1080, 420),
+        search=(880, 140, 1100, 440),
+        color=(63, 42, 29),
+        button=(900, 160, 1080, 420),
+    ),
+)
 MAIN_ARENA_ENTRY = ButtonWrapper(
     name='MAIN_ARENA_ENTRY',
     cn=Button(

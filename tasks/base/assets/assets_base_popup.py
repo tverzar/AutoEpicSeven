@@ -5,6 +5,13 @@ from module.base.button import Button, ButtonWrapper
 
 AD_BUFF_X_CLOSE = ButtonWrapper(
     name='AD_BUFF_X_CLOSE',
+    global_en=Button(
+        file='./assets/global_en/base/popup/AD_BUFF_X_CLOSE.png',
+        area=(582, 685, 599, 702),
+        search=(562, 665, 619, 720),
+        color=(64, 64, 64),
+        button=(582, 685, 599, 702),
+    ),
     share=Button(
         file='./assets/share/base/popup/AD_BUFF_X_CLOSE.png',
         area=(731, 690, 745, 704),

@@ -29115,6 +29115,104 @@
           "reason": "英文识别把冒号读成点或逗号时仍能解析倒计时"
         }
       ]
+    },
+    {
+      "source": "tests/global_en/test_global_en_tasks.py",
+      "business": "国际服英文客户端任务",
+      "status": "已纳入",
+      "reason": "英文客户端邮件、竞技场、骑士团、秘密商店的模板匹配与文本解析回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_mail_receive",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文邮箱领取按钮只匹配邮箱页面"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_arena_challenge_needs_a_selected_opponent_color",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文挑战按钮在选中对手后匹配"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_knights_guild_activity_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文骑士团活动面板、支援、请求与每周任务按钮"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_secret_shop_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文秘密商店购买按钮与确认按钮"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_pets_adoption_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文宠物领养按钮与结果横幅"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_close_cross_sits_left_of_tap_to_close",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文关闭叉号位于点击关闭文字左侧"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_hidden_lobby_interface_is_recognised_only_when_hidden",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "大厅界面被游戏隐藏时才识别"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_mail_remaining_time_drops_the_word_left",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文邮件剩余时间 6d left 可解析"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_knights_donation_labels",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文持有与支援数量标签可解析"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_secret_shop_refresh_duration_reads_n_as_m",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文自动刷新倒计时的 m 被读成 n 时仍可解析"
+        }
+      ]
     }
   ]
 }

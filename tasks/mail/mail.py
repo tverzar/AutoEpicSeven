@@ -285,7 +285,7 @@ class Mail(UI):
             )
 
         patterns = (
-            (r"(?P<value>\d{1,3})天", "d"),
+            (r"(?P<value>\d{1,3})(?:天|d)", "d"),
             (r"(?P<value>\d{1,3})(?:小时|h)", "h"),
             (r"(?P<value>\d{1,3})(?:分钟|m)", "m"),
             (r"(?P<value>\d{1,3})(?:秒|s)", "s"),
