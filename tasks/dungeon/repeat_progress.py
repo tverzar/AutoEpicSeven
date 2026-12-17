@@ -15,7 +15,7 @@ from tasks.dungeon.assets.assets_dungeon_repeat_settlement import (
 class RepeatProgressOcr(Ocr):
     def format_result(self, result: str) -> tuple[int, int] | None:
         text = re.sub(r"\s+", "", result).replace("／", "/")
-        matched = re.fullmatch(r"(?:战斗进度[:：]?)?([0-9]+)/([0-9]+)", text)
+        matched = re.fullmatch(r"(?:(?:战斗进度|[Bb]attle[Pp]rogress)[:：]?)?([0-9]+)/([0-9]+)", text)
         if matched is None:
             return None
         completed, total = map(int, matched.groups())

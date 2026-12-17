@@ -37,6 +37,11 @@ from tasks.base.ui import UI
 class AutomatonTowerFloorOcr(Digit):
     """Read the white floor label on tower navigation pages."""
 
+    def after_process(self, result):
+        # "Floor 2": drop the word first, the digit cleanup would turn its letters into numbers.
+        result = re.sub(r"^\s*[Ff]\w{2,4}r\s*", "", result)
+        return super().after_process(result)
+
     def pre_process(self, image):
         image = cv2.cvtColor(image, cv2.COLOR_RGB2GRAY)
         image = cv2.threshold(image, 80, 255, cv2.THRESH_BINARY)[1]
@@ -53,19 +58,19 @@ class AutomatonTowerFloorOcr(Digit):
         # preparation from ordinary stages that also display numbers.
         area = self.pre_process(crop(image, self.button.area, copy=False))
         label, _ = self.model.ocr_single_line(area)
-        return re.fullmatch(r"第\s*[1-9]\d*\s*层", label.strip()) is not None
+        return re.fullmatch(r"第\s*[1-9]\d*\s*层|Floor\s*[1-9]\d*", label.strip()) is not None
 
 
 class AutomatonTowerEntry(UI):
     """Handle tower entry and hand off a verified exit to shared navigation."""
 
     def _is_entry_overlay(self) -> bool:
-        if server.lang not in ("cn", "global_cn"):
+        if server.lang not in ("cn", "global_cn", "global_en"):
             return False
         return self.appear(TOWER_SEASON_INFO, interval=0) or self.appear(TOWER_STAGE_CONFIRM, interval=0)
 
     def _handle_tower_entry(self, *, allow_stage=False) -> bool:
-        if server.lang not in ("cn", "global_cn"):
+        if server.lang not in ("cn", "global_cn", "global_en"):
             return False
         if self.appear_then_click(TOWER_SEASON_INFO, interval=2):
             logger.info("Automaton Tower: close season information")
@@ -77,7 +82,7 @@ class AutomatonTowerEntry(UI):
         return False
 
     def _is_difficulty_page(self) -> bool:
-        marker = AUTOMATON_TOWER_LANDING_CHECK if server.lang == "cn" else TOWER_DIFFICULTY_CHECK
+        marker = AUTOMATON_TOWER_LANDING_CHECK if server.lang in ("cn", "global_en") else TOWER_DIFFICULTY_CHECK
         return (self.match_template_color(marker)
                 and self.appear(AUTOMATON_TOWER_CHECK))
 
@@ -123,7 +128,7 @@ class AutomatonTowerEntry(UI):
             in: current screenshot with a possible tower screen
             out: combat season tab or main after a confirmed tower exit
         """
-        if server.lang not in ("cn", "global_cn"):
+        if server.lang not in ("cn", "global_cn", "global_en"):
             return False
         state = self._tower_exit_state()
         if state is None:

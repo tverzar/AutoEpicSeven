@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 OCR_REPEAT_COMBAT_TIMES = ButtonWrapper(
     name='OCR_REPEAT_COMBAT_TIMES',
@@ -49,7 +49,13 @@ REPEAT_COMBAT_TIMES_MAX = ButtonWrapper(
         color=(119, 123, 127),
         button=(940, 419, 973, 436),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/battle/REPEAT_COMBAT_TIMES_MAX.png',
+        area=(939, 419, 974, 438),
+        search=(919, 399, 994, 458),
+        color=(84, 90, 97),
+        button=(939, 419, 974, 438),
+    ),
 )
 REPEAT_COMBAT_TIMES_MINIMUM = ButtonWrapper(
     name='REPEAT_COMBAT_TIMES_MINIMUM',
@@ -67,7 +73,13 @@ REPEAT_COMBAT_TIMES_MINIMUM = ButtonWrapper(
         color=(104, 109, 114),
         button=(564, 419, 598, 436),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/battle/REPEAT_COMBAT_TIMES_MINIMUM.png',
+        area=(565, 419, 597, 438),
+        search=(545, 399, 617, 458),
+        color=(83, 89, 97),
+        button=(565, 419, 597, 438),
+    ),
 )
 REPEAT_COMBAT_TIMES_MINUS = ButtonWrapper(
     name='REPEAT_COMBAT_TIMES_MINUS',

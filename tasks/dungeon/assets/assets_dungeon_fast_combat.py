@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 FAST_COMBAT_LOCKED = ButtonWrapper(
     name='FAST_COMBAT_LOCKED',
@@ -49,7 +49,13 @@ FAST_COMBAT_RESULT_CLOSE = ButtonWrapper(
         color=(146, 138, 130),
         button=(834, 548, 870, 566),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/fast_combat/FAST_COMBAT_RESULT_CLOSE.png',
+        area=(824, 544, 879, 572),
+        search=(804, 524, 899, 592),
+        color=(103, 90, 77),
+        button=(824, 544, 879, 572),
+    ),
 )
 FAST_COMBAT_TIMES_MINUS = ButtonWrapper(
     name='FAST_COMBAT_TIMES_MINUS',

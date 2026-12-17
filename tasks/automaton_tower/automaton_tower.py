@@ -102,7 +102,7 @@ class AutomatonTower(AutomatonTowerEntry):
     _leaf_refill_pending = False
 
     def _unsupported(self) -> bool:
-        if server.lang in ("cn", "global_cn"):
+        if server.lang in ("cn", "global_cn", "global_en"):
             return False
         logger.info(f"Automaton Tower: unsupported language={server.lang}, skip")
         return True
@@ -161,7 +161,8 @@ class AutomatonTower(AutomatonTowerEntry):
 
     def _refill_stamina(self, before: FloorStamina | None) -> bool:
         settings = self.stamina_settings
-        if not settings.enabled or self._unsupported():
+        # The refill dialog has not been observed on the English client: never buy there.
+        if not settings.enabled or self._unsupported() or server.lang == "global_en":
             logger.info("Automaton Tower: insufficient stamina; leaf refill is disabled or unsupported")
             return False
         if before is None or not 0 < before.cost - before.current <= LEAF_STAMINA:
@@ -538,6 +539,7 @@ class AutomatonTower(AutomatonTowerEntry):
                     missing = stamina_before.cost - stamina_before.current
                     if missing > 0 and (
                         not self.stamina_settings.enabled or self._unsupported()
+                        or server.lang == "global_en"
                         or missing > LEAF_STAMINA or refilled
                     ):
                         logger.info("Automaton Tower: insufficient stamina; no leaf refill available")
@@ -782,6 +784,16 @@ class AutomatonTower(AutomatonTowerEntry):
         except ProfileError as exc:
             logger.critical(f"Automaton Tower: invalid settings: {exc}")
             raise RequestHumanTakeover(str(exc)) from exc
+        if server.lang == "global_en":
+            # The device catalog and the level selector OCR are Chinese. Keep the
+            # level chosen in game and take the first offered device.
+            if self.device_policy is not None or self.difficulty != "current":
+                logger.warning(
+                    "Automaton Tower: device profiles and level choice are not available on the "
+                    "English client; use the first offered device and the current level"
+                )
+            self.device_policy = None
+            self.difficulty = "current"
         if self.device_policy is not None:
             self.device_record = DeviceRecord(self.config.config_name, server.lang, self.device_policy.name)
             logger.info(f"Automaton Tower: device profile={self.device_policy.name}")
@@ -836,6 +848,6 @@ class AutomatonTower(AutomatonTowerEntry):
 def debug_step(config, device):
     task = AutomatonTower(config, device=device)
     if task._unsupported():
-        raise SystemExit("月塔仅支持中文客户端")
+        raise SystemExit("月塔不支持当前客户端语言")
     if not task._enter_tower():
         raise SystemExit("未能进入月塔")

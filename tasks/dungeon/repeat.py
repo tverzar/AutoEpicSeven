@@ -167,7 +167,7 @@ class CombatRepeatMixin(TaskConfigMixin):
     }
 
     def _uses_server_repeat_combat(self) -> bool:
-        return server.lang in ("cn", "global_cn")
+        return server.lang in ("cn", "global_cn", "global_en")
 
     def _repeat_leif_step(self) -> int:
         if self._dungeon_domain() == "Hunt" and self._combat_grade() == "Dimensional":

@@ -66,6 +66,6 @@ class RunningDetailTests(unittest.TestCase):
                 self.assertIsNone(detector._detect_background_repeat_combat_state())
 
     def test_unsupported_client_does_not_use_interrupt_state(self):
-        server.set_lang("global_en")
         detector = Detection(SETTLEMENT_WINDOW_CHECK, SETTLEMENT_INTERRUPT)
+        detector._uses_server_repeat_combat = lambda: False
         self.assertFalse(detector._is_repeat_combat_running_window())

@@ -63,7 +63,13 @@ TOWER_SEASON_INFO = ButtonWrapper(
         color=(47, 57, 76),
         button=(595, 685, 685, 708),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/entry/TOWER_SEASON_INFO.png',
+        area=(563, 100, 716, 142),
+        search=(543, 80, 736, 162),
+        color=(65, 74, 97),
+        button=(563, 100, 716, 142),
+    ),
 )
 TOWER_STAGE_CONFIRM = ButtonWrapper(
     name='TOWER_STAGE_CONFIRM',
@@ -81,5 +87,11 @@ TOWER_STAGE_CONFIRM = ButtonWrapper(
         color=(50, 60, 71),
         button=(660, 475, 835, 515),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/entry/TOWER_STAGE_CONFIRM.png',
+        area=(459, 197, 797, 241),
+        search=(439, 177, 817, 261),
+        color=(68, 73, 78),
+        button=(459, 197, 797, 241),
+    ),
 )

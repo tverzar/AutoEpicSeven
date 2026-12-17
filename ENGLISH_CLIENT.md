@@ -30,7 +30,12 @@ that has no English template (icons without text work as-is; Chinese text never 
 | DataUpdate | works | numeric OCR only |
 | MissionReward | partial | rewards are claimed; the daily mission list is read only for Chinese clients |
 
-Not adapted: Combat on the global server (disabled in code), penguin purchases (Chinese only).
+Stamina farming (Combat) works for Hunt and Spirit Altar: Quick Battling and Background Battling,
+including settlement. Episode and Side Story farming targets and Urgent Tasks are not adapted.
+Automaton Tower climbs floors with the level chosen in game and takes the first offered Device;
+device profiles, the level setting and Leif refills are Chinese-only.
+
+Not adapted: penguin purchases (Chinese only).
 
 Two new English-only daily tasks are registered with independent scheduler and
 action toggles, both off by default: **Record of the Journey**

@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ALTER_CHECK = ButtonWrapper(
     name='ALTER_CHECK',
@@ -19,7 +19,13 @@ ALTER_CHECK = ButtonWrapper(
         color=(150, 154, 155),
         button=(107, 152, 177, 186),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/entry/ALTER_CHECK.png',
+        area=(37, 150, 203, 190),
+        search=(17, 130, 223, 210),
+        color=(115, 121, 122),
+        button=(37, 150, 203, 190),
+    ),
 )
 COMMON_ENTRY = ButtonWrapper(
     name='COMMON_ENTRY',
@@ -37,7 +43,13 @@ COMMON_ENTRY = ButtonWrapper(
         color=(67, 84, 91),
         button=(102, 109, 142, 129),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/entry/COMMON_ENTRY.png',
+        area=(88, 108, 156, 133),
+        search=(68, 88, 176, 153),
+        color=(68, 84, 92),
+        button=(88, 108, 156, 133),
+    ),
 )
 CONBAT_ENTRIES = ButtonWrapper(
     name='CONBAT_ENTRIES',
@@ -75,7 +87,13 @@ HUNT_CHECK = ButtonWrapper(
         color=(140, 147, 150),
         button=(38, 152, 107, 186),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/entry/HUNT_CHECK.png',
+        area=(37, 150, 113, 190),
+        search=(17, 130, 133, 210),
+        color=(123, 131, 134),
+        button=(37, 150, 113, 190),
+    ),
 )
 OCR_SEASON_CHECK = ButtonWrapper(
     name='OCR_SEASON_CHECK',
@@ -113,7 +131,13 @@ SEASON_ENTRY = ButtonWrapper(
         color=(91, 105, 108),
         button=(288, 108, 328, 129),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/entry/SEASON_ENTRY.png',
+        area=(266, 108, 351, 133),
+        search=(246, 88, 371, 153),
+        color=(73, 90, 95),
+        button=(266, 108, 351, 133),
+    ),
 )
 SPIRIT_ALTAR = ButtonWrapper(
     name='SPIRIT_ALTAR',

@@ -19,7 +19,13 @@ AUTOMATON_TOWER_BATTLE_START = ButtonWrapper(
         color=(69, 96, 69),
         button=(930, 625, 1265, 695),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_BATTLE_START.png',
+        area=(1122, 642, 1176, 678),
+        search=(1102, 622, 1196, 698),
+        color=(66, 89, 65),
+        button=(1122, 642, 1176, 678),
+    ),
 )
 AUTOMATON_TOWER_CHECK = ButtonWrapper(
     name='AUTOMATON_TOWER_CHECK',
@@ -37,7 +43,13 @@ AUTOMATON_TOWER_CHECK = ButtonWrapper(
         color=(105, 104, 104),
         button=(35, 146, 250, 185),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_CHECK.png',
+        area=(36, 116, 215, 190),
+        search=(16, 96, 235, 210),
+        color=(75, 77, 80),
+        button=(36, 116, 215, 190),
+    ),
 )
 AUTOMATON_TOWER_CHOOSE_TEAM = ButtonWrapper(
     name='AUTOMATON_TOWER_CHOOSE_TEAM',
@@ -55,7 +67,13 @@ AUTOMATON_TOWER_CHOOSE_TEAM = ButtonWrapper(
         color=(45, 79, 44),
         button=(1005, 620, 1265, 700),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_CHOOSE_TEAM.png',
+        area=(1055, 644, 1178, 678),
+        search=(1035, 624, 1198, 698),
+        color=(72, 99, 74),
+        button=(1055, 644, 1178, 678),
+    ),
 )
 AUTOMATON_TOWER_CLEAR = ButtonWrapper(
     name='AUTOMATON_TOWER_CLEAR',
@@ -73,7 +91,13 @@ AUTOMATON_TOWER_CLEAR = ButtonWrapper(
         color=(178, 123, 71),
         button=(520, 240, 770, 320),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_CLEAR.png',
+        area=(535, 268, 752, 314),
+        search=(515, 248, 772, 334),
+        color=(189, 134, 81),
+        button=(535, 268, 752, 314),
+    ),
 )
 AUTOMATON_TOWER_DEVICE_CONFIRM = ButtonWrapper(
     name='AUTOMATON_TOWER_DEVICE_CONFIRM',
@@ -91,7 +115,13 @@ AUTOMATON_TOWER_DEVICE_CONFIRM = ButtonWrapper(
         color=(71, 106, 68),
         button=(643, 620, 875, 695),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_DEVICE_CONFIRM.png',
+        area=(683, 634, 830, 668),
+        search=(663, 614, 850, 688),
+        color=(74, 101, 76),
+        button=(683, 634, 830, 668),
+    ),
 )
 AUTOMATON_TOWER_DEVICE_DIALOG = ButtonWrapper(
     name='AUTOMATON_TOWER_DEVICE_DIALOG',
@@ -109,7 +139,13 @@ AUTOMATON_TOWER_DEVICE_DIALOG = ButtonWrapper(
         color=(60, 42, 28),
         button=(948, 45, 1085, 78),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_DEVICE_DIALOG.png',
+        area=(463, 568, 818, 598),
+        search=(443, 548, 838, 618),
+        color=(58, 57, 56),
+        button=(463, 568, 818, 598),
+    ),
 )
 AUTOMATON_TOWER_ENTER = ButtonWrapper(
     name='AUTOMATON_TOWER_ENTER',
@@ -127,7 +163,13 @@ AUTOMATON_TOWER_ENTER = ButtonWrapper(
         color=(59, 37, 23),
         button=(1030, 620, 1254, 695),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_ENTER.png',
+        area=(1130, 638, 1192, 676),
+        search=(1110, 618, 1212, 696),
+        color=(57, 85, 63),
+        button=(1130, 638, 1192, 676),
+    ),
 )
 AUTOMATON_TOWER_ENTRY = ButtonWrapper(
     name='AUTOMATON_TOWER_ENTRY',
@@ -145,7 +187,13 @@ AUTOMATON_TOWER_ENTRY = ButtonWrapper(
         color=(50, 48, 48),
         button=(640, 176, 924, 680),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_ENTRY.png',
+        area=(694, 184, 866, 220),
+        search=(674, 164, 886, 240),
+        color=(55, 53, 54),
+        button=(694, 184, 866, 220),
+    ),
 )
 AUTOMATON_TOWER_FLOOR_CHECK = ButtonWrapper(
     name='AUTOMATON_TOWER_FLOOR_CHECK',
@@ -163,7 +211,13 @@ AUTOMATON_TOWER_FLOOR_CHECK = ButtonWrapper(
         color=(62, 46, 32),
         button=(760, 360, 860, 410),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_FLOOR_CHECK.png',
+        area=(1060, 338, 1201, 364),
+        search=(1040, 318, 1221, 384),
+        color=(35, 34, 33),
+        button=(1060, 338, 1201, 364),
+    ),
 )
 AUTOMATON_TOWER_LANDING_CHECK = ButtonWrapper(
     name='AUTOMATON_TOWER_LANDING_CHECK',
@@ -181,7 +235,13 @@ AUTOMATON_TOWER_LANDING_CHECK = ButtonWrapper(
         color=(49, 47, 47),
         button=(1066, 289, 1218, 310),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_LANDING_CHECK.png',
+        area=(926, 84, 1036, 116),
+        search=(906, 64, 1056, 136),
+        color=(56, 55, 57),
+        button=(926, 84, 1036, 116),
+    ),
 )
 AUTOMATON_TOWER_NEXT_FLOOR = ButtonWrapper(
     name='AUTOMATON_TOWER_NEXT_FLOOR',
@@ -199,7 +259,13 @@ AUTOMATON_TOWER_NEXT_FLOOR = ButtonWrapper(
         color=(47, 73, 44),
         button=(990, 625, 1265, 695),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_NEXT_FLOOR.png',
+        area=(1132, 645, 1236, 677),
+        search=(1112, 625, 1256, 697),
+        color=(74, 100, 77),
+        button=(1132, 645, 1236, 677),
+    ),
 )
 AUTOMATON_TOWER_PREPARE_CHECK = ButtonWrapper(
     name='AUTOMATON_TOWER_PREPARE_CHECK',
@@ -217,7 +283,13 @@ AUTOMATON_TOWER_PREPARE_CHECK = ButtonWrapper(
         color=(62, 64, 68),
         button=(65, 10, 200, 52),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_PREPARE_CHECK.png',
+        area=(230, 634, 328, 688),
+        search=(210, 614, 348, 708),
+        color=(73, 89, 108),
+        button=(230, 634, 328, 688),
+    ),
 )
 AUTOMATON_TOWER_SPEED_1X = ButtonWrapper(
     name='AUTOMATON_TOWER_SPEED_1X',
@@ -244,7 +316,13 @@ AUTOMATON_TOWER_SPEED_1X = ButtonWrapper(
         color=(35, 37, 43),
         button=(1015, 0, 1115, 75),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_SPEED_1X.png',
+        area=(1050, 14, 1086, 52),
+        search=(1030, 0, 1106, 72),
+        color=(100, 111, 137),
+        button=(1050, 14, 1086, 52),
+    ),
 )
 AUTOMATON_TOWER_SPEED_2X = ButtonWrapper(
     name='AUTOMATON_TOWER_SPEED_2X',
@@ -271,7 +349,13 @@ AUTOMATON_TOWER_SPEED_2X = ButtonWrapper(
         color=(65, 67, 72),
         button=(1015, 0, 1115, 75),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/AUTOMATON_TOWER_SPEED_2X.png',
+        area=(1050, 14, 1086, 52),
+        search=(1030, 0, 1106, 72),
+        color=(115, 117, 121),
+        button=(1050, 14, 1086, 52),
+    ),
 )
 OCR_FLOOR_LIST = ButtonWrapper(
     name='OCR_FLOOR_LIST',
@@ -289,7 +373,13 @@ OCR_FLOOR_LIST = ButtonWrapper(
         color=(72, 57, 45),
         button=(755, 365, 840, 400),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/OCR_FLOOR_LIST.png',
+        area=(1050, 248, 1216, 314),
+        search=(1030, 228, 1236, 334),
+        color=(64, 63, 62),
+        button=(1050, 248, 1216, 314),
+    ),
 )
 OCR_FLOOR_PREPARE = ButtonWrapper(
     name='OCR_FLOOR_PREPARE',
@@ -307,5 +397,11 @@ OCR_FLOOR_PREPARE = ButtonWrapper(
         color=(62, 61, 65),
         button=(925, 115, 1020, 155),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/automaton_tower/OCR_FLOOR_PREPARE.png',
+        area=(924, 108, 1040, 150),
+        search=(904, 88, 1060, 170),
+        color=(50, 47, 51),
+        button=(924, 108, 1040, 150),
+    ),
 )

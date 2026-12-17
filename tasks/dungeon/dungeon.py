@@ -385,11 +385,22 @@ class Combat(
 
         if (
             server.is_oversea_server(self.config.Emulator_PackageName)
-            and server.lang != "global_cn"
+            and server.lang not in ("global_cn", "global_en")
         ):
             logger.info(
-                "Combat: the new global-server repeat flow currently supports Chinese assets only; "
+                "Combat: the new global-server repeat flow currently supports Chinese and English assets only; "
                 f"skip language={server.lang}"
+            )
+            self.task_config.task_delay(server_update=True)
+            return True
+
+        if server.lang == "global_en" and self._configured_dungeon_domain() not in (
+            "Hunt",
+            "SpiritAltar",
+        ):
+            logger.warning(
+                "Combat: the English client currently supports Hunt and Spirit Altar only; "
+                f"skip domain={self._configured_dungeon_domain()}"
             )
             self.task_config.task_delay(server_update=True)
             return True

@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 OCR_SETTLEMENT_PROGRESS = ButtonWrapper(
     name='OCR_SETTLEMENT_PROGRESS',
@@ -39,7 +39,13 @@ SETTLEMENT_CLOSE = ButtonWrapper(
         color=(100, 114, 103),
         button=(617, 613, 664, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/settlement/SETTLEMENT_CLOSE.png',
+        area=(608, 613, 672, 641),
+        search=(588, 593, 692, 661),
+        color=(82, 105, 87),
+        button=(608, 613, 672, 641),
+    ),
 )
 SETTLEMENT_INTERRUPT = ButtonWrapper(
     name='SETTLEMENT_INTERRUPT',
@@ -57,7 +63,13 @@ SETTLEMENT_INTERRUPT = ButtonWrapper(
         color=(102, 112, 127),
         button=(617, 613, 664, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/settlement/SETTLEMENT_INTERRUPT.png',
+        area=(613, 613, 667, 642),
+        search=(593, 593, 687, 662),
+        color=(86, 103, 124),
+        button=(613, 613, 667, 642),
+    ),
 )
 SETTLEMENT_PROCESSING = ButtonWrapper(
     name='SETTLEMENT_PROCESSING',
@@ -75,7 +87,13 @@ SETTLEMENT_PROCESSING = ButtonWrapper(
         color=(64, 99, 129),
         button=(605, 613, 676, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/settlement/SETTLEMENT_PROCESSING.png',
+        area=(579, 613, 702, 641),
+        search=(559, 593, 722, 661),
+        color=(56, 95, 126),
+        button=(579, 613, 702, 641),
+    ),
 )
 SETTLEMENT_SETTLE = ButtonWrapper(
     name='SETTLEMENT_SETTLE',
@@ -93,7 +111,13 @@ SETTLEMENT_SETTLE = ButtonWrapper(
         color=(120, 132, 123),
         button=(617, 613, 665, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/settlement/SETTLEMENT_SETTLE.png',
+        area=(572, 612, 710, 642),
+        search=(552, 592, 730, 662),
+        color=(71, 98, 77),
+        button=(572, 612, 710, 642),
+    ),
 )
 SETTLEMENT_WINDOW_CHECK = ButtonWrapper(
     name='SETTLEMENT_WINDOW_CHECK',

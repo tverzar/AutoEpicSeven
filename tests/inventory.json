@@ -31608,6 +31608,85 @@
       ]
     },
     {
+      "source": "tests/global_en/test_automaton_tower_en.py",
+      "business": "英文客户端月塔",
+      "status": "已纳入",
+      "reason": "月塔在英文客户端的画面识别与层数识别回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_automaton_tower_en.TowerScreenTests.test_templates_match_their_screens_only",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端月塔"
+        },
+        {
+          "id": "tests.global_en.test_automaton_tower_en.TowerScreenTests.test_floor_numbers",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端月塔"
+        },
+        {
+          "id": "tests.global_en.test_automaton_tower_en.TowerScreenTests.test_full_floor_label",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端月塔"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_combat_en.py",
+      "business": "英文客户端体力刷取",
+      "status": "已纳入",
+      "reason": "讨伐与精灵祭坛在英文客户端的画面识别、后台战斗进度与时长识别回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_templates_match_their_screens_only",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
+        },
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_background_battle_progress",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
+        },
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_estimated_duration_on_second_line",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
+        },
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_english_client_uses_background_battling",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
+        }
+      ]
+    },
+    {
       "source": "tests/global_en/test_dimensional_exploration_en.py",
       "business": "次元探查英文客户端",
       "status": "已纳入",

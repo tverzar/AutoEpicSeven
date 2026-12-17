@@ -692,7 +692,7 @@ from tasks.base import page
 
 from tasks.automaton_tower.automaton_tower import AutomatonTower
 task = object.__new__(AutomatonTower)
-assert task._unsupported() == ({lang!r} not in ('cn', 'global_cn'))
+assert task._unsupported() == ({lang!r} not in ('cn', 'global_cn', 'global_en'))
 assert all('automaton_tower' not in node.name for node in page.Page.iter_pages())
 assert all(
     not button.name.startswith('AUTOMATON_TOWER_')

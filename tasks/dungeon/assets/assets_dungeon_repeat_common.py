@@ -1,10 +1,17 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 OCR_REMAINING_TIME = ButtonWrapper(
     name='OCR_REMAINING_TIME',
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/common/OCR_REMAINING_TIME.png',
+        area=(690, 555, 860, 578),
+        search=(670, 535, 880, 598),
+        color=(21, 46, 78),
+        button=(690, 555, 860, 578),
+    ),
     share=Button(
         file='./assets/share/dungeon/repeat/common/OCR_REMAINING_TIME.png',
         area=(559, 541, 989, 570),
@@ -49,7 +56,13 @@ REPEAT_COMBAT_MENU_CHECK = ButtonWrapper(
         color=(105, 108, 112),
         button=(286, 61, 381, 86),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/common/REPEAT_COMBAT_MENU_CHECK.png',
+        area=(286, 61, 502, 89),
+        search=(266, 41, 522, 109),
+        color=(89, 93, 97),
+        button=(286, 61, 502, 89),
+    ),
 )
 REPEAT_COMBAT_OVER = ButtonWrapper(
     name='REPEAT_COMBAT_OVER',
@@ -87,7 +100,13 @@ REPEAT_START = ButtonWrapper(
         color=(107, 122, 109),
         button=(618, 617, 659, 637),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/common/REPEAT_START.png',
+        area=(615, 615, 662, 642),
+        search=(595, 595, 682, 662),
+        color=(81, 105, 84),
+        button=(615, 615, 662, 642),
+    ),
 )
 TAB_AUTO_BATTLE_SETTINGS = ButtonWrapper(
     name='TAB_AUTO_BATTLE_SETTINGS',
@@ -105,7 +124,13 @@ TAB_AUTO_BATTLE_SETTINGS = ButtonWrapper(
         color=(47, 49, 51),
         button=(404, 139, 443, 160),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/common/TAB_AUTO_BATTLE_SETTINGS.png',
+        area=(338, 141, 420, 162),
+        search=(318, 121, 440, 182),
+        color=(42, 44, 47),
+        button=(338, 141, 420, 162),
+    ),
 )
 TAB_AUTO_BATTLE_SETTINGS_CHECK = ButtonWrapper(
     name='TAB_AUTO_BATTLE_SETTINGS_CHECK',
@@ -133,7 +158,13 @@ TAB_AUTO_GEAR_SORT_SETTINGS = ButtonWrapper(
         color=(51, 53, 55),
         button=(741, 139, 780, 160),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/repeat/common/TAB_AUTO_GEAR_SORT_SETTINGS.png',
+        area=(675, 141, 775, 162),
+        search=(655, 121, 795, 182),
+        color=(38, 40, 43),
+        button=(675, 141, 775, 162),
+    ),
 )
 TAB_AUTO_GEAR_SORT_SETTINGS_CHECK = ButtonWrapper(
     name='TAB_AUTO_GEAR_SORT_SETTINGS_CHECK',

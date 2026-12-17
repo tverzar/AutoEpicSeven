@@ -315,7 +315,7 @@ from tasks.base.page import Page, page_main, page_combat_prepare, page_common_ac
 from tasks.activity.limited_activity import LimitedActivityEntry
 combat = object.__new__(Combat)
 combat.config = SimpleNamespace(Emulator_PackageName=server.to_package(server.server))
-assert combat._uses_server_repeat_combat() == (server.lang != "global_en")
+assert combat._uses_server_repeat_combat()
 assert page_combat_prepare.check_button is repeat.REPEAT_COMBAT_MENU
 Page.init_connection(page_main)
 assert page_combat_prepare.parent is not None
@@ -340,6 +340,10 @@ else:
                             task_delay=lambda **kwargs: None)
     assert LimitedActivityEntry(config).run()
     combat.config = config
+    combat._task_config = config
+    combat._rune_balance_enabled = lambda: False
+    combat._configured_dungeon_domain = lambda: "Episode4"
+    type(combat).task_config = property(lambda self: config)
     assert combat.run()
 print("verified", server.lang)
 """
