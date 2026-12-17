@@ -11277,8 +11277,25 @@
             "tests/fixtures/global_en/network_error.png",
             "tests/fixtures/global_en/network_failed_server.png",
             "tests/fixtures/global_en/network_disconnect.png",
+            "tests/fixtures/global_en/network_disconnect_timeout.png",
             "tests/fixtures/global_en/date_changed.png",
             "tests/fixtures/global_en/episode_story_clear.png"
+          ],
+          "status": "已纳入",
+          "reason": "English client regression",
+          "input_kind": "screenshot"
+        },
+        {
+          "id": "tests.global_en.test_login_title.EnglishLoginTitleTests.test_title_is_tappable_only_without_a_dialog",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/global_en/login_title.png",
+            "tests/fixtures/global_en/login_error.png",
+            "tests/fixtures/global_en/network_failed_server.png",
+            "tests/fixtures/global_en/network_disconnect.png",
+            "tests/fixtures/global_en/lobby_no_ui.png"
           ],
           "status": "已纳入",
           "reason": "English client regression",

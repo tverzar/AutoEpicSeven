@@ -478,13 +478,23 @@ class Login(UI):
 
             # Both the CN agreement check and the text-only title use the
             # same empty click area: clicking the checkbox would revoke consent.
-            if self.is_in_login_confirm(interval=2, use_luma=False):
-                self.device.click(LOGIN_CONFIRM)
+            # The English title shows its copyright line while still loading
+            # and ignores taps until it is ready, so retry more slowly and do
+            # not count the retries as a stuck button. `timeout` still applies.
+            english = server_.lang == 'global_en'
+            if self.is_in_login_confirm(interval=6 if english else 2, use_luma=False):
+                if english:
+                    self.device.click_record_remove(LOGIN_CONFIRM)
+                    # This title ignores taps as short as a normal click.
+                    self.device.long_click(LOGIN_CONFIRM, duration=(0.25, 0.35))
+                else:
+                    self.device.click(LOGIN_CONFIRM)
                 logger.info('Clicking to enter game')
                 login_success = True
                 network_error_count = 0
                 self.device.stuck_record_clear()
-                timeout.reset()
+                if not english:
+                    timeout.reset()
                 main_confirm.reset()
                 continue
 

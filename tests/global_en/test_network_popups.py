@@ -12,6 +12,7 @@ class EnglishNetworkPopupTests(unittest.TestCase):
             'network_error': (True, False),
             'network_failed_server': (True, False),
             'network_disconnect': (False, True),
+            'network_disconnect_timeout': (False, True),
             'date_changed': (False, True),
             'episode_story_clear': (False, False),
         }

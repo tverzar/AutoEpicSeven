@@ -94,7 +94,13 @@ LOGIN_CONFIRM = ButtonWrapper(
         color=(158, 146, 112),
         button=(465, 94, 815, 294),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/login/LOGIN_CONFIRM.png',
+        area=(536, 679, 746, 700),
+        search=(516, 659, 766, 720),
+        color=(99, 97, 103),
+        button=(465, 530, 815, 630),
+    ),
 )
 LOGIN_ERROR = ButtonWrapper(
     name='LOGIN_ERROR',
@@ -112,7 +118,13 @@ LOGIN_ERROR = ButtonWrapper(
         color=(159, 132, 144),
         button=(618, 584, 662, 606),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/login/LOGIN_ERROR.png',
+        area=(558, 152, 722, 193),
+        search=(538, 132, 742, 213),
+        color=(76, 81, 85),
+        button=(558, 152, 722, 193),
+    ),
 )
 LOGIN_LOADING = ButtonWrapper(
     name='LOGIN_LOADING',

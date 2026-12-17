@@ -702,6 +702,12 @@ class UI(ResourceBarMixin, MainPage):
         else:
             matcher = self.match_template_luma if use_luma else self.appear
             appear = matcher(LOGIN_CONFIRM, interval=0)
+            # The English marker is the copyright line, which stays readable
+            # underneath login and network error dialogs.
+            if appear and server_.lang == 'global_en' and any(self.appear(button, interval=0) for button in (
+                LOGIN_ERROR, NETWORK_ERROR_DISCONNECT, NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE,
+            )):
+                return False
             if not appear and server_.is_cn_server(self.config.Emulator_PackageName):
                 # Returning CN players can reach a title without the agreement
                 # checkbox. Its fixed age badge gates OCR on ordinary task

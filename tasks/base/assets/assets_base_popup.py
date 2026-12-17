@@ -136,6 +136,13 @@ NETWORK_ERROR_DISCONNECT = ButtonWrapper(
             color=(83, 87, 92),
             button=(542, 201, 740, 241),
         ),
+        Button(
+            file='./assets/global_en/base/popup/NETWORK_ERROR_DISCONNECT.3.png',
+            area=(455, 336, 825, 365),
+            search=(435, 316, 845, 385),
+            color=(47, 56, 66),
+            button=(455, 336, 825, 365),
+        ),
     ],
 )
 NEW_CHARACTER_VIDEO_PASS = ButtonWrapper(
