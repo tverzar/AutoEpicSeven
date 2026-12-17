@@ -658,7 +658,7 @@
     },
     "OpponentType": {
       "name": "對手類型",
-      "help": "NPC：挑戰 NPC 挑戰頁的機器人。Real：挑戰 Opponents 頁的真實玩家，每場戰鬥前依可見英雄等級評估勝率。",
+      "help": "NPC：挑戰 NPC 挑戰頁的機器人。Real：挑戰 Opponents 頁中英雄等級之和適合我方隊伍的真實玩家；沒有合適對手時改打 NPC。",
       "NPC": "NPC 挑戰（機器人）",
       "Real": "真實玩家"
     },

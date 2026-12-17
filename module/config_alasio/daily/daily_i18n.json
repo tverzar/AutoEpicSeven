@@ -537,7 +537,7 @@
     "OpponentType": {
       "zh-CN": {
         "name": "对手类型",
-        "help": "NPC：挑战 NPC 挑战页的机器人。Real：挑战 Opponents 页的真实玩家，每场战斗前按可见英雄等级评估胜率。",
+        "help": "NPC：挑战 NPC 挑战页的机器人。Real：挑战 Opponents 页中英雄等级之和适合我方队伍的真实玩家；没有合适对手时改打 NPC。",
         "option_i18n": {
           "NPC": "NPC 挑战（机器人）",
           "Real": "真实玩家"
@@ -545,7 +545,7 @@
       },
       "en-US": {
         "name": "Opponent Type",
-        "help": "NPC: fight the bots in NPC Challenge. Real: fight players from the Opponents tab and estimate the chance of winning from the visible hero levels before every battle.",
+        "help": "NPC: fight the bots in NPC Challenge. Real: fight players from the Opponents tab whose hero levels are low enough compared with your team; if there is none, the remaining flags go to NPC.",
         "option_i18n": {
           "NPC": "NPC Challenge (bots)",
           "Real": "Real opponents (players)"
@@ -553,7 +553,7 @@
       },
       "ja-JP": {
         "name": "対戦相手の種類",
-        "help": "NPC：NPC チャレンジのボットと戦います。Real：Opponents タブの実プレイヤーと戦い、毎回の戦闘前に表示される英雄レベルから勝率を推定します。",
+        "help": "NPC：NPC チャレンジのボットと戦います。Real：Opponents タブのうち、英雄レベル合計が自分の編成に対して十分低い実プレイヤーと戦います。該当者がいなければ NPC と戦います。",
         "option_i18n": {
           "NPC": "NPC チャレンジ（ボット）",
           "Real": "実際の対戦相手（プレイヤー）"
@@ -561,7 +561,7 @@
       },
       "zh-TW": {
         "name": "對手類型",
-        "help": "NPC：挑戰 NPC 挑戰頁的機器人。Real：挑戰 Opponents 頁的真實玩家，每場戰鬥前依可見英雄等級評估勝率。",
+        "help": "NPC：挑戰 NPC 挑戰頁的機器人。Real：挑戰 Opponents 頁中英雄等級之和適合我方隊伍的真實玩家；沒有合適對手時改打 NPC。",
         "option_i18n": {
           "NPC": "NPC 挑戰（機器人）",
           "Real": "真實玩家"

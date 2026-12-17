@@ -658,7 +658,7 @@
     },
     "OpponentType": {
       "name": "Tipo de rival",
-      "help": "NPC: lucha contra los bots de NPC Challenge. Real: lucha contra jugadores de la pestaña Opponents y estima la probabilidad de victoria según los niveles visibles de sus héroes antes de cada batalla.",
+      "help": "NPC: lucha contra los bots de NPC Challenge. Real: lucha contra jugadores de Opponents cuyos niveles de héroes sean suficientemente bajos frente a tu equipo; si no hay ninguno, gasta el resto en NPC.",
       "NPC": "NPC Challenge (bots)",
       "Real": "Rivales reales (jugadores)"
     },

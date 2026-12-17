@@ -658,7 +658,7 @@
     },
     "OpponentType": {
       "name": "Opponent Type",
-      "help": "NPC: fight the bots in NPC Challenge. Real: fight players from the Opponents tab and estimate the chance of winning from the visible hero levels before every battle.",
+      "help": "NPC: fight the bots in NPC Challenge. Real: fight players from the Opponents tab whose hero levels are low enough compared with your team; if there is none, the remaining flags go to NPC.",
       "NPC": "NPC Challenge (bots)",
       "Real": "Real opponents (players)"
     },

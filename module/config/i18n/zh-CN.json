@@ -658,7 +658,7 @@
     },
     "OpponentType": {
       "name": "对手类型",
-      "help": "NPC：挑战 NPC 挑战页的机器人。Real：挑战 Opponents 页的真实玩家，每场战斗前按可见英雄等级评估胜率。",
+      "help": "NPC：挑战 NPC 挑战页的机器人。Real：挑战 Opponents 页中英雄等级之和适合我方队伍的真实玩家；没有合适对手时改打 NPC。",
       "NPC": "NPC 挑战（机器人）",
       "Real": "真实玩家"
     },
