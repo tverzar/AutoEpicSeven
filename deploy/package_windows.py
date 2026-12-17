@@ -64,7 +64,7 @@ def copy_backend(target, branch):
         "InstallDependencies": "true", "AppAsarUpdate": "false",
         "ReplaceAdb": "false", "AutoConnect": "false",
         "EnableReload": "true", "CheckUpdateInterval": "5", "AutoRestartTime": "null",
-        "WebuiHost": "127.0.0.1",
+        "WebuiHost": "127.0.0.1", "Language": "en-US",
     }
     for key, value in options.items():
         template, count = re.subn(rf"(?m)^([ ]+{key}:).*?$", rf"\g<1> {value}", template)
