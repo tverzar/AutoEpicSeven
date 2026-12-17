@@ -65,7 +65,22 @@ NETWORK_ERROR_ABNORMAL = ButtonWrapper(
             button=(675, 340, 713, 358),
         ),
     ],
-    global_en=None,
+    global_en=[
+        Button(
+            file='./assets/global_en/base/popup/NETWORK_ERROR_ABNORMAL.png',
+            area=(386, 311, 702, 335),
+            search=(366, 291, 722, 355),
+            color=(50, 57, 65),
+            button=(386, 311, 702, 335),
+        ),
+        Button(
+            file='./assets/global_en/base/popup/NETWORK_ERROR_ABNORMAL.2.png',
+            area=(448, 150, 834, 194),
+            search=(428, 130, 854, 214),
+            color=(65, 71, 76),
+            button=(448, 150, 834, 194),
+        ),
+    ],
 )
 NETWORK_ERROR_DISCONNECT = ButtonWrapper(
     name='NETWORK_ERROR_DISCONNECT',
@@ -106,7 +121,22 @@ NETWORK_ERROR_DISCONNECT = ButtonWrapper(
             button=(880, 386, 921, 407),
         ),
     ],
-    global_en=None,
+    global_en=[
+        Button(
+            file='./assets/global_en/base/popup/NETWORK_ERROR_DISCONNECT.png',
+            area=(451, 311, 830, 335),
+            search=(431, 291, 850, 355),
+            color=(50, 58, 66),
+            button=(451, 311, 830, 335),
+        ),
+        Button(
+            file='./assets/global_en/base/popup/NETWORK_ERROR_DISCONNECT.2.png',
+            area=(542, 201, 740, 241),
+            search=(522, 181, 760, 261),
+            color=(83, 87, 92),
+            button=(542, 201, 740, 241),
+        ),
+    ],
 )
 NEW_CHARACTER_VIDEO_PASS = ButtonWrapper(
     name='NEW_CHARACTER_VIDEO_PASS',

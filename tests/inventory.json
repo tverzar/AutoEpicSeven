@@ -11269,6 +11269,22 @@
           "input_kind": "screenshot"
         },
         {
+          "id": "tests.global_en.test_network_popups.EnglishNetworkPopupTests.test_popups_are_classified",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "tests/fixtures/global_en/network_error.png",
+            "tests/fixtures/global_en/network_failed_server.png",
+            "tests/fixtures/global_en/network_disconnect.png",
+            "tests/fixtures/global_en/date_changed.png",
+            "tests/fixtures/global_en/episode_story_clear.png"
+          ],
+          "status": "已纳入",
+          "reason": "English client regression",
+          "input_kind": "screenshot"
+        },
+        {
           "id": "tests.combat.test_episode.LegacyRuleTests.test_episode4_material_plan_mapping",
           "original_id": "test.test_episode.test_episode4_material_plan_mapping",
           "category": "规则测试",
