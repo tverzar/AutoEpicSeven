@@ -31298,6 +31298,15 @@
       "reason": "英文客户端邮件、竞技场、骑士团、秘密商店的模板匹配与文本解析回归；使用已保存截图，不连接设备",
       "cases": [
         {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_mail_text_letter_receive_confirm",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文文字邮件弹窗的领取按钮可识别"
+        },
+        {
           "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_mail_receive",
           "category": "截图识别",
           "requires_device": false,

@@ -97,7 +97,13 @@ RECEIVE_CONFIRM = ButtonWrapper(
         color=(115, 136, 117),
         button=(622, 540, 662, 560),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/RECEIVE_CONFIRM.png',
+        area=(605, 540, 680, 561),
+        search=(585, 520, 700, 581),
+        color=(90, 115, 92),
+        button=(605, 540, 680, 561),
+    ),
 )
 RECEIVE_CONFIRM_LINK = ButtonWrapper(
     name='RECEIVE_CONFIRM_LINK',
