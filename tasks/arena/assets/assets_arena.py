@@ -223,7 +223,13 @@ FAST_BATTLE_RESULT_CONFIRM = ButtonWrapper(
         color=(125, 144, 127),
         button=(726, 608, 766, 628),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/arena/FAST_BATTLE_RESULT_CONFIRM.png',
+        area=(709, 626, 784, 649),
+        search=(689, 606, 804, 669),
+        color=(96, 119, 98),
+        button=(709, 626, 784, 649),
+    ),
 )
 NPC_COMBAT_ENTRY = ButtonWrapper(
     name='NPC_COMBAT_ENTRY',
