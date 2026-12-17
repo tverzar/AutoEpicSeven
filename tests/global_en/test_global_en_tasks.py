@@ -61,6 +61,8 @@ class GlobalEnTemplateTests(unittest.TestCase):
         self.assertTrue(MAIL_CONFIRM_LINK.match_template(link))
         from tasks.arena.assets.assets_arena import FAST_BATTLE_RESULT_CONFIRM
         self.assertTrue(FAST_BATTLE_RESULT_CONFIRM.match_template(load('arena_fast_battle_victory')))
+        from tasks.arena.assets.assets_arena import AUTO_BATTLE_RESULT_CONFIRM
+        self.assertTrue(AUTO_BATTLE_RESULT_CONFIRM.match_template(load('arena_rank_up')))
 
     def test_mail_receive(self):
         self.assert_only_on(MAIL_RECEIVE, 'mailbox', ('knights_aid', 'secret_shop'))

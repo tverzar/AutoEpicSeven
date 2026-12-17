@@ -67,13 +67,22 @@ AUTO_BATTLE_RESULT_CONFIRM = ButtonWrapper(
         color=(126, 143, 128),
         button=(1150, 649, 1190, 669),
     ),
-    global_en=Button(
-        file='./assets/global_en/arena/AUTO_BATTLE_RESULT_CONFIRM.png',
-        area=(1133, 648, 1208, 670),
-        search=(1113, 628, 1228, 690),
-        color=(98, 120, 102),
-        button=(1133, 648, 1208, 670),
-    ),
+    global_en=[
+        Button(
+            file='./assets/global_en/arena/AUTO_BATTLE_RESULT_CONFIRM.png',
+            area=(1133, 648, 1208, 670),
+            search=(1113, 628, 1228, 690),
+            color=(98, 120, 102),
+            button=(1133, 648, 1208, 670),
+        ),
+        Button(
+            file='./assets/global_en/arena/AUTO_BATTLE_RESULT_CONFIRM.2.png',
+            area=(602, 648, 677, 670),
+            search=(582, 628, 697, 690),
+            color=(99, 121, 102),
+            button=(602, 648, 677, 670),
+        ),
+    ],
 )
 AUTO_FIGHT = ButtonWrapper(
     name='AUTO_FIGHT',
