@@ -637,6 +637,7 @@ class CurrentStore(FriendshipGiftMixin, UI):
         skipping_purchase = False
         target_retry = Timer(0.8, count=2).start()
 
+        popup_settle = None
         while 1:
             self.device.screenshot()
 
@@ -709,7 +710,19 @@ class CurrentStore(FriendshipGiftMixin, UI):
                     purchase_interrupted = True
                 continue
 
+            if server.lang == 'global_en' and layout == 'unknown' and current_layout != 'unknown':
+                # The English dialog slides in; a confirm sent on its first
+                # frames is dropped and the layout can still change.
+                if popup_settle is None:
+                    popup_settle = Timer(0.6, count=2).start()
+                if not popup_settle.reached():
+                    continue
             if layout != 'unknown' and current_layout != layout:
+                if server.lang == 'global_en' and clicked_confirm and current_layout != 'unknown':
+                    # The pressed Buy button and the closing dialog can match
+                    # the other layout for a frame after the confirm.
+                    logger.info(f'{item.name}: ignore layout {current_layout} after confirm')
+                    continue
                 purchase_interrupted = True
             elif current_layout != 'unknown' and layout == 'unknown':
                 layout = current_layout
