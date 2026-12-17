@@ -13,6 +13,7 @@ server.set_lang('global_en')
 
 from tasks.automaton_tower.assets import assets_automaton_tower as A  # noqa: E402
 from tasks.automaton_tower.assets import assets_automaton_tower_entry as E  # noqa: E402
+from tasks.automaton_tower.assets import assets_automaton_tower_settlement as S  # noqa: E402
 from tasks.automaton_tower.entry import AutomatonTowerFloorOcr  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures' / 'global_en'
@@ -34,6 +35,9 @@ SCREENS = (
     (A.AUTOMATON_TOWER_NEXT_FLOOR, 'clear', 'prepare'),
     (A.AUTOMATON_TOWER_SPEED_2X, 'battle_2x', 'battle_1x'),
     (A.AUTOMATON_TOWER_SPEED_1X, 'battle_1x', 'battle_2x'),
+    (S.TOWER_CONQUER, 'final_clear', 'clear'),
+    (S.TOWER_CONQUEST_NOTICE, 'conquest_notice', 'final_clear'),
+    (S.TOWER_CONQUERED, 'conquered', 'levels'),
 )
 
 
