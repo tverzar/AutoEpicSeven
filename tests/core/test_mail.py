@@ -20,7 +20,7 @@ class TestMailAssets(unittest.TestCase):
     def test_button_available_keeps_cn_fallback_when_defined(self):
         self.patch_value(server, "lang", "global_en")
         assert Mail._button_available(RECEIVE) is True
-        assert Mail._button_available(GOTO_LINK) is False
+        assert Mail._button_available(GOTO_LINK) is True
 
     def test_skip_goto_link_recognition_only_depends_on_current_lang_assets(self):
         self.patch_value(server, "lang", "global_cn")

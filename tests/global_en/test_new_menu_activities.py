@@ -55,6 +55,7 @@ class NewActivityTemplateTests(unittest.TestCase):
 
     def test_golden_destiny_entry_and_page_markers(self):
         self.assertTrue(GOLDEN_DESTINY_ENTRY.match_template(self.lobby))
+        self.assertTrue(GOLDEN_DESTINY_ENTRY.match_template(load("lobby_day_events")))
         self.assertFalse(GOLDEN_DESTINY_ENTRY.match_template(load("golden_destiny_available")))
         for name in ("golden_destiny_available", "golden_destiny_used"):
             self.assertTrue(GOLDEN_DESTINY_CHECK.match_template(load(name)), name)
@@ -107,6 +108,7 @@ class NewActivityTemplateTests(unittest.TestCase):
 
     def test_artera_templates_and_strike_count_validation(self):
         self.assertTrue(ARTERA_IDLE_FORGE_ENTRY.match_template(self.lobby))
+        self.assertTrue(ARTERA_IDLE_FORGE_ENTRY.match_template(load("lobby_day_events")))
         for name in ("artera_idle_forge", "artera_idle_forge_spent",
                      "artera_idle_forge_crafted"):
             image = load(name)
