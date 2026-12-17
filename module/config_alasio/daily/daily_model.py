@@ -54,7 +54,7 @@ class KnightsTeamBattle(a.GroupBase):
 
 LITERAL_Arena_BurnoutMode = t.Literal['Daily', 'Burnout']
 LITERAL_Arena_OpponentType = t.Literal['NPC', 'Real']
-LITERAL_Arena_RealOpponentMinWinChance = t.Literal[50, 60, 70, 80, 90]
+LITERAL_Arena_RealOpponentMaxLevelPercent = t.Literal[50, 60, 70, 75, 80, 90, 100]
 LITERAL_Arena_WeeklyReward = t.Literal['Skystone', 'MysticMedals']
 
 
@@ -65,7 +65,7 @@ class Arena(a.GroupBase):
     ClaimBattlePassRewards: bool = True
     NPCCombat: bool = True
     OpponentType: LITERAL_Arena_OpponentType = 'NPC'
-    RealOpponentMinWinChance: LITERAL_Arena_RealOpponentMinWinChance = 70
+    RealOpponentMaxLevelPercent: LITERAL_Arena_RealOpponentMaxLevelPercent = 80
     NPCCombatFastBattle: bool = True
     NPCCombatCount: int = 5
     WeeklyReward: LITERAL_Arena_WeeklyReward = 'Skystone'

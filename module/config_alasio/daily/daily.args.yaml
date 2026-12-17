@@ -89,14 +89,16 @@ Arena:
       option:
       - NPC
       - Real
-    RealOpponentMinWinChance:
-      value: 70
+    RealOpponentMaxLevelPercent:
+      value: 80
       option:
       - 50
       - 60
       - 70
+      - 75
       - 80
       - 90
+      - 100
     NPCCombatFastBattle: true
     NPCCombatCount: 5
     WeeklyReward:

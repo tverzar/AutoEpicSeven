@@ -46,11 +46,15 @@ from tasks.arena.assets.assets_arena_real_opponents import (
     REAL_REFRESH_FREE,
 )
 from tasks.arena.real_opponents import (
+    FULL_TEAM_LEVEL_SUM,
     choose_best_opponent,
+    is_opponent_allowed,
     read_arena_rating,
     read_real_opponents,
     read_team_cp,
+    read_team_levels,
 )
+from tasks.base.assets.assets_base_page import BACK
 from tasks.arena.stats import load_records, record_real_battle, summarize_records
 
 
@@ -94,6 +98,9 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
     _arena_real_fallback = False
     _arena_real_refreshes = 0
     _arena_real_refresh = None
+    # Sum of our team's hero levels once read this run; 0 = could not be read.
+    _arena_real_own_sum = None
+    ARENA_REAL_TEAM_READ_SECONDS = 6
 
     ARENA_NPC_STAGE_SEEK = "seek_npc_lane"
     ARENA_NPC_STAGE_SELECT = "select_opponent"
@@ -177,13 +184,42 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
             == "real"
         )
 
-    def _real_opponent_min_win_chance(self) -> int:
-        raw = getattr(self.config, "Arena_RealOpponentMinWinChance", 70)
+    def _real_opponent_max_level_percent(self) -> int:
+        raw = getattr(self.config, "Arena_RealOpponentMaxLevelPercent", 80)
         try:
             value = int(raw)
         except (TypeError, ValueError):
-            value = 70
+            value = 80
         return max(0, min(100, value))
+
+    def _verify_real_opponent(self, opponent, timer: Timer) -> str:
+        """
+        Compare the chosen opponent with our team on the preparation screen.
+
+        Returns:
+            str: wait / fight / back
+        """
+        if opponent is None or self._arena_real_own_sum == 0:
+            return "back"
+        levels = read_team_levels(self.device.image, lang=resolve_ocr_lang(self.config))
+        if not levels:
+            if not timer.started():
+                timer.start()
+            if not timer.reached():
+                return "wait"
+            logger.warning("Arena Real: cannot read our team levels, leave real opponents")
+            self._arena_real_own_sum = 0
+            return "back"
+        timer.clear()
+        self._arena_real_own_sum = sum(levels)
+        percent = self._real_opponent_max_level_percent()
+        allowed = is_opponent_allowed(opponent.levels, percent, sum(levels))
+        logger.info(
+            f"Arena Real: our levels {list(levels)} = {sum(levels)}, opponent "
+            f"{list(opponent.levels)} = {sum(opponent.levels)}, limit {percent}% -> "
+            f"{'fight' if allowed else 'too strong, go back'}"
+        )
+        return "fight" if allowed else "back"
 
     def _persist_real_battle_stats(
         self,
@@ -197,7 +233,8 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
             record = record_real_battle(
                 config_name=config_name,
                 opponent=opponent,
-                min_win_chance=self._real_opponent_min_win_chance(),
+                max_level_percent=self._real_opponent_max_level_percent(),
+                own_level_sum=self._arena_real_own_sum or None,
                 own_team_cp=own_team_cp,
                 rating_before=rating_before,
                 rating_after=rating_after,
@@ -377,6 +414,8 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
         real_team_cp = None
         real_team_cp_checked = False
         real_stats_recorded = False
+        real_verified = False
+        team_read_timer = Timer(self.ARENA_REAL_TEAM_READ_SECONDS, count=6).clear()
 
         while 1:
             if skip_first_screenshot:
@@ -524,11 +563,15 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                     select_lost_timer.clear()
 
                     if real_choice is None:
+                        real_verified = False
+                        if self._arena_real_own_sum == 0:
+                            return "no_safe_opponent"
                         opponents = read_real_opponents(
                             self.device.image, lang=resolve_ocr_lang(self.config)
                         )
-                        minimum = self._real_opponent_min_win_chance()
-                        best = choose_best_opponent(opponents, minimum)
+                        percent = self._real_opponent_max_level_percent()
+                        own_sum = self._arena_real_own_sum or FULL_TEAM_LEVEL_SUM
+                        best = choose_best_opponent(opponents, percent, own_sum)
                         if best is None:
                             if not no_target_timer.started():
                                 no_target_timer.start()
@@ -545,15 +588,13 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                                 f"Arena Real: opponent #{opponent.index + 1} "
                                 f"{opponent.name}: levels={list(opponent.levels)}, "
                                 f"points={opponent.points}, "
-                                f"estimated win={opponent.win_chance}%"
+                                f"level sum={sum(opponent.levels) if opponent.levels else 'unreadable'}"
                             )
                         if best is None:
-                            if opponents:
-                                best_chance = max(item.win_chance for item in opponents)
-                                logger.info(
-                                    f"Arena Real: best estimated win chance {best_chance}% "
-                                    f"is below configured minimum {minimum}%"
-                                )
+                            logger.info(
+                                f"Arena Real: no readable opponent within {percent}% "
+                                f"of our {own_sum} levels"
+                            )
                             if self._start_real_refresh():
                                 timeout.reset()
                                 continue
@@ -561,8 +602,8 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                         real_choice = best
                         logger.info(
                             f"Arena Real: chose opponent #{best.index + 1} {best.name}: "
-                            f"levels={list(best.levels)}, estimated win={best.win_chance}% "
-                            f"(minimum {minimum}%)"
+                            f"levels={list(best.levels)}, sum={sum(best.levels)} "
+                            f"(limit {percent}% of {own_sum})"
                         )
 
                     if not real_row_clicked:
@@ -733,6 +774,16 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                     # Keep the verified snapshot through toggle/start retries;
                     # later rounds use the existing confirmed-battle deduction.
                     check_flags = False
+
+                if real_mode and not real_verified:
+                    verdict = self._verify_real_opponent(real_choice, team_read_timer)
+                    if verdict == "wait":
+                        continue
+                    if verdict == "back":
+                        if self.appear_then_click(BACK, interval=2):
+                            timeout.reset()
+                        continue
+                    real_verified = True
 
                 if real_mode and not real_team_cp_checked:
                     real_team_cp_checked = True
@@ -929,6 +980,7 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
         self._arena_npc_stop_reason = None
         self._arena_real_fallback = False
         self._arena_real_refreshes = 0
+        self._arena_real_own_sum = None
         config = self.task_config
         raw_count = getattr(config.Arena, "NPCCombatCount", 5)
         self._arena_daily_budget = DailyBudget(config, "Arena", {"arena": raw_count})

@@ -77,7 +77,7 @@ DYNAMIC_HIDE_TARGETS = STATIC_HIDE_TARGETS | frozenset({
     'Arena.Arena.NPCCombatFastBattle',
     'Arena.Arena.NPCCombatCount',
     'Arena.Arena.OpponentType',
-    'Arena.Arena.RealOpponentMinWinChance',
+    'Arena.Arena.RealOpponentMaxLevelPercent',
     'Arena.Arena.BurnoutMode',
     *(f'Pets.Pets.{arg}' for arg in (
         'ReleaseGradeS', 'ReleaseGradeA', 'ReleaseGradeB', 'ReleaseGradeC',
@@ -161,13 +161,13 @@ def iter_hidden_args(data: dict[str, Any]) -> Iterator[str]:
         yield 'Arena.Arena.NPCCombatFastBattle'
         yield 'Arena.Arena.NPCCombatCount'
         yield 'Arena.Arena.OpponentType'
-        yield 'Arena.Arena.RealOpponentMinWinChance'
+        yield 'Arena.Arena.RealOpponentMaxLevelPercent'
         # Burnout mode reruns arena when flags refill; without NPC combat
         # nothing consumes flags, so the option is meaningless.
         yield 'Arena.Arena.BurnoutMode'
     else:
         if deep_get(data, 'Arena.Arena.OpponentType', default='NPC') != 'Real':
-            yield 'Arena.Arena.RealOpponentMinWinChance'
+            yield 'Arena.Arena.RealOpponentMaxLevelPercent'
         if normalize_execution_mode(
             deep_get(data, 'Arena.Arena.BurnoutMode', default=EXECUTION_MODE_DAILY)
         ) == EXECUTION_MODE_BURNOUT:

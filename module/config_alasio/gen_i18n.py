@@ -12,7 +12,7 @@ class AesIndexGenerator(IndexGenerator):
     def daily_i18n(cls, data):
         source = Path(cls.entry.root) / 'module' / 'config' / 'i18n'
         legacy_daily_args = {
-            'Arena': ('OpponentType', 'RealOpponentMinWinChance'),
+            'Arena': ('OpponentType', 'RealOpponentMaxLevelPercent'),
             'Pets': (
                 'AutoReleaseLowGrade', 'ReleaseGradeS', 'ReleaseGradeA',
                 'ReleaseGradeB', 'ReleaseGradeC', 'ReleaseGradeD',

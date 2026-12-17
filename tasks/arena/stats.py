@@ -53,11 +53,12 @@ def _infer_arena_outcome(
 def build_record(
     config_name: str,
     opponent: RealOpponent,
-    min_win_chance: int,
+    max_level_percent: int,
     own_team_cp: int | None,
     rating_before: int | None,
     rating_after: int | None,
     now: datetime | None = None,
+    own_level_sum: int | None = None,
 ) -> dict[str, Any]:
     levels = [int(level) for level in opponent.levels]
     delta = (
@@ -80,7 +81,8 @@ def build_record(
         "level60_count": sum(1 for level in levels if level >= 60),
         "own_team_cp": own_team_cp,
         "win_chance_estimate": int(opponent.win_chance),
-        "min_win_chance": int(min_win_chance),
+        "max_level_percent": int(max_level_percent),
+        "own_level_sum": own_level_sum,
         "rating_before": rating_before,
         "rating_after": rating_after,
         "rating_delta": delta,
@@ -103,17 +105,19 @@ def append_record(
 def record_real_battle(
     config_name: str,
     opponent: RealOpponent,
-    min_win_chance: int,
+    max_level_percent: int,
     own_team_cp: int | None,
     rating_before: int | None,
     rating_after: int | None,
     stats_dir: str | Path | None = None,
     now: datetime | None = None,
+    own_level_sum: int | None = None,
 ) -> dict[str, Any]:
     record = build_record(
         config_name=config_name,
         opponent=opponent,
-        min_win_chance=min_win_chance,
+        max_level_percent=max_level_percent,
+        own_level_sum=own_level_sum,
         own_team_cp=own_team_cp,
         rating_before=rating_before,
         rating_after=rating_after,

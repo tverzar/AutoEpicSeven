@@ -31810,7 +31810,7 @@
           "reason": "按可见英雄等级估算胜率并限制在 0–100"
         },
         {
-          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_choose_best_opponent_respects_minimum_chance",
+          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_choose_best_opponent_compares_level_sums",
           "category": "规则",
           "requires_device": false,
           "has_automatic_assertion": true,
@@ -31819,7 +31819,7 @@
           "reason": "只选择达到最低预计胜率的最弱对手"
         },
         {
-          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_parser_fails_closed_for_missing_or_impossible_rows",
+          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_parser_rejects_a_row_with_any_unread_hero",
           "category": "OCR解析",
           "requires_device": false,
           "has_automatic_assertion": true,
@@ -31889,6 +31889,51 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "无安全对手时回退到 NPC"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_unreadable_opponent_is_never_chosen",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按英雄等级之和比较双方队伍"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentLiveCaptureTests.test_every_hero_level_is_read_from_live_lists",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按英雄等级之和比较双方队伍"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentLiveCaptureTests.test_own_team_levels_from_live_prepare_screens",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按英雄等级之和比较双方队伍"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_opponent_is_verified_against_our_team_before_start",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按英雄等级之和比较双方队伍"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_unreadable_own_team_never_starts_a_fight",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按英雄等级之和比较双方队伍"
         },
         {
           "id": "tests.arena.test_real_opponents.RealOpponentConfigTests.test_new_arena_options_and_hidden_relationships",

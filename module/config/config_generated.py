@@ -107,7 +107,7 @@ class GeneratedConfig:
     Arena_ClaimBattlePassRewards = True
     Arena_NPCCombat = True
     Arena_OpponentType = 'NPC'  # NPC, Real
-    Arena_RealOpponentMinWinChance = 70  # 50, 60, 70, 80, 90
+    Arena_RealOpponentMaxLevelPercent = 80  # 50, 60, 70, 75, 80, 90, 100
     Arena_NPCCombatFastBattle = True
     Arena_BurnoutMode = 'Daily'  # Daily, Burnout
     Arena_NPCCombatCount = 5

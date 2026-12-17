@@ -1,10 +1,10 @@
-"""Read and estimate the strength of real opponents shown in Arena → Opponents.
+"""Read real opponents shown in Arena → Opponents and compare them with our team.
 
-The opponent list shows up to four defence heroes per player and their visible
-level badges (1–60).  There is no reliable opponent CP on this list, so the
-estimate below is deliberately simple and transparent: it compares the sum of
-the visible hero levels with a full four-hero level-60 team.  It is a heuristic
-for choosing a safer opponent, not a prediction of the battle result.
+The game never shows an opponent's CP. What it does show is up to four defence
+heroes per player with their level badges (1–60), so an opponent is judged by
+the sum of those levels against the sum of our own team's levels, read on the
+battle preparation screen. Gear is invisible: this picks a safer opponent, it
+does not predict the battle.
 """
 
 from __future__ import annotations
@@ -20,12 +20,23 @@ from tasks.arena.assets.assets_arena_real_opponents import OCR_ARENA_RATING, OCR
 
 
 # Screen regions in the 1280×720 client. Text region includes the name and
-# points columns; the level region contains only the hero portraits/badges.
+# points columns.
 TEXT_READ_AREA = (385, 170, 940, 540)
-LEVEL_READ_AREA = (560, 170, 940, 540)
-LEVEL_OCR_SCALE = 2.0
 ROW_BANDS = ((170, 298), (298, 430), (430, 540))
 FULL_TEAM_LEVEL_SUM = 4 * 60
+
+# Portraits sit on a fixed grid. Each badge is read on its own, so a hero whose
+# level cannot be read stays visible as a hero instead of vanishing from the sum.
+SLOT_CENTERS_X = (616, 698, 780, 862)
+ROW_CENTERS_Y = (230, 358, 486)
+PORTRAIT_HALF_SIZE = 18
+PORTRAIT_MIN_STD = 27  # empty slots measure below 20, portraits above 34
+BADGE_OFFSET = (17, -35, 41, -15)
+BADGE_OCR_SCALE = 3.0
+
+# Our formation on the battle preparation screen.
+TEAM_LEVEL_READ_AREA = (150, 80, 545, 450)
+TEAM_LEVEL_OCR_SCALE = 2.0
 
 
 @dataclass(frozen=True)
@@ -53,44 +64,40 @@ def estimate_win_chance(levels) -> int:
     return max(0, min(100, int(round(100.0 * (1.0 - strength)))))
 
 
-def parse_real_opponents(text_results, level_results) -> tuple[RealOpponent, ...]:
-    """Build the three opponent rows from OCR results, failing closed.
+def parse_real_opponents(text_results, slot_levels) -> tuple[RealOpponent, ...]:
+    """Build the three opponent rows.
 
-    Returns an empty tuple when any of the three rows has no readable hero
-    levels or an impossible badge count.  A partial/unknown list must never
-    authorize a real-opponent battle.
+    Args:
+        text_results: OCR results of names and points.
+        slot_levels: per row, per portrait slot: None for an empty slot,
+            otherwise the raw OCR text of that hero's level badge.
+
+    A row with no heroes, a gap between heroes or any unreadable level gets
+    empty `levels`, which makes it ineligible. An empty tuple means that no row
+    at all could be read.
     """
-    levels_by_row: dict[int, list[tuple[float, int]]] = {}
-    for result in level_results:
-        text = re.sub(r"\D", "", str(getattr(result, "ocr_text", "")))
-        if len(text) not in (1, 2):
-            continue
-        level = int(text)
-        if not 1 <= level <= 60:
-            continue
-        try:
-            score = float(getattr(result, "score", 1.0))
-        except (TypeError, ValueError):
-            score = 1.0
-        if score < 0.5:
-            continue
-        left, top, right, bottom = result.box
-        row = _row_index((top + bottom) / 2)
-        if row is None:
-            continue
-        center_x = (left + right) / 2
-        levels_by_row.setdefault(row, []).append((center_x, level))
-
     levels: dict[int, tuple[int, ...]] = {}
-    for row, entries in levels_by_row.items():
-        entries.sort(key=lambda item: item[0])
-        if 1 <= len(entries) <= 4:
-            levels[row] = tuple(level for _, level in entries)
-    if set(levels) != {0, 1, 2}:
+    for row in range(3):
+        slots = list(slot_levels[row])
+        while slots and slots[-1] is None:
+            slots.pop()
+        values = []
+        for raw in slots:
+            digits = re.sub(r"\D", "", raw or "")
+            level = int(digits) if len(digits) in (1, 2) else 0
+            if 60 < level < 70:
+                # Level 60 is the cap; the badge border often reads as a 1.
+                level = 60
+            if not 1 <= level <= 60:
+                values = []
+                break
+            values.append(level)
+        levels[row] = tuple(values)
+    if not any(levels.values()):
         return ()
 
-    names: dict[int, tuple[str, float]] = {}
     points: dict[int, int] = {}
+    names: dict[int, tuple[str, float]] = {}
     for result in text_results:
         text = str(getattr(result, "ocr_text", "")).strip()
         if not text:
@@ -125,61 +132,87 @@ def parse_real_opponents(text_results, level_results) -> tuple[RealOpponent, ...
     return tuple(opponents)
 
 
+def read_slot_levels(image, lang: str = "en") -> tuple[tuple[str | None, ...], ...]:
+    rows = []
+    half = PORTRAIT_HALF_SIZE
+    left, top, right, bottom = BADGE_OFFSET
+    for y in ROW_CENTERS_Y:
+        slots = []
+        for x in SLOT_CENTERS_X:
+            if image[y - half:y + half, x - half:x + half].std() < PORTRAIT_MIN_STD:
+                slots.append(None)
+                continue
+            badge = cv2.resize(
+                image[y + top:y + bottom, x + left:x + right],
+                None,
+                fx=BADGE_OCR_SCALE,
+                fy=BADGE_OCR_SCALE,
+                interpolation=cv2.INTER_CUBIC,
+            )
+            region = SimpleNamespace(
+                area=(0, 0, badge.shape[1], badge.shape[0]), name="ArenaRealOpponentLevel"
+            )
+            slots.append(
+                Ocr(region, lang=lang, name="ArenaRealOpponentLevel").ocr_single_line(
+                    badge, direct_ocr=True
+                )
+            )
+        rows.append(tuple(slots))
+    return tuple(rows)
+
+
 def read_real_opponents(image, lang: str = "en") -> tuple[RealOpponent, ...]:
     """OCR the real-opponent list from a 1280×720 RGB screenshot."""
     text_region = SimpleNamespace(area=TEXT_READ_AREA, name="ArenaRealOpponentText")
     text_results = Ocr(text_region, lang=lang, name="ArenaRealOpponentText").detect_and_ocr(
         image
     )
+    return parse_real_opponents(text_results, read_slot_levels(image, lang=lang))
 
-    left, top, right, bottom = LEVEL_READ_AREA
-    level_crop = image[top:bottom, left:right]
-    if level_crop.size == 0:
-        return ()
-    scaled = cv2.resize(
-        level_crop,
+
+def read_team_levels(image, lang: str = "en") -> tuple[int, ...]:
+    """Levels of our heroes on the battle preparation screen, empty if unreadable.
+
+    A missed badge lowers our sum, which only makes the opponent check stricter.
+    """
+    left, top, right, bottom = TEAM_LEVEL_READ_AREA
+    crop = cv2.resize(
+        image[top:bottom, left:right],
         None,
-        fx=LEVEL_OCR_SCALE,
-        fy=LEVEL_OCR_SCALE,
+        fx=TEAM_LEVEL_OCR_SCALE,
+        fy=TEAM_LEVEL_OCR_SCALE,
         interpolation=cv2.INTER_CUBIC,
     )
-    region = SimpleNamespace(
-        area=(0, 0, scaled.shape[1], scaled.shape[0]), name="ArenaRealOpponentLevels"
-    )
-    raw_levels = Ocr(region, lang=lang, name="ArenaRealOpponentLevels").detect_and_ocr(
-        scaled, direct_ocr=True
-    )
-    level_results = []
-    for result in raw_levels:
-        x0, y0, x1, y1 = result.box
-        level_results.append(
-            SimpleNamespace(
-                ocr_text=result.ocr_text,
-                score=result.score,
-                box=(
-                    left + x0 / LEVEL_OCR_SCALE,
-                    top + y0 / LEVEL_OCR_SCALE,
-                    left + x1 / LEVEL_OCR_SCALE,
-                    top + y1 / LEVEL_OCR_SCALE,
-                ),
-            )
-        )
-    return parse_real_opponents(text_results, level_results)
+    region = SimpleNamespace(area=(0, 0, crop.shape[1], crop.shape[0]), name="ArenaTeamLevels")
+    levels = []
+    for result in Ocr(region, lang=lang, name="ArenaTeamLevels").detect_and_ocr(
+        crop, direct_ocr=True
+    ):
+        text = str(result.ocr_text).strip()
+        if result.score < 0.5 or not re.fullmatch(r"\d{1,2}", text):
+            continue
+        if 1 <= int(text) <= 60:
+            levels.append(int(text))
+    return tuple(levels) if 1 <= len(levels) <= 4 else ()
+
+
+def is_opponent_allowed(levels, max_percent: int, own_level_sum: int) -> bool:
+    return bool(levels) and sum(levels) * 100 <= max_percent * own_level_sum
 
 
 def choose_best_opponent(
-    opponents: tuple[RealOpponent, ...], min_win_chance: int
+    opponents: tuple[RealOpponent, ...],
+    max_percent: int,
+    own_level_sum: int = FULL_TEAM_LEVEL_SUM,
 ) -> RealOpponent | None:
-    """Return the weakest readable opponent if its estimate meets the threshold."""
-    if not opponents:
+    """Return the opponent with the lowest level sum among the allowed ones."""
+    allowed = [
+        opponent for opponent in opponents
+        if is_opponent_allowed(opponent.levels, max_percent, own_level_sum)
+    ]
+    if not allowed:
         return None
-    best = sorted(
-        opponents,
-        key=lambda opponent: (-opponent.win_chance, len(opponent.levels), opponent.index),
-    )[0]
-    if best.win_chance < min_win_chance:
-        return None
-    return best
+    return min(allowed, key=lambda item: (sum(item.levels), len(item.levels), item.index))
 
 
 def _first_integer(text: str) -> int | None:

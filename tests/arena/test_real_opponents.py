@@ -31,6 +31,7 @@ from tasks.arena.real_opponents import (  # noqa: E402
     read_arena_rating,
     read_real_opponents,
     read_team_cp,
+    read_team_levels,
 )
 from tasks.arena.stats import (
     format_summary,
@@ -63,48 +64,39 @@ class RealOpponentEstimateTests(unittest.TestCase):
         self.assertEqual(estimate_win_chance([]), 0)
         self.assertEqual(estimate_win_chance([60, 60, 60]), 25)
 
-    def test_choose_best_opponent_respects_minimum_chance(self):
+    def test_choose_best_opponent_compares_level_sums(self):
         opponents = (
-            RealOpponent(0, "Weak", 3046, (5,), 98),
-            RealOpponent(1, "Strong", 3442, (60, 60, 60, 60), 0),
-            RealOpponent(2, "Mixed", 3607, (1, 5, 14, 5), 90),
+            RealOpponent(0, "Full", 3442, (60, 60, 60, 60), 0),
+            RealOpponent(1, "Mixed", 3228, (60, 60, 50, 31), 16),
+            RealOpponent(2, "Two", 3560, (60, 50), 54),
         )
-        self.assertEqual(choose_best_opponent(opponents, 70), opponents[0])
-        self.assertEqual(choose_best_opponent(opponents, 99), None)
-        self.assertIsNone(choose_best_opponent((), 0))
+        self.assertEqual(choose_best_opponent(opponents, 80, 240), opponents[2])
+        self.assertIsNone(choose_best_opponent(opponents[:2], 80, 240))
+        self.assertEqual(choose_best_opponent(opponents[:2], 90, 240), opponents[1])
+        # The same opponent is too strong for a weaker team of ours.
+        self.assertIsNone(choose_best_opponent(opponents, 80, 120))
+        self.assertIsNone(choose_best_opponent((), 100))
 
-    def test_parser_fails_closed_for_missing_or_impossible_rows(self):
+    def test_unreadable_opponent_is_never_chosen(self):
+        unknown = RealOpponent(0, "Unknown", None, (), 0)
+        self.assertIsNone(choose_best_opponent((unknown,), 100, 240))
+
+    def test_parser_rejects_a_row_with_any_unread_hero(self):
         text = [
             mark("Bobu", (398, 206, 511, 230)),
             mark("3,046 pts.", (397, 243, 486, 270)),
-            mark("Kuroboshi", (398, 334, 482, 355)),
-            mark("3,442 pts.", (395, 373, 485, 398)),
-            mark("Germz", (396, 462, 453, 485)),
-            mark("3.607 pts.", (397, 502, 486, 524)),
+            mark("SAURON", (398, 334, 482, 355)),
+            mark("3,480 pts.", (395, 373, 485, 398)),
         ]
-        levels = [
-            mark("05", (634, 195, 655, 214)),
-            mark("60", (634, 322, 658, 342)),
-            mark("60", (718, 322, 742, 343)),
-            mark("60", (800, 323, 822, 342)),
-            mark("60", (883, 323, 904, 342)),
-            mark("01", (635, 452, 657, 470)),
-            mark("05", (718, 452, 741, 470)),
-            mark("14", (801, 452, 824, 470)),
-            mark("05", (883, 452, 904, 470)),
-        ]
-        opponents = parse_real_opponents(text, levels)
-        self.assertEqual(len(opponents), 3)
+        rows = (("05", None, None, None), ("60", "50", "", "60"), ("60", None, "60", None))
+        opponents = parse_real_opponents(text, rows)
         self.assertEqual(opponents[0], RealOpponent(0, "Bobu", 3046, (5,), 98))
-        self.assertEqual(opponents[1].levels, (60, 60, 60, 60))
-        self.assertEqual(opponents[2].levels, (1, 5, 14, 5))
-        self.assertEqual(opponents[2].points, 3607)
-        missing_third_row = [item for item in levels if item.box[1] < 430]
-        self.assertEqual(parse_real_opponents(text, missing_third_row), ())
-        impossible = levels + [
-            mark("60", (x, 195, x + 20, 214)) for x in (665, 700, 735, 770)
-        ]
-        self.assertEqual(parse_real_opponents(text, impossible), ())
+        self.assertEqual(opponents[1].levels, ())
+        self.assertEqual(opponents[2].levels, ())
+        self.assertEqual(parse_real_opponents(text, ((None,) * 4,) * 3), ())
+        self.assertEqual(parse_real_opponents(text, (("71",), ("",), ("0",))), ())
+        capped = parse_real_opponents(text, (("60", "61"), ("",), ("",)))
+        self.assertEqual(capped[0].levels, (60, 60))
 
 
 class RealOpponentLiveCaptureTests(unittest.TestCase):
@@ -143,8 +135,21 @@ class RealOpponentLiveCaptureTests(unittest.TestCase):
         self.assertEqual(opponents[0].win_chance, 98)
         self.assertEqual(opponents[1].win_chance, 0)
         self.assertEqual(opponents[2].win_chance, 90)
-        self.assertEqual(choose_best_opponent(opponents, 70), opponents[0])
-        self.assertIsNone(choose_best_opponent(opponents, 99))
+        self.assertEqual(choose_best_opponent(opponents, 80), opponents[0])
+
+    def test_every_hero_level_is_read_from_live_lists(self):
+        expected = {
+            "refresh_free": [(60, 60, 60, 60), (60, 60, 50, 32), (60, 60, 60, 60)],
+            "refresh_timer": [(60, 60, 60, 60), (60, 60, 50, 31), (60, 50, 43, 60)],
+            "after_victories": [(40, 50, 60, 5), (60, 60, 60, 60), (50,)],
+        }
+        for name, levels in expected.items():
+            opponents = read_real_opponents(load(f"arena_real_{name}"), lang="en")
+            self.assertEqual([item.levels for item in opponents], levels, name)
+
+    def test_own_team_levels_from_live_prepare_screens(self):
+        for name in ("arena_real_prepare", "arena_real_prepare_full"):
+            self.assertEqual(read_team_levels(load(name), lang="en"), (60,) * 4, name)
 
     def test_rating_and_own_team_cp_ocr_from_live_screenshots(self):
         self.assertEqual(read_arena_rating(self.image, lang="en"), 2986)
@@ -176,7 +181,7 @@ class RealOpponentStatsTests(unittest.TestCase):
             win = record_real_battle(
                 "en_dev",
                 weak,
-                min_win_chance=70,
+                max_level_percent=80,
                 own_team_cp=419393,
                 rating_before=2986,
                 rating_after=3004,
@@ -194,7 +199,7 @@ class RealOpponentStatsTests(unittest.TestCase):
             loss = record_real_battle(
                 "en_dev",
                 RealOpponent(2, "Level 50", 3600, (50,), 79),
-                min_win_chance=70,
+                max_level_percent=80,
                 own_team_cp=419393,
                 rating_before=3004,
                 rating_after=2986,
@@ -204,7 +209,7 @@ class RealOpponentStatsTests(unittest.TestCase):
             unknown = record_real_battle(
                 "en_dev",
                 strong,
-                min_win_chance=70,
+                max_level_percent=80,
                 own_team_cp=None,
                 rating_before=None,
                 rating_after=3004,
@@ -241,7 +246,7 @@ class RealOpponentStatsTests(unittest.TestCase):
         task = object.__new__(ArenaNpcCombatMixin)
         task.config = SimpleNamespace(
             config_name="unit_stats",
-            Arena_RealOpponentMinWinChance=70,
+            Arena_RealOpponentMaxLevelPercent=80,
         )
         weak = self.opponents[0]
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -329,6 +334,33 @@ class RealOpponentRefreshTests(unittest.TestCase):
         self.task._arena_real_refresh["settle"].reached = lambda: True
         self.assertEqual(self.task._handle_real_refresh(), "refused")
 
+    def test_opponent_is_verified_against_our_team_before_start(self):
+        from module.base.timer import Timer
+
+        self.task.config = SimpleNamespace(Arena_RealOpponentMaxLevelPercent=80)
+        self.task.device.image = load("arena_real_prepare_full")
+        timer = Timer(6, count=6).clear()
+        weak = RealOpponent(0, "Two", None, (60, 50), 54)
+        strong = RealOpponent(1, "Millie", None, (60, 60, 50, 32), 16)
+        self.assertEqual(self.task._verify_real_opponent(weak, timer), "fight")
+        self.assertEqual(self.task._arena_real_own_sum, 240)
+        self.assertEqual(self.task._verify_real_opponent(strong, timer), "back")
+        self.assertEqual(self.task._verify_real_opponent(None, timer), "back")
+
+    def test_unreadable_own_team_never_starts_a_fight(self):
+        from unittest.mock import patch
+
+        from module.base.timer import Timer
+
+        self.task.config = SimpleNamespace(Arena_RealOpponentMaxLevelPercent=80)
+        timer = Timer(6, count=6).clear()
+        weak = RealOpponent(0, "Two", None, (60, 50), 54)
+        with patch("tasks.arena.npc_combat.read_team_levels", return_value=()):
+            self.assertEqual(self.task._verify_real_opponent(weak, timer), "wait")
+            timer.reached = lambda: True
+            self.assertEqual(self.task._verify_real_opponent(weak, timer), "back")
+        self.assertEqual(self.task._arena_real_own_sum, 0)
+
     def test_npc_fallback_disables_real_mode(self):
         self.task.config = SimpleNamespace(Arena_OpponentType="Real")
         self.assertTrue(self.task._real_opponents_enabled())
@@ -343,28 +375,28 @@ class RealOpponentConfigTests(unittest.TestCase):
         )["Arena"]["Arena"]
         self.assertEqual(arguments["OpponentType"]["value"], "NPC")
         self.assertEqual(arguments["OpponentType"]["option"], ["NPC", "Real"])
-        self.assertEqual(arguments["RealOpponentMinWinChance"]["value"], 70)
+        self.assertEqual(arguments["RealOpponentMaxLevelPercent"]["value"], 80)
         template = json.loads(
             (ROOT / "config/template.json").read_text(encoding="utf-8")
         )["Arena"]["Arena"]
         self.assertEqual(template["OpponentType"], "NPC")
-        self.assertEqual(template["RealOpponentMinWinChance"], 70)
+        self.assertEqual(template["RealOpponentMaxLevelPercent"], 80)
         self.assertEqual(GeneratedConfig.Arena_OpponentType, "NPC")
-        self.assertEqual(GeneratedConfig.Arena_RealOpponentMinWinChance, 70)
+        self.assertEqual(GeneratedConfig.Arena_RealOpponentMaxLevelPercent, 80)
 
         updater = ConfigUpdater()
         data = {"Arena": {"Arena": {"NPCCombat": True, "OpponentType": "NPC"}}}
         hidden = updater.get_hidden_args(data)
-        self.assertIn("Arena.Arena.RealOpponentMinWinChance", hidden)
+        self.assertIn("Arena.Arena.RealOpponentMaxLevelPercent", hidden)
         self.assertNotIn("Arena.Arena.OpponentType", hidden)
         data["Arena"]["Arena"]["OpponentType"] = "Real"
         hidden = updater.get_hidden_args(data)
         self.assertNotIn("Arena.Arena.OpponentType", hidden)
-        self.assertNotIn("Arena.Arena.RealOpponentMinWinChance", hidden)
+        self.assertNotIn("Arena.Arena.RealOpponentMaxLevelPercent", hidden)
         data["Arena"]["Arena"]["NPCCombat"] = False
         hidden = updater.get_hidden_args(data)
         self.assertIn("Arena.Arena.OpponentType", hidden)
-        self.assertIn("Arena.Arena.RealOpponentMinWinChance", hidden)
+        self.assertIn("Arena.Arena.RealOpponentMaxLevelPercent", hidden)
 
     def test_config_localization_has_real_labels_for_new_options(self):
         for language in ("zh-CN", "zh-TW", "en-US", "ja-JP", "es-ES", "ru-RU"):
@@ -376,8 +408,8 @@ class RealOpponentConfigTests(unittest.TestCase):
             self.assertTrue(words["OpponentType"]["name"], language)
             self.assertTrue(words["OpponentType"]["NPC"], language)
             self.assertTrue(words["OpponentType"]["Real"], language)
-            self.assertTrue(words["RealOpponentMinWinChance"]["name"], language)
-            self.assertTrue(words["RealOpponentMinWinChance"]["70"], language)
+            self.assertTrue(words["RealOpponentMaxLevelPercent"]["name"], language)
+            self.assertTrue(words["RealOpponentMaxLevelPercent"]["70"], language)
 
 
 if __name__ == "__main__":

@@ -178,7 +178,7 @@
       "ClaimBattlePassRewards": true,
       "NPCCombat": true,
       "OpponentType": "NPC",
-      "RealOpponentMinWinChance": 70,
+      "RealOpponentMaxLevelPercent": 80,
       "NPCCombatFastBattle": true,
       "BurnoutMode": "Daily",
       "NPCCombatCount": 5
