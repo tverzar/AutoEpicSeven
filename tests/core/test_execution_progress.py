@@ -400,6 +400,10 @@ class SchedulerProgressIntegrationTests(unittest.TestCase):
                     runner.config.cross_get.return_value = next_run
                     pet = Mock(spec=Pets, config=runner.config, device=runner.device)
                     runner.device.app_is_running = Mock(return_value=True)
+                    # The English fork checks the pack count before adoption
+                    # and may auto-release when full. This test exercises the
+                    # ordinary non-full adoption failures.
+                    pet._precheck_pack_count_on_pets.return_value = (1, 30)
                     getattr(pet, failed_step).return_value = False
                     pet.run.side_effect = partial(Pets.run, pet)
                     with patch('tasks.pets.pets.Pets', return_value=pet):

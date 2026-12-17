@@ -1,10 +1,17 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 AD_BUFF_X_CLOSE = ButtonWrapper(
     name='AD_BUFF_X_CLOSE',
+    global_en=Button(
+        file='./assets/global_en/base/popup/AD_BUFF_X_CLOSE.png',
+        area=(582, 685, 599, 702),
+        search=(562, 665, 619, 720),
+        color=(64, 64, 64),
+        button=(582, 685, 599, 702),
+    ),
     share=Button(
         file='./assets/share/base/popup/AD_BUFF_X_CLOSE.png',
         area=(731, 690, 745, 704),
@@ -147,7 +154,13 @@ POPUP_CANCEL = ButtonWrapper(
         color=(149, 141, 135),
         button=(513, 450, 553, 470),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/popup/POPUP_CANCEL.png',
+        area=(502, 449, 565, 471),
+        search=(482, 429, 585, 491),
+        color=(118, 109, 101),
+        button=(502, 449, 565, 471),
+    ),
 )
 POPUP_CONFIRM = ButtonWrapper(
     name='POPUP_CONFIRM',
@@ -165,7 +178,13 @@ POPUP_CONFIRM = ButtonWrapper(
         color=(120, 132, 149),
         button=(728, 450, 768, 470),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/base/popup/POPUP_CONFIRM.png',
+        area=(712, 449, 785, 471),
+        search=(692, 429, 805, 491),
+        color=(99, 113, 133),
+        button=(712, 449, 785, 471),
+    ),
 )
 SKIP_TUTORIAL = ButtonWrapper(
     name='SKIP_TUTORIAL',

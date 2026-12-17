@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 EPISODE_PREVIEW_CHECK = ButtonWrapper(
     name='EPISODE_PREVIEW_CHECK',
@@ -109,5 +109,11 @@ SUPPORTER_CHECK = ButtonWrapper(
         color=(133, 132, 134),
         button=(230, 82, 260, 112),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/side_story/entry/SUPPORTER_CHECK.png',
+        area=(221, 81, 457, 116),
+        search=(201, 61, 477, 136),
+        color=(95, 101, 108),
+        button=(221, 81, 457, 116),
+    ),
 )

@@ -140,6 +140,13 @@ class ArenaEntryMixin(ArenaWeeklyRewardsMixin):
                 return "entered"
 
             if self.appear(WEEKLY_REWARDS_SKYSTONE):
+                arena = self.task_config.for_task("Arena").Arena
+                if not getattr(arena, "ClaimWeeklyRewards", getattr(self.config, "Arena_ClaimWeeklyRewards", True)):
+                    logger.info(
+                        "Arena: weekly reward selection is present but "
+                        "ClaimWeeklyRewards is disabled; stop without claiming"
+                    )
+                    return "weekly_rewards_disabled"
                 if self._handle_weekly_rewards_popup():
                     timeout.reset()
                 continue
@@ -190,6 +197,13 @@ class ArenaEntryMixin(ArenaWeeklyRewardsMixin):
                 return "settling_npc"
 
             if self.appear(WEEKLY_REWARDS_SKYSTONE):
+                arena = self.task_config.for_task("Arena").Arena
+                if not getattr(arena, "ClaimWeeklyRewards", getattr(self.config, "Arena_ClaimWeeklyRewards", True)):
+                    logger.info(
+                        "Arena: weekly reward selection is present but "
+                        "ClaimWeeklyRewards is disabled; stop without claiming"
+                    )
+                    return "weekly_rewards_disabled"
                 if self._handle_weekly_rewards_popup():
                     timeout.reset()
                 continue

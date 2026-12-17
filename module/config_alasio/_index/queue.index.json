@@ -71,6 +71,36 @@
     "ja-JP": "ペットギフト",
     "zh-TW": "寵物禮物"
   },
+  "JourneyCheckIn": {
+    "zh-CN": "旅途记录每日签到",
+    "en-US": "Record of the Journey",
+    "ja-JP": "旅の記録 デイリーチェックイン",
+    "zh-TW": "旅途紀錄每日簽到"
+  },
+  "EpicRoadDaily": {
+    "zh-CN": "史诗之路每日任务",
+    "en-US": "Epic Road: daily missions",
+    "ja-JP": "Epic Road：デイリーミッション",
+    "zh-TW": "史詩之路每日任務"
+  },
+  "GoldenDestiny": {
+    "zh-CN": "Golden Destiny 免费召唤",
+    "en-US": "Golden Destiny: free summon",
+    "ja-JP": "Golden Destiny: 無料召喚",
+    "zh-TW": "Golden Destiny 免費召喚"
+  },
+  "ShadowCompany": {
+    "zh-CN": "Shadow Company 等级奖励",
+    "en-US": "Shadow Company: rank rewards",
+    "ja-JP": "Shadow Company: ランク報酬",
+    "zh-TW": "Shadow Company 等級獎勵"
+  },
+  "ArteraIdleForge": {
+    "zh-CN": "Artera's Idle Forge 锻造打击",
+    "en-US": "Artera's Idle Forge: strikes",
+    "ja-JP": "Artera's Idle Forge: ストライク",
+    "zh-TW": "Artera's Idle Forge 鍛造打擊"
+  },
   "SecretShop": {
     "zh-CN": "秘密商店",
     "en-US": "Secret Shop",

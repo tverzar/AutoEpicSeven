@@ -1,7 +1,8 @@
+import re
 import cv2
 
 import module.config.server as server_
-from module.base.button import ButtonWrapper
+from module.base.button import ButtonWrapper, ClickButton
 from module.base.decorator import run_once
 from module.base.timer import Timer
 from module.base.utils import crop, extract_white_letters
@@ -9,7 +10,7 @@ from module.exception import GameNotRunningError, GamePageUnknownError, SessionI
 from module.logger import logger
 from module.ocr.language import resolve_ocr_lang
 from module.ocr.ocr import Ocr, OcrWhiteLetterOnComplexBackground
-from tasks.base.assets.assets_base_page import MENU_PETS_GIFT
+from tasks.base.assets.assets_base_page import LOBBY_BACKGROUND, MENU_PETS_GIFT
 from tasks.base.assets.assets_base_main_page import POPUP_OVERLAY, WHITE_STAR
 from tasks.base.assets.assets_base_popup import (
     NEW_CHARACTER_VIDEO_PASS,
@@ -26,6 +27,12 @@ from tasks.base.page import (
     page_menu,
 )
 from tasks.base.popup import ANNOUNCEMENT_DONOT_REMIND
+from tasks.dungeon.assets.assets_dungeon_episode_story import (
+    EPISODE_STORY_SKIP,
+    EPISODE_STORY_SKIP_CHECK,
+    EPISODE_STORY_SKIP_CONFIRM,
+)
+from tasks.dungeon.assets.assets_dungeon_story_push_common import STORY_HISTORY_CHECK
 from tasks.base.route_entry import match_route_entry
 from tasks.base.resource_bar import ResourceBarMixin
 from tasks.knights.assets.assets_knights_gvg import KNIGHTS_CREST, KNIGHTS_NOT_ENOUGH_PEOPLE
@@ -213,7 +220,41 @@ class UI(ResourceBarMixin, MainPage):
         if self._handle_login_handoff():
             return True
 
+        if self._handle_lobby_ui_hidden():
+            return True
+
         return False
+
+    def handle_story_dialogue(self, interval=1) -> bool:
+        """Skip a story scene that appears outside the story tool.
+
+        The scene toolbar has a history icon and a "Skip" button. Skipping asks
+        for confirmation; the generic "Confirm" button is only clicked while
+        the skip question itself is on screen.
+        """
+        if self.appear(EPISODE_STORY_SKIP_CHECK):
+            return self.appear_then_click(EPISODE_STORY_SKIP_CONFIRM, interval=interval)
+        if self.match_template_color(STORY_HISTORY_CHECK, threshold=25):
+            return self.appear_then_click(EPISODE_STORY_SKIP, interval=interval)
+        return False
+
+    def _handle_lobby_ui_hidden(self, interval=5) -> bool:
+        """The game hides its whole interface after about a minute without input.
+
+        The lobby background is still visible but no page matches, so every
+        task would stall until the stuck guard restarts the game. One tap on
+        the empty middle of the lobby brings the interface back.
+        """
+        if not self.appear(LOBBY_BACKGROUND, similarity=0.9):
+            return False
+        if self.is_in_main():
+            return False
+        if not self.interval_is_reached(LOBBY_BACKGROUND, interval=interval):
+            return False
+        logger.info('Lobby interface is hidden, tap to show it')
+        self.device.click(ClickButton((620, 340, 660, 380), name='LOBBY_SHOW_UI'))
+        self.interval_reset(LOBBY_BACKGROUND, interval=interval)
+        return True
 
     def _ui_process_appear(self, button, interval=0):
         if isinstance(button, ButtonWrapper):
@@ -613,7 +654,12 @@ class UI(ResourceBarMixin, MainPage):
         )):
             return False
         ocr = OcrWhiteLetterOnComplexBackground(OCR_LOGIN_START, lang=resolve_ocr_lang(self.config), name='LoginStart')
-        if ocr.ocr_single_line(self.device.image) != '轻触画面开始':
+        text = ocr.ocr_single_line(self.device.image)
+        # Chinese clients read the phrase directly; the English client says "Tap to Start".
+        if not (
+            text == '轻触画面开始'
+            or re.sub(r'[^a-z]', '', text.lower()) == 'taptostart'
+        ):
             return False
         # Text recognition provides no button offset. Click the original safe
         # title area, independent of any previous template search.
@@ -698,7 +744,7 @@ class UI(ResourceBarMixin, MainPage):
         # not close it before ui_goto can follow a sibling-tab edge. Check color
         # as well as the title, so a dimmed panel behind a real modal does not
         # suppress that modal's normal recovery handlers.
-        if server_.lang == 'global_cn' and ACTIVITY_PANEL_CHECK.match_template_color(
+        if server_.lang in ('global_cn', 'global_en') and ACTIVITY_PANEL_CHECK.match_template_color(
             self.device.image, threshold=25
         ):
             return False
@@ -731,6 +777,11 @@ class UI(ResourceBarMixin, MainPage):
         # 4. 跳过教学
         if self.handle_skip_tutorial(interval=1):
             logger.info('Skipped tutorial popup')
+            return True
+
+        # 4b. Story dialogue (any task may land on one): skip and confirm.
+        if self.handle_story_dialogue(interval=1):
+            logger.info('Skipped story dialogue')
             return True
 
         # 5. Buff 广告 - 点击关闭

@@ -50,11 +50,21 @@ class ActivityConfigReloadTests(unittest.TestCase):
         def write_config(name, data, mod_name='alas'):
             saved[0] = json.dumps(data, default=str)
 
+        def persist_config(name, modified, **kwargs):
+            from module.config.deep import deep_set
+
+            data = json.loads(saved[0])
+            for path, value in modified.items():
+                keys = path.split(".") if isinstance(path, str) else path
+                deep_set(data, keys=keys, value=value)
+            saved[0] = json.dumps(data, default=str)
+
         # Replace only account I/O. Real delay/update/load/override/binding and
         # queue partitioning must run together: checking task_delay's arguments
         # alone cannot catch a future target being reset during config reload.
         with patch.object(config, "read_file", side_effect=read_config), \
                 patch.object(config, "write_file", side_effect=write_config), \
+                patch.object(config, "_persist", side_effect=persist_config), \
                 patch.object(AzurLaneConfig, "is_hoarding_task", False):
             config.load()
             config.bind("SpecialActivity")

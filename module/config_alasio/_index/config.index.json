@@ -18,7 +18,7 @@
       "daily/daily_i18n.json"
     ],
     "config": {
-      "task": ["MissionReward", "Mail", "SanctuaryDaily", "Arena", "Store", "Gacha", "Pets", "LimitedActivity"],
+      "task": ["MissionReward", "Mail", "SanctuaryDaily", "Arena", "Store", "JourneyCheckIn", "EpicRoadDaily", "GoldenDestiny", "ShadowCompany", "ArteraIdleForge", "Gacha", "Pets", "LimitedActivity"],
       "group": [["RedeemCode", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
     }
   },

@@ -10,6 +10,7 @@ from tasks.mission_reward.assets.assets_mission_reward_entries import (
     MISSION_REWARD_DAILY_ENTRY_CHECK,
 )
 from tasks.secret_shop.assets.assets_secret_shop import SECRET_SHOP_CHECK
+from tasks.reputation.assets.assets_reputation import REPUTATION_CHECK
 from tasks.store.assets.assets_store_entries import STORE_CHECK
 from tasks.arena.assets.assets_arena import (
     ARENA_CHECK,
@@ -324,8 +325,7 @@ if server_.lang == "global_cn":
     page_main.link(MAIN_GOTO_HUCHE_SHOP, destination=page_huche_shop, match_before_click=True)
 
 # The lobby icon can move when other campaigns expire.
-if ((server_.is_cn_server() and server_.lang == 'cn')
-        or (server_.is_oversea_server() and server_.lang == 'global_cn')):
+if server_.lang in ('cn', 'global_cn', 'global_en'):
     from tasks.activity.assets.assets_activity_artena_forge import (
         ARTENA_CHECK,
         MAIN_GOTO_ARTENA,
@@ -488,8 +488,8 @@ if server_.lang == "global_cn":
     page_urgent_tasks.link(BACK, destination=page_combat_urgent)
     page_combat_urgent.link(URGENT_TASKS, destination=page_urgent_tasks)
 
-# Dimensional exploration (overseas Chinese client)
-if server_.lang == "global_cn":
+# Dimensional exploration (overseas clients)
+if server_.lang in ("global_cn", "global_en"):
     from tasks.dimensional_exploration.assets.assets_dimensional_exploration import (
         LOBBY_CHECK, TITLE_CHECK, TITLE_ENTER, EXPLORATION_ENTRY,
     )
@@ -553,6 +553,11 @@ page_pets = Page(PETS_CHECK)
 page_pets.link(BACK, destination=page_main)
 page_menu.link(MENU_GOTO_PETS, destination=page_pets)
 
+# Reputation
+page_reputation = Page(REPUTATION_CHECK)
+page_reputation.link(BACK, destination=page_main)
+page_menu.link(MENU_GOTO_REPUTATION, destination=page_reputation)
+
 # Special Activity
 page_common_activity = Page(COMMON_ACTIVITY_CHECK)
 page_common_activity.link(BACK, destination=page_main)
@@ -602,9 +607,10 @@ page_knights_weekly_task = Page(WEEKLY_TASK_CHECK)
 page_knights_weekly_task.link(AD_BUFF_X_CLOSE, destination=page_knights)
 page_knights_support.link(WEEKLY_TASK_ENTRY, destination=page_knights_weekly_task)
 
-# Guild shop captures currently cover the overseas Chinese member-shop layout.
-# Keep unsupported clients out of page scans rather than importing empty assets.
-if server_.is_oversea_server() and server_.lang == 'global_cn':
+# Guild shop has English member-shop captures alongside the overseas Chinese
+# layout. Keep unsupported clients out of page scans rather than importing
+# empty assets.
+if server_.lang in ('global_cn', 'global_en'):
     from tasks.knights.assets.assets_knights_shop_entries import SHOP_CHECK, SHOP_ENTRY
     from tasks.knights.assets.assets_knights_activity_entries import SUPPORT_TAB_ENTRY
 
@@ -652,6 +658,7 @@ shared_toolbar_pages = [
     page_side_story_episode_preview,
     page_side_story_map,
     page_pets,
+    page_reputation,
     page_knights,
     page_knights_world_boss,
     page_knights_team_battle,

@@ -73,7 +73,13 @@ RECEIVE = ButtonWrapper(
         color=(113, 134, 116),
         button=(1125, 138, 1165, 157),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/RECEIVE.png',
+        area=(1109, 138, 1182, 159),
+        search=(1089, 118, 1202, 179),
+        color=(89, 115, 91),
+        button=(1109, 138, 1182, 159),
+    ),
 )
 RECEIVE_CONFIRM = ButtonWrapper(
     name='RECEIVE_CONFIRM',
@@ -121,7 +127,13 @@ REMAINING_TIME_ASCENDING = ButtonWrapper(
         color=(186, 186, 186),
         button=(146, 594, 416, 615),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/REMAINING_TIME_ASCENDING.png',
+        area=(140, 590, 427, 623),
+        search=(120, 570, 447, 643),
+        color=(191, 191, 191),
+        button=(140, 590, 427, 623),
+    ),
 )
 REMAINING_TIME_DESCENDING = ButtonWrapper(
     name='REMAINING_TIME_DESCENDING',
@@ -139,7 +151,13 @@ REMAINING_TIME_DESCENDING = ButtonWrapper(
         color=(183, 183, 183),
         button=(145, 594, 417, 615),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/REMAINING_TIME_DESCENDING.png',
+        area=(140, 590, 427, 623),
+        search=(120, 570, 447, 643),
+        color=(191, 191, 191),
+        button=(140, 590, 427, 623),
+    ),
 )
 REMAINING_TIME_UNSELECTED = ButtonWrapper(
     name='REMAINING_TIME_UNSELECTED',
@@ -157,7 +175,13 @@ REMAINING_TIME_UNSELECTED = ButtonWrapper(
         color=(76, 76, 76),
         button=(147, 594, 231, 615),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/REMAINING_TIME_UNSELECTED.png',
+        area=(145, 596, 237, 616),
+        search=(125, 576, 257, 636),
+        color=(64, 64, 64),
+        button=(145, 596, 237, 616),
+    ),
 )
 SORTING_CRITERIA = ButtonWrapper(
     name='SORTING_CRITERIA',

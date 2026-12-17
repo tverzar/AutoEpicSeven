@@ -100,6 +100,41 @@
     },
     "config": {"task": ["PetsGift"], "group": []}
   },
+  "JourneyCheckIn": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "JourneyCheckIn"},
+      "JourneyCheckIn": {"file": "daily/daily_model.py", "cls": "JourneyCheckIn", "task": "JourneyCheckIn"}
+    },
+    "config": {"task": ["JourneyCheckIn"], "group": []}
+  },
+  "EpicRoadDaily": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "EpicRoadDaily"},
+      "EpicRoadDaily": {"file": "daily/daily_model.py", "cls": "EpicRoadDaily", "task": "EpicRoadDaily"}
+    },
+    "config": {"task": ["EpicRoadDaily"], "group": []}
+  },
+  "GoldenDestiny": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "GoldenDestiny"},
+      "GoldenDestiny": {"file": "daily/daily_model.py", "cls": "GoldenDestiny", "task": "GoldenDestiny"}
+    },
+    "config": {"task": ["GoldenDestiny"], "group": []}
+  },
+  "ShadowCompany": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "ShadowCompany"},
+      "ShadowCompany": {"file": "daily/daily_model.py", "cls": "ShadowCompany", "task": "ShadowCompany"}
+    },
+    "config": {"task": ["ShadowCompany"], "group": []}
+  },
+  "ArteraIdleForge": {
+    "group": {
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "ArteraIdleForge"},
+      "ArteraIdleForge": {"file": "daily/daily_model.py", "cls": "ArteraIdleForge", "task": "ArteraIdleForge"}
+    },
+    "config": {"task": ["ArteraIdleForge"], "group": []}
+  },
   "SecretShop": {
     "group": {
       "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "SecretShop"},
@@ -127,7 +162,8 @@
   },
   "Pets": {
     "group": {
-      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "Pets"}
+      "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "Pets"},
+      "Pets": {"file": "daily/daily_model.py", "cls": "Pets", "task": "Pets"}
     },
     "config": {"task": ["Pets"], "group": []}
   },

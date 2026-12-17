@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ACTIVITY_PANEL_CHECK = ButtonWrapper(
     name='ACTIVITY_PANEL_CHECK',
@@ -13,7 +13,13 @@ ACTIVITY_PANEL_CHECK = ButtonWrapper(
         color=(100, 110, 129),
         button=(68, 65, 244, 96),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/activity/entries/ACTIVITY_PANEL_CHECK.png',
+        area=(68, 66, 248, 96),
+        search=(48, 46, 268, 116),
+        color=(104, 114, 132),
+        button=(68, 66, 248, 96),
+    ),
 )
 SUPPORT_TAB_ENTRY = ButtonWrapper(
     name='SUPPORT_TAB_ENTRY',
@@ -25,5 +31,11 @@ SUPPORT_TAB_ENTRY = ButtonWrapper(
         color=(94, 104, 119),
         button=(111, 128, 250, 166),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/activity/entries/SUPPORT_TAB_ENTRY.png',
+        area=(118, 139, 146, 158),
+        search=(98, 119, 166, 178),
+        color=(99, 113, 134),
+        button=(118, 139, 146, 158),
+    ),
 )

@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ABANDON_CHECK = ButtonWrapper(
     name='ABANDON_CHECK',
@@ -25,7 +25,13 @@ BATTLE_START = ButtonWrapper(
         color=(105, 91, 149),
         button=(1043, 649, 1133, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BATTLE_START.png',
+        area=(1064, 650, 1111, 671),
+        search=(1044, 630, 1131, 691),
+        color=(116, 104, 161),
+        button=(1064, 650, 1111, 671),
+    ),
 )
 BUY_CANCEL = ButtonWrapper(
     name='BUY_CANCEL',
@@ -37,7 +43,13 @@ BUY_CANCEL = ButtonWrapper(
         color=(125, 127, 133),
         button=(440, 495, 490, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CANCEL.png',
+        area=(432, 495, 498, 517),
+        search=(412, 475, 518, 537),
+        color=(126, 128, 134),
+        button=(432, 495, 498, 517),
+    ),
 )
 BUY_CHECK = ButtonWrapper(
     name='BUY_CHECK',
@@ -49,7 +61,13 @@ BUY_CHECK = ButtonWrapper(
         color=(144, 139, 157),
         button=(579, 141, 703, 171),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CHECK.png',
+        area=(575, 140, 707, 171),
+        search=(555, 120, 727, 191),
+        color=(114, 108, 130),
+        button=(575, 140, 707, 171),
+    ),
 )
 BUY_CONFIRM = ButtonWrapper(
     name='BUY_CONFIRM',
@@ -61,7 +79,13 @@ BUY_CONFIRM = ButtonWrapper(
         color=(95, 79, 126),
         button=(795, 495, 846, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CONFIRM.png',
+        area=(803, 496, 838, 522),
+        search=(783, 476, 858, 542),
+        color=(105, 90, 135),
+        button=(803, 496, 838, 522),
+    ),
 )
 BUY_CURRENCY = ButtonWrapper(
     name='BUY_CURRENCY',
@@ -73,7 +97,13 @@ BUY_CURRENCY = ButtonWrapper(
         color=(59, 71, 105),
         button=(628, 485, 668, 525),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/BUY_CURRENCY.png',
+        area=(620, 480, 675, 535),
+        search=(600, 460, 695, 555),
+        color=(57, 54, 92),
+        button=(620, 480, 675, 535),
+    ),
 )
 CANCEL_ABANDON = ButtonWrapper(
     name='CANCEL_ABANDON',
@@ -173,7 +203,13 @@ EVENT_HERO_ENTRY = ButtonWrapper(
         color=(71, 71, 71),
         button=(7, 87, 174, 148),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/EVENT_HERO_ENTRY.png',
+        area=(41, 99, 76, 115),
+        search=(21, 79, 96, 135),
+        color=(55, 55, 55),
+        button=(41, 99, 76, 115),
+    ),
 )
 EVENT_JOURNAL = ButtonWrapper(
     name='EVENT_JOURNAL',
@@ -268,7 +304,13 @@ EXPLORATION_ENTRY = ButtonWrapper(
         color=(77, 75, 80),
         button=(43, 184, 170, 217),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/EXPLORATION_ENTRY.png',
+        area=(44, 185, 291, 216),
+        search=(24, 165, 311, 236),
+        color=(76, 74, 78),
+        button=(44, 185, 291, 216),
+    ),
 )
 EXPLORE_ENTER = ButtonWrapper(
     name='EXPLORE_ENTER',
@@ -280,7 +322,13 @@ EXPLORE_ENTER = ButtonWrapper(
         color=(108, 95, 151),
         button=(1044, 649, 1133, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/EXPLORE_ENTER.png',
+        area=(1007, 649, 1168, 676),
+        search=(987, 629, 1188, 696),
+        color=(66, 57, 91),
+        button=(1007, 649, 1168, 676),
+    ),
 )
 FAILED_CHECK = ButtonWrapper(
     name='FAILED_CHECK',
@@ -325,7 +373,13 @@ HERO_CONFIRM = ButtonWrapper(
         color=(115, 103, 153),
         button=(1042, 649, 1133, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/HERO_CONFIRM.png',
+        area=(1029, 650, 1147, 671),
+        search=(1009, 630, 1167, 691),
+        color=(110, 97, 151),
+        button=(1029, 650, 1147, 671),
+    ),
 )
 HERO_CONFIRM_ACTIVE = ButtonWrapper(
     name='HERO_CONFIRM_ACTIVE',
@@ -337,7 +391,13 @@ HERO_CONFIRM_ACTIVE = ButtonWrapper(
         color=(99, 84, 148),
         button=(1040, 646, 1136, 677),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/HERO_CONFIRM_ACTIVE.png',
+        area=(1029, 650, 1147, 671),
+        search=(1009, 630, 1167, 691),
+        color=(110, 97, 151),
+        button=(1029, 650, 1147, 671),
+    ),
 )
 HERO_COST_ACTIVE = ButtonWrapper(
     name='HERO_COST_ACTIVE',
@@ -391,7 +451,22 @@ HERO_PICKER_CHECK = ButtonWrapper(
             button=(698, 23, 762, 45),
         ),
     ],
-    global_en=None,
+    global_en=[
+        Button(
+            file='./assets/global_en/dimensional_exploration/HERO_PICKER_CHECK.png',
+            area=(688, 12, 825, 55),
+            search=(668, 0, 845, 75),
+            color=(204, 205, 206),
+            button=(688, 12, 825, 55),
+        ),
+        Button(
+            file='./assets/global_en/dimensional_exploration/HERO_PICKER_CHECK.2.png',
+            area=(690, 5, 835, 55),
+            search=(670, 0, 855, 75),
+            color=(27, 29, 31),
+            button=(690, 5, 835, 55),
+        ),
+    ],
 )
 HERO_ROW_CLICK = ButtonWrapper(
     name='HERO_ROW_CLICK',
@@ -448,7 +523,13 @@ LOBBY_CHECK = ButtonWrapper(
             button=(1062, 649, 1115, 673),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LOBBY_CHECK.png',
+        area=(1007, 649, 1165, 675),
+        search=(987, 629, 1185, 695),
+        color=(97, 85, 127),
+        button=(1007, 649, 1165, 675),
+    ),
 )
 LOBBY_CONTINUE = ButtonWrapper(
     name='LOBBY_CONTINUE',
@@ -472,7 +553,13 @@ LOBBY_START = ButtonWrapper(
         color=(104, 94, 134),
         button=(1043, 649, 1134, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LOBBY_START.png',
+        area=(1007, 649, 1165, 675),
+        search=(987, 629, 1185, 695),
+        color=(97, 85, 127),
+        button=(1007, 649, 1165, 675),
+    ),
 )
 LOOT_BORDER = ButtonWrapper(
     name='LOOT_BORDER',
@@ -540,7 +627,13 @@ LOOT_CHECK = ButtonWrapper(
         color=(80, 69, 113),
         button=(594, 649, 698, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LOOT_CHECK.png',
+        area=(587, 647, 694, 669),
+        search=(567, 627, 714, 689),
+        color=(110, 96, 153),
+        button=(587, 647, 694, 669),
+    ),
 )
 MANUAL_TARGET = ButtonWrapper(
     name='MANUAL_TARGET',
@@ -564,7 +657,13 @@ MAP_CHECK = ButtonWrapper(
         color=(33, 34, 37),
         button=(135, 642, 257, 664),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/MAP_CHECK.png',
+        area=(135, 640, 262, 668),
+        search=(115, 620, 282, 688),
+        color=(27, 28, 31),
+        button=(135, 640, 262, 668),
+    ),
 )
 NODE_AVAILABLE = ButtonWrapper(
     name='NODE_AVAILABLE',
@@ -636,7 +735,13 @@ NODE_ENTER = ButtonWrapper(
         color=(101, 86, 153),
         button=(1064, 649, 1115, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/NODE_ENTER.png',
+        area=(1064, 650, 1114, 671),
+        search=(1044, 630, 1134, 691),
+        color=(114, 102, 159),
+        button=(1064, 650, 1114, 671),
+    ),
 )
 NODE_EVENT = ButtonWrapper(
     name='NODE_EVENT',
@@ -1261,7 +1366,13 @@ PREPARE_CHECK = ButtonWrapper(
         color=(120, 130, 174),
         button=(112, 135, 253, 163),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/PREPARE_CHECK.png',
+        area=(72, 136, 291, 165),
+        search=(52, 116, 311, 185),
+        color=(107, 115, 160),
+        button=(72, 136, 291, 165),
+    ),
 )
 RECRUITMENT_CHECK = ButtonWrapper(
     name='RECRUITMENT_CHECK',
@@ -1273,7 +1384,13 @@ RECRUITMENT_CHECK = ButtonWrapper(
         color=(125, 127, 133),
         button=(773, 649, 821, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/RECRUITMENT_CHECK.png',
+        area=(771, 649, 819, 671),
+        search=(751, 629, 839, 691),
+        color=(132, 134, 139),
+        button=(771, 649, 819, 671),
+    ),
 )
 REST_ACTION = ButtonWrapper(
     name='REST_ACTION',
@@ -1308,7 +1425,36 @@ REST_ACTION = ButtonWrapper(
             button=(930, 506, 1173, 538),
         ),
     ],
-    global_en=None,
+    global_en=[
+        Button(
+            file='./assets/global_en/dimensional_exploration/REST_ACTION.1.png',
+            area=(930, 179, 1173, 211),
+            search=(910, 159, 1193, 231),
+            color=(71, 69, 97),
+            button=(930, 179, 1173, 211),
+        ),
+        Button(
+            file='./assets/global_en/dimensional_exploration/REST_ACTION.2.png',
+            area=(930, 288, 1173, 320),
+            search=(910, 268, 1193, 340),
+            color=(40, 38, 53),
+            button=(930, 288, 1173, 320),
+        ),
+        Button(
+            file='./assets/global_en/dimensional_exploration/REST_ACTION.3.png',
+            area=(930, 397, 1173, 429),
+            search=(910, 377, 1193, 449),
+            color=(35, 32, 48),
+            button=(930, 397, 1173, 429),
+        ),
+        Button(
+            file='./assets/global_en/dimensional_exploration/REST_ACTION.4.png',
+            area=(930, 506, 1173, 538),
+            search=(910, 486, 1193, 558),
+            color=(79, 75, 102),
+            button=(930, 506, 1173, 538),
+        ),
+    ],
 )
 REST_CHECK = ButtonWrapper(
     name='REST_CHECK',
@@ -1320,7 +1466,13 @@ REST_CHECK = ButtonWrapper(
         color=(56, 54, 64),
         button=(932, 408, 1053, 427),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REST_CHECK.png',
+        area=(932, 408, 1040, 427),
+        search=(912, 388, 1060, 447),
+        color=(56, 53, 64),
+        button=(932, 408, 1040, 427),
+    ),
 )
 REST_HERO_CONFIRM = ButtonWrapper(
     name='REST_HERO_CONFIRM',
@@ -1332,7 +1484,13 @@ REST_HERO_CONFIRM = ButtonWrapper(
         color=(99, 84, 146),
         button=(1030, 648, 1140, 677),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REST_HERO_CONFIRM.png',
+        area=(1025, 649, 1151, 676),
+        search=(1005, 629, 1171, 696),
+        color=(104, 89, 148),
+        button=(1025, 649, 1151, 676),
+    ),
 )
 REST_HERO_ENTRY = ButtonWrapper(
     name='REST_HERO_ENTRY',
@@ -1344,7 +1502,13 @@ REST_HERO_ENTRY = ButtonWrapper(
         color=(67, 63, 67),
         button=(325, 637, 433, 680),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REST_HERO_ENTRY.png',
+        area=(397, 637, 437, 659),
+        search=(377, 617, 457, 679),
+        color=(68, 60, 58),
+        button=(397, 637, 437, 659),
+    ),
 )
 RESUME_REWARDS_CHECK = ButtonWrapper(
     name='RESUME_REWARDS_CHECK',
@@ -1380,7 +1544,13 @@ REVIVE_CHECK = ButtonWrapper(
         color=(127, 127, 128),
         button=(70, 20, 170, 47),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REVIVE_CHECK.png',
+        area=(68, 19, 208, 45),
+        search=(48, 0, 228, 65),
+        color=(99, 99, 100),
+        button=(68, 19, 208, 45),
+    ),
 )
 REWARD_CLOSE = ButtonWrapper(
     name='REWARD_CLOSE',
@@ -1401,7 +1571,22 @@ REWARD_CLOSE = ButtonWrapper(
             button=(600, 629, 684, 651),
         ),
     ],
-    global_en=None,
+    global_en=[
+        Button(
+            file='./assets/global_en/dimensional_exploration/REWARD_CLOSE.png',
+            area=(585, 685, 695, 705),
+            search=(565, 665, 715, 720),
+            color=(39, 39, 39),
+            button=(585, 685, 695, 705),
+        ),
+        Button(
+            file='./assets/global_en/dimensional_exploration/REWARD_CLOSE.2.png',
+            area=(585, 629, 696, 654),
+            search=(565, 609, 716, 674),
+            color=(48, 53, 70),
+            button=(585, 629, 696, 654),
+        ),
+    ],
 )
 REWARD_LEAVE_CANCEL = ButtonWrapper(
     name='REWARD_LEAVE_CANCEL',
@@ -1413,7 +1598,13 @@ REWARD_LEAVE_CANCEL = ButtonWrapper(
         color=(102, 90, 78),
         button=(506, 446, 565, 475),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REWARD_LEAVE_CANCEL.png',
+        area=(502, 449, 565, 471),
+        search=(482, 429, 585, 491),
+        color=(118, 109, 101),
+        button=(502, 449, 565, 471),
+    ),
 )
 REWARD_LEAVE_CHECK = ButtonWrapper(
     name='REWARD_LEAVE_CHECK',
@@ -1425,7 +1616,13 @@ REWARD_LEAVE_CHECK = ButtonWrapper(
         color=(56, 63, 70),
         button=(514, 300, 766, 345),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REWARD_LEAVE_CHECK.png',
+        area=(361, 302, 922, 349),
+        search=(341, 282, 942, 369),
+        color=(37, 46, 57),
+        button=(361, 302, 922, 349),
+    ),
 )
 REWARD_LEAVE_CONFIRM = ButtonWrapper(
     name='REWARD_LEAVE_CONFIRM',
@@ -1437,7 +1634,13 @@ REWARD_LEAVE_CONFIRM = ButtonWrapper(
         color=(68, 87, 112),
         button=(716, 446, 780, 475),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/REWARD_LEAVE_CONFIRM.png',
+        area=(712, 449, 785, 471),
+        search=(692, 429, 805, 491),
+        color=(99, 113, 133),
+        button=(712, 449, 785, 471),
+    ),
 )
 ROOM_DONE = ButtonWrapper(
     name='ROOM_DONE',
@@ -1461,7 +1664,13 @@ ROOM_LEAVE = ButtonWrapper(
         color=(107, 94, 155),
         button=(1065, 649, 1115, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/ROOM_LEAVE.png',
+        area=(1060, 650, 1116, 671),
+        search=(1040, 630, 1136, 691),
+        color=(113, 100, 159),
+        button=(1060, 650, 1116, 671),
+    ),
 )
 ROOM_SUPPLY_CHECK = ButtonWrapper(
     name='ROOM_SUPPLY_CHECK',
@@ -1473,7 +1682,13 @@ ROOM_SUPPLY_CHECK = ButtonWrapper(
         color=(87, 83, 107),
         button=(930, 295, 1049, 320),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/ROOM_SUPPLY_CHECK.png',
+        area=(930, 276, 1110, 300),
+        search=(910, 256, 1130, 320),
+        color=(88, 86, 114),
+        button=(930, 276, 1110, 300),
+    ),
 )
 ROSTER_CHECK = ButtonWrapper(
     name='ROSTER_CHECK',
@@ -1521,7 +1736,13 @@ ROSTER_TITLE = ButtonWrapper(
         color=(119, 119, 120),
         button=(66, 19, 175, 48),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/ROSTER_TITLE.png',
+        area=(68, 19, 262, 45),
+        search=(48, 0, 282, 65),
+        color=(101, 101, 102),
+        button=(68, 19, 262, 45),
+    ),
 )
 SACRIFICE_CHECK = ButtonWrapper(
     name='SACRIFICE_CHECK',
@@ -1533,7 +1754,13 @@ SACRIFICE_CHECK = ButtonWrapper(
         color=(125, 113, 157),
         button=(820, 489, 974, 513),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SACRIFICE_CHECK.png',
+        area=(774, 492, 932, 510),
+        search=(754, 472, 952, 530),
+        color=(131, 120, 163),
+        button=(774, 492, 932, 510),
+    ),
 )
 SACRIFICE_CONFIRM = ButtonWrapper(
     name='SACRIFICE_CONFIRM',
@@ -1545,7 +1772,13 @@ SACRIFICE_CONFIRM = ButtonWrapper(
         color=(86, 74, 124),
         button=(495, 638, 784, 699),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SACRIFICE_CONFIRM.png',
+        area=(584, 658, 640, 680),
+        search=(564, 638, 660, 700),
+        color=(66, 59, 83),
+        button=(584, 658, 640, 680),
+    ),
 )
 SACRIFICE_NORMAL_CORNER = ButtonWrapper(
     name='SACRIFICE_NORMAL_CORNER',
@@ -1605,7 +1838,13 @@ SETTLEMENT_CHECK = ButtonWrapper(
         color=(89, 90, 121),
         button=(48, 512, 138, 542),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SETTLEMENT_CHECK.png',
+        area=(46, 517, 163, 540),
+        search=(26, 497, 183, 560),
+        color=(96, 93, 138),
+        button=(46, 517, 163, 540),
+    ),
 )
 SETTLEMENT_CLOSE = ButtonWrapper(
     name='SETTLEMENT_CLOSE',
@@ -1617,7 +1856,13 @@ SETTLEMENT_CLOSE = ButtonWrapper(
         color=(153, 128, 194),
         button=(600, 683, 699, 710),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SETTLEMENT_CLOSE.png',
+        area=(596, 684, 708, 706),
+        search=(576, 664, 728, 720),
+        color=(148, 132, 180),
+        button=(596, 684, 708, 706),
+    ),
 )
 SETTLEMENT_EMPTY = ButtonWrapper(
     name='SETTLEMENT_EMPTY',
@@ -1641,7 +1886,13 @@ SHOP_CHECK = ButtonWrapper(
         color=(111, 95, 131),
         button=(439, 115, 529, 140),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SHOP_CHECK.png',
+        area=(428, 106, 538, 149),
+        search=(408, 86, 558, 169),
+        color=(105, 87, 125),
+        button=(428, 106, 538, 149),
+    ),
 )
 SHOP_DISCOUNT = ButtonWrapper(
     name='SHOP_DISCOUNT',
@@ -1752,7 +2003,13 @@ SUPPLY_CHECK = ButtonWrapper(
         color=(103, 104, 128),
         button=(54, 315, 133, 336),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_CHECK.png',
+        area=(61, 315, 175, 339),
+        search=(41, 295, 195, 359),
+        color=(91, 93, 117),
+        button=(61, 315, 175, 339),
+    ),
 )
 SUPPLY_CONFIRM = ButtonWrapper(
     name='SUPPLY_CONFIRM',
@@ -1764,7 +2021,13 @@ SUPPLY_CONFIRM = ButtonWrapper(
         color=(108, 95, 154),
         button=(1064, 649, 1116, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_CONFIRM.png',
+        area=(1058, 649, 1118, 671),
+        search=(1038, 629, 1138, 691),
+        color=(114, 101, 159),
+        button=(1058, 649, 1118, 671),
+    ),
 )
 SUPPLY_CONTRACT = ButtonWrapper(
     name='SUPPLY_CONTRACT',
@@ -1776,7 +2039,13 @@ SUPPLY_CONTRACT = ButtonWrapper(
         color=(81, 87, 107),
         button=(106, 255, 220, 286),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_CONTRACT.png',
+        area=(99, 249, 224, 298),
+        search=(79, 229, 244, 318),
+        color=(84, 90, 110),
+        button=(99, 249, 224, 298),
+    ),
 )
 SUPPLY_DONE_AREA = ButtonWrapper(
     name='SUPPLY_DONE_AREA',
@@ -1812,7 +2081,13 @@ SUPPLY_LOOT = ButtonWrapper(
         color=(76, 72, 98),
         button=(932, 399, 1061, 432),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_LOOT.png',
+        area=(930, 402, 1052, 432),
+        search=(910, 382, 1072, 452),
+        color=(77, 73, 99),
+        button=(930, 402, 1052, 432),
+    ),
 )
 SUPPLY_MACHINE = ButtonWrapper(
     name='SUPPLY_MACHINE',
@@ -1824,7 +2099,13 @@ SUPPLY_MACHINE = ButtonWrapper(
         color=(85, 91, 112),
         button=(363, 255, 523, 286),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/SUPPLY_MACHINE.png',
+        area=(346, 260, 535, 282),
+        search=(326, 240, 555, 302),
+        color=(99, 105, 123),
+        button=(346, 260, 535, 282),
+    ),
 )
 SUPPLY_SELECTED = ButtonWrapper(
     name='SUPPLY_SELECTED',
@@ -1848,7 +2129,13 @@ TITLE_CHECK = ButtonWrapper(
         color=(114, 100, 159),
         button=(52, 119, 299, 216),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/TITLE_CHECK.png',
+        area=(27, 98, 299, 241),
+        search=(7, 78, 319, 261),
+        color=(91, 80, 137),
+        button=(27, 98, 299, 241),
+    ),
 )
 TITLE_ENTER = ButtonWrapper(
     name='TITLE_ENTER',
@@ -1860,7 +2147,13 @@ TITLE_ENTER = ButtonWrapper(
         color=(98, 86, 124),
         button=(1044, 649, 1134, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/TITLE_ENTER.png',
+        area=(1005, 649, 1166, 675),
+        search=(985, 629, 1186, 695),
+        color=(103, 90, 131),
+        button=(1005, 649, 1166, 675),
+    ),
 )
 UPGRADE_CHECK = ButtonWrapper(
     name='UPGRADE_CHECK',
@@ -1872,7 +2165,13 @@ UPGRADE_CHECK = ButtonWrapper(
         color=(118, 118, 120),
         button=(70, 20, 170, 47),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/UPGRADE_CHECK.png',
+        area=(68, 19, 219, 51),
+        search=(48, 0, 239, 71),
+        color=(86, 86, 88),
+        button=(68, 19, 219, 51),
+    ),
 )
 VICTORY_CHECK = ButtonWrapper(
     name='VICTORY_CHECK',
@@ -1884,7 +2183,13 @@ VICTORY_CHECK = ButtonWrapper(
         color=(132, 128, 171),
         button=(510, 25, 791, 85),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/VICTORY_CHECK.png',
+        area=(521, 50, 785, 85),
+        search=(501, 30, 805, 105),
+        color=(139, 130, 180),
+        button=(521, 50, 785, 85),
+    ),
 )
 VICTORY_CONTINUE = ButtonWrapper(
     name='VICTORY_CONTINUE',
@@ -1896,7 +2201,13 @@ VICTORY_CONTINUE = ButtonWrapper(
         color=(111, 99, 150),
         button=(594, 649, 688, 673),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/VICTORY_CONTINUE.png',
+        area=(542, 647, 739, 674),
+        search=(522, 627, 759, 694),
+        color=(100, 84, 136),
+        button=(542, 647, 739, 674),
+    ),
 )
 VICTORY_CONTINUE_ACTIVE = ButtonWrapper(
     name='VICTORY_CONTINUE_ACTIVE',
@@ -1908,5 +2219,11 @@ VICTORY_CONTINUE_ACTIVE = ButtonWrapper(
         color=(104, 90, 148),
         button=(590, 647, 692, 675),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/VICTORY_CONTINUE_ACTIVE.png',
+        area=(542, 647, 739, 674),
+        search=(522, 627, 759, 694),
+        color=(100, 84, 136),
+        button=(542, 647, 739, 674),
+    ),
 )

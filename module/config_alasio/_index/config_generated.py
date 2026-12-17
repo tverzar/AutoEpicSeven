@@ -74,6 +74,26 @@ class ConfigGenerated(AlasioConfigBase):
     # Scheduler: "aes.AesScheduler"
     PetsGift: "daily.PetsGift"
 
+    # ----- JourneyCheckIn -----
+    # Scheduler: "aes.AesScheduler"
+    JourneyCheckIn: "daily.JourneyCheckIn"
+
+    # ----- EpicRoadDaily -----
+    # Scheduler: "aes.AesScheduler"
+    EpicRoadDaily: "daily.EpicRoadDaily"
+
+    # ----- GoldenDestiny -----
+    # Scheduler: "aes.AesScheduler"
+    GoldenDestiny: "daily.GoldenDestiny"
+
+    # ----- ShadowCompany -----
+    # Scheduler: "aes.AesScheduler"
+    ShadowCompany: "daily.ShadowCompany"
+
+    # ----- ArteraIdleForge -----
+    # Scheduler: "aes.AesScheduler"
+    ArteraIdleForge: "daily.ArteraIdleForge"
+
     # ----- SecretShop -----
     # Scheduler: "aes.AesScheduler"
     SecretShop: "daily.SecretShop"
@@ -92,6 +112,7 @@ class ConfigGenerated(AlasioConfigBase):
 
     # ----- Pets -----
     # Scheduler: "aes.AesScheduler"
+    Pets: "daily.Pets"
 
     # ----- SpecialActivity -----
     # Scheduler: "aes.AesScheduler"

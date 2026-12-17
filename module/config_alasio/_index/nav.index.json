@@ -116,6 +116,51 @@
         "zh-TW": "寵物禮物設定"
       }
     },
+    "card-JourneyCheckIn-JourneyCheckIn": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "旅途记录设置",
+        "en-US": "Record of the Journey settings",
+        "ja-JP": "旅の記録の設定",
+        "zh-TW": "旅途紀錄設定"
+      }
+    },
+    "card-EpicRoadDaily-EpicRoadDaily": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "史诗之路每日任务设置",
+        "en-US": "Epic Road daily settings",
+        "ja-JP": "Epic Road デイリー任務の設定",
+        "zh-TW": "史詩之路每日任務設定"
+      }
+    },
+    "card-GoldenDestiny-GoldenDestiny": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "Golden Destiny 设置",
+        "en-US": "Golden Destiny settings",
+        "ja-JP": "Golden Destiny 設定",
+        "zh-TW": "Golden Destiny 設定"
+      }
+    },
+    "card-ShadowCompany-ShadowCompany": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "Shadow Company 设置",
+        "en-US": "Shadow Company settings",
+        "ja-JP": "Shadow Company 設定",
+        "zh-TW": "Shadow Company 設定"
+      }
+    },
+    "card-ArteraIdleForge-ArteraIdleForge": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "Artera's Idle Forge 设置",
+        "en-US": "Artera's Idle Forge settings",
+        "ja-JP": "Artera's Idle Forge 設定",
+        "zh-TW": "Artera's Idle Forge 設定"
+      }
+    },
     "card-SecretShop-SecretShop": {
       "scheduler": true,
       "i18n": {

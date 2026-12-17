@@ -15,6 +15,7 @@ dev_tools/debug_tools
 /data/dimensional_exploration/
 /data/automaton_tower/
 /config/automaton_tower/
+/config/arena_stats/
 /config/equipment_reroll/
 /campaign/test/
 /toolkit
@@ -36,6 +37,7 @@ vk_swiftshader_icd.json
 # AutoEpicSeven
 raw_assets/
 /docs/*
+!/docs/local-control.md
 !/docs/testing/
 conversation-*
 .claude/

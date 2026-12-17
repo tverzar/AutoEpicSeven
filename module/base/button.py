@@ -254,7 +254,14 @@ class ButtonWrapper(Resource):
 
     @cached_property
     def buttons(self) -> t.List[Button]:
-        for trial in [server.lang, 'share', 'cn']:
+        # An English client falls back to the Chinese overseas templates before the
+        # CN ones: they never match English text, but a missing wrapper must not
+        # raise, it should simply not appear.
+        trials = [server.lang, 'share']
+        if server.lang == 'global_en':
+            trials.append('global_cn')
+        trials.append('cn')
+        for trial in trials:
             try:
                 assets = self.data_buttons[trial]
                 if isinstance(assets, Button):

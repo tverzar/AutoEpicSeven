@@ -76,7 +76,12 @@ DYNAMIC_HIDE_TARGETS = STATIC_HIDE_TARGETS | frozenset({
     'Arena.Arena.WeeklyReward',
     'Arena.Arena.NPCCombatFastBattle',
     'Arena.Arena.NPCCombatCount',
+    'Arena.Arena.OpponentType',
+    'Arena.Arena.RealOpponentMinWinChance',
     'Arena.Arena.BurnoutMode',
+    *(f'Pets.Pets.{arg}' for arg in (
+        'ReleaseGradeS', 'ReleaseGradeA', 'ReleaseGradeB', 'ReleaseGradeC',
+        'ReleaseGradeD', 'IncludeSpecialPets')),
     *(f'SecretShop.SecretShop.{arg}' for arg in (
         'CompletionMode', 'MaxRefresh', 'TargetCovenant', 'TargetMystic')),
     *(f'{task}.Combat.{arg}' for task in ('Combat', 'CombatFarm') for arg in _COMBAT_HIDE_FIELDS),
@@ -94,6 +99,7 @@ DYNAMIC_HIDE_DEPENDENCIES = frozenset({
     'Alas.Emulator.PackageName', 'Alas.Emulator.GameLanguage',
     'Knights.KnightsTeamBattle.Reminder', 'Knights.Knights.Support',
     'Arena.Arena.ClaimWeeklyRewards', 'Arena.Arena.NPCCombat', 'Arena.Arena.BurnoutMode',
+    'Arena.Arena.OpponentType', 'Pets.Pets.AutoReleaseLowGrade',
     *(f'SecretShop.SecretShop.{arg}' for arg in (
         'OnlyFree', 'CompletionMode', 'BuyCovenantBookmark', 'BuyMysticMedal')),
     *(f'{task}.Combat.{arg}' for task in ('Combat', 'CombatFarm') for arg in _COMBAT_HIDE_DEPENDENCIES),
@@ -154,13 +160,29 @@ def iter_hidden_args(data: dict[str, Any]) -> Iterator[str]:
     if deep_get(data, 'Arena.Arena.NPCCombat', default=False) is False:
         yield 'Arena.Arena.NPCCombatFastBattle'
         yield 'Arena.Arena.NPCCombatCount'
+        yield 'Arena.Arena.OpponentType'
+        yield 'Arena.Arena.RealOpponentMinWinChance'
         # Burnout mode reruns arena when flags refill; without NPC combat
         # nothing consumes flags, so the option is meaningless.
         yield 'Arena.Arena.BurnoutMode'
-    elif normalize_execution_mode(
-        deep_get(data, 'Arena.Arena.BurnoutMode', default=EXECUTION_MODE_DAILY)
-    ) == EXECUTION_MODE_BURNOUT:
-        yield 'Arena.Arena.NPCCombatCount'
+    else:
+        if deep_get(data, 'Arena.Arena.OpponentType', default='NPC') != 'Real':
+            yield 'Arena.Arena.RealOpponentMinWinChance'
+        if normalize_execution_mode(
+            deep_get(data, 'Arena.Arena.BurnoutMode', default=EXECUTION_MODE_DAILY)
+        ) == EXECUTION_MODE_BURNOUT:
+            yield 'Arena.Arena.NPCCombatCount'
+    # Pets
+    if deep_get(data, 'Pets.Pets.AutoReleaseLowGrade', default=False) is False:
+        for key in (
+            'ReleaseGradeS',
+            'ReleaseGradeA',
+            'ReleaseGradeB',
+            'ReleaseGradeC',
+            'ReleaseGradeD',
+            'IncludeSpecialPets',
+        ):
+            yield f'Pets.Pets.{key}'
     # SecretShop
     if deep_get(data, 'SecretShop.SecretShop.OnlyFree', default=True) is True:
         yield 'SecretShop.SecretShop.CompletionMode'

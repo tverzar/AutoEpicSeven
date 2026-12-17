@@ -511,6 +511,22 @@
         "dt": "checkbox",
         "value": true
       },
+      "OpponentType": {
+        "task": "Arena",
+        "group": "Arena",
+        "arg": "OpponentType",
+        "dt": "select",
+        "value": "NPC",
+        "option": ["NPC", "Real"]
+      },
+      "RealOpponentMinWinChance": {
+        "task": "Arena",
+        "group": "Arena",
+        "arg": "RealOpponentMinWinChance",
+        "dt": "select",
+        "value": 70,
+        "option": [50, 60, 70, 80, 90]
+      },
       "NPCCombatFastBattle": {
         "task": "Arena",
         "group": "Arena",
@@ -706,6 +722,206 @@
         "i18ngroup": "AesScheduler",
         "dt": "input",
         "value": "02:00"
+      }
+    }
+  },
+  "card-JourneyCheckIn-JourneyCheckIn": {
+    "_info": {"group": "JourneyCheckIn", "arg": "_info", "card": "card-JourneyCheckIn-JourneyCheckIn"},
+    "Scheduler": {
+      "Enable": {
+        "task": "JourneyCheckIn",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "JourneyCheckIn",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "JourneyCheckIn",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    },
+    "JourneyCheckIn": {
+      "ClaimDailyReward": {
+        "task": "JourneyCheckIn",
+        "group": "JourneyCheckIn",
+        "arg": "ClaimDailyReward",
+        "dt": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "card-EpicRoadDaily-EpicRoadDaily": {
+    "_info": {"group": "EpicRoadDaily", "arg": "_info", "card": "card-EpicRoadDaily-EpicRoadDaily"},
+    "Scheduler": {
+      "Enable": {
+        "task": "EpicRoadDaily",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "EpicRoadDaily",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "EpicRoadDaily",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    },
+    "EpicRoadDaily": {
+      "ClaimDailyRewards": {
+        "task": "EpicRoadDaily",
+        "group": "EpicRoadDaily",
+        "arg": "ClaimDailyRewards",
+        "dt": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "card-GoldenDestiny-GoldenDestiny": {
+    "_info": {"group": "GoldenDestiny", "arg": "_info", "card": "card-GoldenDestiny-GoldenDestiny"},
+    "Scheduler": {
+      "Enable": {
+        "task": "GoldenDestiny",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "GoldenDestiny",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "GoldenDestiny",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    },
+    "GoldenDestiny": {
+      "ClaimFreeSummon": {
+        "task": "GoldenDestiny",
+        "group": "GoldenDestiny",
+        "arg": "ClaimFreeSummon",
+        "dt": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "card-ShadowCompany-ShadowCompany": {
+    "_info": {"group": "ShadowCompany", "arg": "_info", "card": "card-ShadowCompany-ShadowCompany"},
+    "Scheduler": {
+      "Enable": {
+        "task": "ShadowCompany",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "ShadowCompany",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "ShadowCompany",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    },
+    "ShadowCompany": {
+      "ClaimRequestRewards": {
+        "task": "ShadowCompany",
+        "group": "ShadowCompany",
+        "arg": "ClaimRequestRewards",
+        "dt": "checkbox",
+        "value": true
+      }
+    }
+  },
+  "card-ArteraIdleForge-ArteraIdleForge": {
+    "_info": {"group": "ArteraIdleForge", "arg": "_info", "card": "card-ArteraIdleForge-ArteraIdleForge"},
+    "Scheduler": {
+      "Enable": {
+        "task": "ArteraIdleForge",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "ArteraIdleForge",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "ArteraIdleForge",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    },
+    "ArteraIdleForge": {
+      "StrikeCount": {
+        "task": "ArteraIdleForge",
+        "group": "ArteraIdleForge",
+        "arg": "StrikeCount",
+        "dt": "input-int",
+        "value": 30
       }
     }
   },
@@ -1075,6 +1291,57 @@
         "i18ngroup": "AesScheduler",
         "dt": "input",
         "value": "02:00"
+      }
+    },
+    "Pets": {
+      "AutoReleaseLowGrade": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "AutoReleaseLowGrade",
+        "dt": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeS": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "ReleaseGradeS",
+        "dt": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeA": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "ReleaseGradeA",
+        "dt": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeB": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "ReleaseGradeB",
+        "dt": "checkbox",
+        "value": false
+      },
+      "ReleaseGradeC": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "ReleaseGradeC",
+        "dt": "checkbox",
+        "value": true
+      },
+      "ReleaseGradeD": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "ReleaseGradeD",
+        "dt": "checkbox",
+        "value": true
+      },
+      "IncludeSpecialPets": {
+        "task": "Pets",
+        "group": "Pets",
+        "arg": "IncludeSpecialPets",
+        "dt": "checkbox",
+        "value": false
       }
     }
   },

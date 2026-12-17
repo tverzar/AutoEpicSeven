@@ -90,6 +90,61 @@ PetsGift:
       task: PetsGift
       group: Scheduler
 
+JourneyCheckIn:
+  groups:
+    Scheduler: AesScheduler
+    JourneyCheckIn: null
+  displays:
+  - info: JourneyCheckIn
+    groups:
+    - task: JourneyCheckIn
+      group: Scheduler
+    - JourneyCheckIn
+
+EpicRoadDaily:
+  groups:
+    Scheduler: AesScheduler
+    EpicRoadDaily: null
+  displays:
+  - info: EpicRoadDaily
+    groups:
+    - task: EpicRoadDaily
+      group: Scheduler
+    - EpicRoadDaily
+
+GoldenDestiny:
+  groups:
+    Scheduler: AesScheduler
+    GoldenDestiny: null
+  displays:
+  - info: GoldenDestiny
+    groups:
+    - task: GoldenDestiny
+      group: Scheduler
+    - GoldenDestiny
+
+ShadowCompany:
+  groups:
+    Scheduler: AesScheduler
+    ShadowCompany: null
+  displays:
+  - info: ShadowCompany
+    groups:
+    - task: ShadowCompany
+      group: Scheduler
+    - ShadowCompany
+
+ArteraIdleForge:
+  groups:
+    Scheduler: AesScheduler
+    ArteraIdleForge: null
+  displays:
+  - info: ArteraIdleForge
+    groups:
+    - task: ArteraIdleForge
+      group: Scheduler
+    - ArteraIdleForge
+
 SecretShop:
   groups:
     Scheduler: AesScheduler
@@ -120,11 +175,13 @@ Gacha:
 Pets:
   groups:
     Scheduler: AesScheduler
+    Pets: null
   displays:
   - info: Pets
     groups:
-      task: Pets
+    - task: Pets
       group: Scheduler
+    - Pets
 
 SpecialActivity:
   groups:

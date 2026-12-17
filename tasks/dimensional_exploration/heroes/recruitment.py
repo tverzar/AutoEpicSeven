@@ -1,6 +1,7 @@
 """Bounded hero-list search; confirmation always uses the selected detail pane."""
 
 from difflib import SequenceMatcher
+import re
 import json
 from pathlib import Path
 from uuid import uuid4
@@ -11,11 +12,12 @@ from tasks.base.assets.assets_base_page import BACK
 from tasks.dimensional_exploration.assets.assets_dimensional_exploration import (
     HERO_CONFIRM, OCR_HERO_TITLE, HERO_CONFIRM_ACTIVE, OCR_REST_HEROES, REST_HERO_CONFIRM,
 )
-from tasks.dimensional_exploration.policy import normalize, priorities
+from tasks.dimensional_exploration.policy import name_key, normalize, priorities
+from tasks.dimensional_exploration.text import CLASS_TERMS, has_term, is_english, squash
 
 
 def same_hero(observed, expected):
-    observed, expected = normalize(observed), normalize(expected)
+    observed, expected = name_key(observed), name_key(expected)
     if observed == expected:
         return True
     # Long Chinese names have occasional one-glyph OCR errors. A short name
@@ -77,6 +79,12 @@ class HeroCosts:
         return bool(names) and all(name in self.values and self.values[name] > budget for name in names)
 
 
+ENGLISH_DEFAULT_PRIORITIES = {
+    "KnightPriority": "Armin > Adventurer Ras",
+    "WarriorPriority": "Khawazu > Taranor Guard > Mercenary Helga",
+}
+
+
 class RecruitmentMixin:
     CLASS_OPTIONS = {
         "骑士": "KnightPriority", "战士": "WarriorPriority", "射手": "RangerPriority",
@@ -84,11 +92,23 @@ class RecruitmentMixin:
     }
 
     def hero_priorities(self, title):
-        keys = [value for key, value in self.CLASS_OPTIONS.items() if key in title]
+        keys = [value for key, value in self.CLASS_OPTIONS.items()
+                if any(squash(t) in squash(title) for t in CLASS_TERMS[value])]
         if not keys:
             keys = list(self.CLASS_OPTIONS.values())
         settings = self.task_config.DimensionalExploration
-        return tuple(name for key in keys for name in priorities(getattr(settings, key)))
+        return tuple(name for key in keys for name in priorities(self.priority_text(key, settings)))
+
+    def priority_text(self, key, settings=None):
+        """Configured list; the Chinese defaults are replaced by English names on the English client."""
+        settings = settings if settings is not None else getattr(self.task_config, "DimensionalExploration", None)
+        if settings is not None:
+            text = getattr(settings, key, None)
+        else:
+            text = getattr(self.config, f"DimensionalExploration_{key}", None)
+        if is_english() and re.search(r"[一-鿿]", text or ""):
+            return ENGLISH_DEFAULT_PRIORITIES.get(key, "")
+        return text
 
     def load_recruitment(self):
         session = self.task_config.get_json("DimensionalExplorationRuntime", "Session", {})
@@ -191,7 +211,7 @@ class RecruitmentMixin:
             return False
         budget = quota[1] - quota[0] - self._initial_reserved
         title = vision.text(OCR_HERO_TITLE)
-        unrestricted = "全职业" in title
+        unrestricted = has_term(title, "all_classes")
         swipe_limit = 30
         targets = tuple(name for name in self.hero_priorities(title) if not self.recruited(name))
         preferred = tuple(name for name in targets if self.hero_costs.values.get(name, 0) <= budget)

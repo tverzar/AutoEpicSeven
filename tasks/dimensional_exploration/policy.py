@@ -2,10 +2,16 @@
 
 from dataclasses import dataclass
 import re
+from tasks.dimensional_exploration.text import is_term
 
 
 def normalize(text: str) -> str:
     return re.sub(r"[\s·：:，,。.!！?？]", "", text)
+
+
+def name_key(text: str) -> str:
+    """Hero names: drop spaces and any decoration the OCR adds, compare case-insensitively."""
+    return re.sub(r"[\W_]+", "", text).lower()
 
 
 def parse_number(text: str, maximum=99999) -> int | None:
@@ -18,7 +24,8 @@ def parse_number(text: str, maximum=99999) -> int | None:
 
 
 def parse_counter(text: str, maximum=99) -> tuple[int, int] | None:
-    match = re.fullmatch(r"\s*(\d+)\s*/\s*(\d+)\s*", text)
+    # The English sacrifice picker prints the same counter in parentheses.
+    match = re.fullmatch(r"\s*\(?(\d+)\s*/\s*(\d+)\)?\s*", text)
     if match:
         current, total = map(int, match.groups())
         if 0 <= current <= maximum and 0 < total <= maximum:
@@ -54,10 +61,10 @@ def choose_offer(offers: list[Offer], fragments: int, life: int, max_life: int, 
         if new_loot is not None:
             return new_loot
     for offer in available:
-        if normalize(offer.name) == "未来投资":
+        if is_term(offer.name, "investment"):
             return offer
     for offer in available:
-        if normalize(offer.name) == "恢复生命体征" and life < max_life:
+        if is_term(offer.name, "restore_life") and life < max_life:
             return offer
     return min(loot, key=lambda o: (not o.new, o.price, o.index), default=None)
 

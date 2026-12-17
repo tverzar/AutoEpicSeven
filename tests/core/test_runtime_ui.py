@@ -15,6 +15,7 @@ from pywebio.exceptions import SessionClosedException
 from module.game_info.catalog import GamePeriod
 from module.webui import activity_calendar
 from module.webui.runtime_ui import RuntimeUI, put_system_notification_settings
+from tests.support.control_harness import ControlHarness
 
 
 class RuntimeUITests(unittest.TestCase):
@@ -183,6 +184,200 @@ class RuntimeUITests(unittest.TestCase):
         self.assertEqual(button.call_args.args[0], '发送测试通知')
         button.call_args.kwargs['onclick']()
         self.gui.runtime_ui.send_test_notification.assert_called_once_with()
+
+
+class OverviewNavigationUITests(unittest.TestCase):
+    def setUp(self):
+        from module.webui.utils import WebIOTaskHandler
+
+        with (patch('module.webui.config.DeployConfig.read'),
+              patch('module.webui.patch.patch_executor'),
+              patch('module.webui.patch.patch_mimetype')):
+            from module.webui import app
+
+        self.app = app
+        self.gui = app.AlasGUI.__new__(app.AlasGUI)
+        self.handler = self.gui.task_handler = WebIOTaskHandler()
+        self.gui.page = 'Overview'
+        self.gui.scope = {}
+        self.gui.alive = True
+        self.gui.visible = True
+        self.gui.alas_name = 'first'
+        self.gui.alas = Mock(alive=False)
+        self.gui.alas_config = Mock(pending_task=[], waiting_task=[])
+        self.gui.ALAS_STORED = {}
+        self.gui.runtime_ui = RuntimeUI(self.gui)
+        self.gui.set_title = Mock()
+        self.gui.active_button = Mock()
+        self.gui.collapse_menu = Mock()
+
+    def test_session_poll_waits_until_overview_controls_are_mounted(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+
+        waiting = Event()
+        events = []
+        lock = self.handler.render_lock
+
+        class ObservedLock:
+            def __enter__(self):
+                # Signal actual contention, not just the start of a worker
+                # that might not run until after mounting has completed.
+                if not lock.acquire(blocking=False):
+                    waiting.set()
+                    lock.acquire()
+
+            def __exit__(self, *exc):
+                lock.release()
+
+        def poll():
+            self.gui.runtime_ui._update_schedule({'config_name': 'first', 'state': 'stopped'})
+
+        self.handler.render_lock = ObservedLock()
+        self.handler.add(poll, 2)
+        self.gui.alas_config.load.side_effect = lambda: events.append('refresh')
+        self.gui._start_log_updates = lambda log: events.append('mounted')
+        refresh = None
+
+        def clear_content(**kwargs):
+            # init_menu has cleared the previous page, but no child scope exists yet.
+            nonlocal refresh
+            refresh = pool.submit(self.handler._run_task, self.handler.get_task('poll'))
+            self.assertTrue(waiting.wait(3))
+
+        self.gui.init_menu = clear_content
+        with (patch('pywebio.output.set_scope'), patch('pywebio.output.send_msg'),
+              patch('pywebio.output.get_current_session') as session,
+              patch.multiple(self.app, clear=Mock(), put_scope=Mock(), put_text=Mock(), put_html=Mock(),
+                             RichLog=Mock(), t=str),
+              ThreadPoolExecutor(max_workers=1) as pool):
+            session.return_value.pop_scope.return_value = 'content'
+            self.gui.alas_overview()
+            refresh.result(timeout=3)
+        self.assertEqual(events, ['mounted', 'refresh'])
+        self.assertIn('pending_task', self.gui.scope)
+
+    def test_pending_browser_reply_does_not_block_navigation_or_revive_overview(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+
+        requested = Event()
+        reply = Event()
+
+        def wait_for_browser(_script):
+            requested.set()
+            reply.wait(5)
+
+        self.handler.add(self.gui.runtime_ui.poll, 2)
+        with (patch('module.webui.runtime_ui.eval_js', side_effect=wait_for_browser),
+              patch('module.webui.runtime_ui.run_js') as update,
+              patch('module.webui.runtime_ui.runtime_events') as runtime,
+              patch('module.webui.base.clear'),
+              patch.multiple(self.app, t=str, use_scope=nullcontext, put_activity_calendar=Mock()),
+              ThreadPoolExecutor(max_workers=2) as pool):
+            runtime.get_progress.return_value = None
+            poll = pool.submit(self.handler._run_task, self.handler.get_task('poll'))
+            try:
+                self.assertTrue(requested.wait(3))
+                pool.submit(self.gui.dev_activity_calendar).result(timeout=3)
+                self.assertEqual(self.gui.page, self.app.ACTIVITY_CALENDAR_PAGE)
+            finally:
+                reply.set()
+            poll.result(timeout=3)
+            update.assert_called_once()
+        self.gui.alas_config.load.assert_not_called()
+        self.assertNotIn('pending_task', self.gui.scope)
+
+    def scheduler_click(self, task=None):
+        with (patch.object(self.app, 't', str), patch('module.webui.widgets.clear'),
+              patch('module.webui.widgets.put_button') as button):
+            self.gui._scheduler_button(task).switch()
+        return button.call_args.kwargs['onclick']
+
+    def select_second_profile(self):
+        with self.handler.render_lock:
+            self.handler.remove_pending_task()
+            self.gui.alas_name = 'second'
+            self.gui.alas = Mock(alive=False)
+
+    def test_queued_scheduler_and_tool_clicks_cannot_control_another_profile(self):
+        first = self.gui.alas
+        clicks = [self.scheduler_click(), self.scheduler_click('Mail')]
+        first.alive = True
+        clicks.extend([self.scheduler_click(), self.scheduler_click('Mail')])
+        self.select_second_profile()
+        with patch.object(self.app, 'alas_instance', return_value=['first', 'second']):
+            for click in clicks:
+                click()
+            for manager in (first, self.gui.alas):
+                manager.start.assert_not_called()
+                manager.stop.assert_not_called()
+            self.scheduler_click()()
+            self.gui.alas.start.assert_called_once_with(None, self.app.updater.event)
+            self.gui.alas.alive = True
+            self.scheduler_click()()
+            self.gui.alas.stop.assert_called_once_with()
+
+    def test_profile_switch_during_start_validation_cancels_old_click(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        first = self.gui.alas
+
+        def check_profiles(**kwargs):
+            pool.submit(self.select_second_profile).result(timeout=3)
+            return ['first', 'second']
+
+        with (ThreadPoolExecutor(max_workers=1) as pool,
+              patch.object(self.app, 'alas_instance', side_effect=check_profiles)):
+            self.scheduler_click()()
+        self.assertEqual(self.gui.alas_name, 'second')
+        first.start.assert_not_called()
+        self.gui.alas.start.assert_not_called()
+
+    def test_retired_button_tasks_cannot_update_reopened_overview(self):
+        calls = []
+
+        def register_buttons(owner):
+            for name in ('scheduler_btn', 'log_scroll_btn'):
+                def update(name=name):
+                    calls.append((owner, name))
+                self.handler.add(update, 1, pending_delete=True)
+
+        register_buttons('old')
+        selected = self.handler.tasks[:]
+        self.handler.remove_pending_task()
+        register_buttons('new')
+        for task in selected + self.handler.tasks:
+            self.handler._run_task(task)
+        self.assertEqual(calls, [('new', 'scheduler_btn'), ('new', 'log_scroll_btn')])
+
+    def test_slow_poll_does_not_delay_new_page_buttons(self):
+        def refresh():
+            pass
+
+        def poll():
+            clock.time.return_value = 101
+            self.handler.remove_pending_task()
+            self.handler.add(refresh, 1, pending_delete=True)
+            clock.time.return_value = 102
+
+        with patch('module.webui.utils.time') as clock:
+            clock.time.return_value = 100
+            self.handler.add(poll, 2)
+            self.handler.add(refresh, 15)
+            self.handler.add(refresh, 1, pending_delete=True)
+            selected, persistent, retired = self.handler.tasks
+            self.handler._run_task(selected)
+
+        self.assertEqual(selected.next_run, 104)
+        self.assertEqual(persistent.next_run, 102)
+        self.assertNotIn(retired, self.handler.tasks)
+        self.assertEqual(self.handler.pending_remove_tasks[0].next_run, 101)
+
+    def test_overview_refresh_after_navigation_does_not_recreate_task_lists(self):
+        self.gui.page = 'Mail'
+        self.gui.alas_update_overview_task()
+        self.gui.alas_config.load.assert_not_called()
 
 
 class ActivityCalendarUITests(unittest.TestCase):
@@ -635,6 +830,8 @@ class ActivityVisibilityUITests(unittest.TestCase):
 
 class ConfigSelectionUITests(unittest.TestCase):
     def setUp(self):
+        from threading import RLock
+
         with (patch('module.webui.patch.patch_executor'),
               patch('module.webui.patch.patch_mimetype')):
             from module.webui import app
@@ -645,7 +842,7 @@ class ConfigSelectionUITests(unittest.TestCase):
         self.gui.show = Mock()
         self.gui.ui_alas = Mock()
         self.gui._init_alas_config_watcher = Mock()
-        self.gui.task_handler = Mock()
+        self.gui.task_handler = Mock(render_lock=RLock())
         self.gui.alas = Mock()
 
         self.files = {'aes.json', 'template.json'}
@@ -835,6 +1032,456 @@ class RichLogUITests(unittest.TestCase):
             self.assertEqual(batch['start'], cursor)
             entries.extend(batch['entries'])
         self.assertEqual(entries, list(map(str, range(150))))
+
+
+class LocalControlTests(ControlHarness, unittest.TestCase):
+    def check_handoff(self, *, query, revert):
+        self.peer.start(None)
+        peer = self.peer._process
+        request, barrier = self.pending_restore("recv")
+        child = self.manager._process
+        self.assertFalse(barrier.ran.is_set())
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        if revert:
+            self.profile("cn-test", self.cn["serial"])
+        pending = self.call("status", request) if query else None
+        self.assertFalse(self.manager.ready.value)
+        barrier.release.set()
+        self.assertTrue(barrier.ran.wait(6))
+        self.assertTrue(barrier.adopted.value)
+        self.assertTrue(barrier.original.value)
+        final = self.call("status", request)
+        current = self.call("status", self.cn)
+        self.assertIs(self.manager._process, child)
+        self.assertTrue(child.is_alive())
+        self.assertTrue(peer.is_alive())
+        self.assertIs(self.peer._process, peer)
+        self.assertEqual(current["state"], "running")
+        self.assertEqual(current["device"], "target")
+        self.assertNotEqual(current["instance"], request["instance"])
+        self.assertEqual(final["state"], "restored", (pending, final))
+        self.assertEqual(final["device"], "target")
+        for field in ("granted", "ready", "alive", "current", "profile_changed"):
+            self.assertTrue(final[field], final)
+        self.assertEqual(self.call("restore", request), final)
+        self.assertIs(self.manager._process, child)
+        if query:
+            self.assertEqual(pending["state"], "starting")
+            self.assertTrue(pending["granted"])
+            self.assertTrue(pending["profile_changed"])
+            self.assertFalse(pending["ready"])
+
+    def test_handoff_save_with_query(self):
+        self.check_handoff(query=True, revert=False)
+
+    def test_handoff_save_without_query(self):
+        self.check_handoff(query=False, revert=False)
+
+    def test_handoff_revert_with_query(self):
+        self.check_handoff(query=True, revert=True)
+
+    def test_handoff_revert_without_query(self):
+        self.check_handoff(query=False, revert=True)
+
+    def test_handoff_before_permission(self):
+        request, barrier = self.pending_restore("send")
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        self.profile("cn-test", self.cn["serial"])
+        self.assert_pending_rejected(request, barrier, "profile_changed")
+
+    def test_handoff_send_failure(self):
+        from multiprocessing import Pipe
+
+        parent, child = Pipe()
+        with (patch("module.webui.script_control.Pipe", return_value=(parent, child)),
+              patch.object(parent, "send", side_effect=BrokenPipeError) as send):
+            request, barrier = self.pending_restore("send")
+            self.assert_pending_rejected(request, barrier, "grant_failed")
+            send.assert_called_once_with(True)
+        self.assertFalse(self.call("status", request)["granted"])
+        self.assertFalse(self.manager.ready.value)
+
+    def test_handoff_peer(self):
+        request, barrier = self.pending_restore("recv")
+        self.profile("other-test", self.cn["serial"])
+        self.peer.start(None)
+        pending = self.call("status", request, expect=409)
+        self.assertTrue(pending["granted"])
+        self.assertFalse(pending["ready"])
+        self.assertEqual(pending["device"], "busy")
+        barrier.release.set()
+        self.assertTrue(barrier.ran.wait(6))
+        conflict = self.call("restore", request, expect=409)
+        self.assertTrue(conflict["ready"])
+        self.assertTrue(conflict["alive"])
+        self.assertEqual(conflict["reason"], "device_unavailable")
+        self.peer.stop()
+        self.peer._process.join(timeout=3)
+        self.assertEqual(self.call("status", request, expect=200)["state"], "restored")
+
+    def test_handoff_intervention(self):
+        request, barrier = self.pending_restore("recv")
+        child = self.manager._process
+        self.manager.start(None, self.event)
+        pending = self.call("status", request, expect=409)
+        self.assertEqual(pending["reason"], "user_intervened")
+        self.assertFalse(pending["ready"])
+        barrier.release.set()
+        self.assertTrue(barrier.ran.wait(6))
+        self.assertTrue(self.call("restore", request, expect=409)["ready"])
+        self.manager.stop()
+        child.join(timeout=3)
+        self.launch()
+        facts = self.call("status", request, expect=409)
+        self.assertEqual(facts["reason"], "instance_changed")
+        self.assertTrue(facts["ready"])
+        self.assertFalse(facts["alive"])
+        self.assertFalse(facts["current"])
+        self.assertTrue(self.manager.alive)
+
+    def test_handoff_binding(self):
+        request, barrier = self.pending_restore("recv")
+        self.profile("cn-test", self.other["serial"])
+        self.assertEqual(self.call("status", request, expect=409)["reason"], "device_mismatch")
+        barrier.release.set()
+        self.assertTrue(barrier.ran.wait(6))
+        facts = self.call("status", request, expect=409)
+        self.assertTrue(facts["granted"])
+        self.assertTrue(facts["ready"])
+        self.assertTrue(facts["profile_changed"])
+        self.assertEqual(facts["device"], "unknown")
+
+    def test_handoff_exit(self):
+        request, barrier = self.pending_restore("recv")
+        self.server.control.receipts["cn-test"].expires = 0
+        pending = self.call("status", request, expect=409)
+        self.assertEqual(pending["reason"], "start_timeout")
+        self.assertTrue(pending["granted"])
+        self.assertFalse(pending["ready"])
+        child = self.manager._process
+        child.kill()
+        child.join(timeout=3)
+        facts = self.call("restore", request, expect=409)
+        self.assertEqual(facts["reason"], "restart_exited")
+        self.assertTrue(facts["granted"])
+        self.assertFalse(facts["ready"])
+        self.assertFalse(facts["alive"])
+        self.assertFalse(barrier.ran.is_set())
+
+    def test_adjacent_hosts(self):
+        from module.base.utils import SelectedGrids
+        from module.device.connection import Connection
+
+        self.cn = self.profile("cn-test", "127.0.0.1:16384")
+        self.other = self.profile("other-test", "192.0.2.1:16385")
+        available = SelectedGrids([SimpleNamespace(
+            serial=self.cn["serial"], port=16384, status="device", may_mumu12_family=True
+        )])
+        for target in (self.cn, self.other):
+            simulated = SimpleNamespace(
+                serial=target["serial"], port=int(target["serial"].split(":")[1]),
+                config=SimpleNamespace(Emulator_Serial=target["serial"]),
+                is_mumu12_family=True, list_device=lambda: available,
+            )
+            Connection.detect_device(simulated)
+            self.assertEqual(simulated.serial, self.cn["serial"])
+        request = self.launch()
+        self.peer.start(None)
+        self.assertEqual(self.call("status", self.cn)["device"], "busy")
+        self.assertEqual(self.call("stop", request, expect=409)["device"], "busy")
+        self.assertTrue(self.manager.alive)
+        self.peer.stop()
+        self.peer._process.join(timeout=3)
+        self.call("stop", request, expect=202)
+        self.peer.start(None)
+        self.assertEqual(self.until(request, "stopped")["device"], "busy")
+        self.assertEqual(self.call("restore", request, expect=409)["device"], "busy")
+        self.assertFalse(self.manager.alive)
+        self.assertTrue(self.peer.alive)
+        self.peer.stop()
+        self.peer._process.join(timeout=3)
+        self.profile("other-test", "192.0.2.1:16416")
+        self.peer.start(None)
+        self.assertEqual(self.call("status", self.cn)["device"], "free")
+
+    def assert_pending_rejected(self, request, barrier, reason):
+        barrier.release.set()
+        # Config loading and the permission exchange precede process teardown.
+        # Check return from the real entry separately from the OS exit deadline.
+        self.assertTrue(barrier.returned.wait(12), "child did not return from the process entry")
+        self.manager._process.join(timeout=4)
+        self.assertEqual(self.manager._process.exitcode, 0)
+        response = self.call("status", request)
+        self.assertEqual(response.get("reason"), reason, response)
+        self.assertFalse(barrier.ran.is_set())
+        self.assertFalse(self.manager.alive)
+        self.call("restore", request, expect=409)
+
+    def test_pending_save(self):
+        request, barrier = self.pending_restore()
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        self.assert_pending_rejected(request, barrier, "profile_changed")
+
+    def test_pending_revert(self):
+        request, barrier = self.pending_restore()
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        self.profile("cn-test", self.cn["serial"])
+        self.assert_pending_rejected(request, barrier, "profile_changed")
+
+    def test_pending_binding(self):
+        request, barrier = self.pending_restore()
+        self.profile("cn-test", self.other["serial"])
+        self.assert_pending_rejected(request, barrier, "device_mismatch")
+        self.call("restore", {**request, "serial": self.other["serial"]}, expect=409)
+
+    def test_pending_manual_intent(self):
+        request, barrier = self.pending_restore()
+        self.manager.start(None, self.event)
+        self.assert_pending_rejected(request, barrier, "user_intervened")
+
+    def test_pending_unchanged(self):
+        request, barrier = self.pending_restore()
+        self.assertEqual(self.call("restore", request, expect=202)["state"], "starting")
+        barrier.release.set()
+        self.assertTrue(barrier.ran.wait(6))
+        self.assertTrue(barrier.adopted.value)
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        confirmed = self.until(request, "restored")
+        self.assertEqual(confirmed["device"], "target")
+        self.assertTrue(confirmed["profile_changed"])
+
+    def test_pending_peer(self):
+        request, barrier = self.pending_restore()
+        self.profile("other-test", self.cn["serial"])
+        self.peer.start(None)
+        self.assert_pending_rejected(request, barrier, "device_unavailable")
+        self.assertTrue(self.peer.alive)
+
+    def test_pending_replaced(self):
+        request, barrier = self.pending_restore()
+        self.manager.stop()
+        self.manager._process.join(timeout=3)
+        self.launch()
+        replacement = self.manager._process
+        self.assertEqual(self.call("restore", request, expect=409)["state"], "conflict")
+        self.assertTrue(replacement.is_alive())
+        self.assertIs(replacement, self.manager._process)
+        self.assertFalse(barrier.ran.is_set())
+
+    def test_concurrent_restore(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        self.peer.start(None)
+        peer_process = self.peer._process
+        original = self.launch()
+        old_process = self.manager._process
+        self.assertEqual(self.call("stop", original, expect=202)["state"], "stopping")
+        self.assertEqual(self.until(original, "stopped")["device"], "free")
+        self.assertIsNotNone(old_process.exitcode)
+        with patch.object(self.manager, "start", wraps=self.manager.start) as start, ThreadPoolExecutor(4) as pool:
+            replies = list(pool.map(lambda _: self.call("restore", original), range(4)))
+            self.assertTrue(all(item["state"] in ("starting", "restored") for item in replies))
+            start.assert_called_once()
+            self.assertEqual(start.call_args.args, ("alas", self.event))
+            self.assertIsNotNone(start.call_args.kwargs["restore"])
+        self.assertEqual(self.until(original, "restored")["device"], "target")
+        self.assertNotEqual(self.call("status", self.cn)["instance"], original["instance"])
+        self.assertTrue(self.manager.alive)
+        self.assertTrue(self.peer.alive)
+        self.assertIs(self.peer._process, peer_process)
+
+    def test_disconnect(self):
+        request = self.launch()
+        self.call("stop", request, disconnect=True)
+        self.manager._process.join(timeout=4)
+        self.until(request, "stopped")
+        self.assertEqual(self.call("stop", request)["state"], "stopped")
+        with patch.object(self.manager, "start", wraps=self.manager.start) as start:
+            self.call("restore", request, disconnect=True)
+            # A second request may overtake the disconnected client.
+            self.assertIn(self.call("restore", request)["state"], ("starting", "restored"))
+            self.until(request, "restored")
+            self.assertEqual(self.call("stop", request)["state"], "restored")
+            start.assert_called_once()
+
+    def test_authorization(self):
+        from module.webui.control_server import start_control
+
+        with patch.dict(os.environ, AES_CONTROL_PORT=""):
+            self.assertIsNone(start_control())
+        with patch.dict(os.environ, AES_CONTROL_TOKEN=""):
+            self.assertIsNone(start_control())
+        request = self.launch()
+        for headers in ({"Authorization": ""}, {"Origin": "https://example.org"}, {"Host": "example.org"},
+                        {"Sec-Fetch-Site": "same-site"}, {"X-Forwarded-For": "127.0.0.1"}):
+            self.call("stop", request, headers=headers, expect=403)
+        self.call("stop", request, headers={"Content-Type": "text/plain"}, expect=400)
+        self.call("stop", self.cn, expect=400)
+        self.call("stop", {**request, "config": "../escape"}, expect=400)
+        self.call("stop", {**request, "mode": "alas"}, expect=400)
+        self.call("stop", {**request, "serial": self.other["serial"]}, expect=409)
+        self.call("status", {**self.cn, "config": "missing"}, expect=409)
+        self.assertTrue(self.manager.alive)
+
+    def test_manual(self):
+        request = self.pause()
+        self.manager.stop()
+        self.assertEqual(self.call("restore", request)["reason"], "user_intervened")
+        request = self.pause()
+        self.launch()
+        self.manager.stop()
+        self.assertEqual(self.call("restore", request)["reason"], "instance_changed")
+        self.assertFalse(self.manager.alive)
+
+    def test_modified(self):
+        request = self.launch()
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        self.assertEqual(self.call("stop", request)["reason"], "instance_changed")
+        self.assertTrue(self.manager.alive)
+        request = self.pause()
+        self.profile("cn-test", self.cn["serial"])
+        self.assertEqual(self.call("restore", request)["reason"], "profile_changed")
+        self.profile("cn-test", self.cn["serial"], changed=True)
+        self.call("restore", request, expect=409)
+        self.profile("cn-test", self.other["serial"])
+        self.assertEqual(self.call("restore", request)["reason"], "device_mismatch")
+        self.assertFalse(self.manager.alive)
+
+    def test_peers(self):
+        request = self.launch()
+        self.profile("other-test", "emulator-5554")
+        self.peer.start(None)
+        self.assertEqual(self.call("stop", request, expect=409)["device"], "busy")
+        self.assertTrue(self.manager.alive)
+        self.peer.stop()
+        self.peer._process.join(timeout=3)
+        self.call("stop", request, expect=202)
+        self.peer.start(None)
+        self.assertEqual(self.until(request, "stopped")["device"], "busy")
+        self.assertEqual(self.call("restore", request, expect=409)["device"], "busy")
+        self.profile("other-test", "auto")
+        self.assertEqual(self.call("status", request)["device"], "unknown")
+        self.assertEqual(self.call("restore", request, expect=409)["device"], "unknown")
+        self.assertFalse(self.manager.alive)
+        self.assertTrue(self.peer.alive)
+
+    def test_stale(self):
+        from module.webui.control_server import ControlServer
+
+        self.assertEqual(self.call("status", self.cn)["state"], "idle")
+        request = {**self.cn, "instance": "0" * 32, "operation": "1" * 32}
+        self.assertEqual(self.call("stop", request)["reason"], "not_running")
+        self.assertEqual(self.call("restore", request)["reason"], "receipt_missing")
+        tool = self.launch("Mail")
+        self.assertEqual(self.call("stop", tool)["reason"], "one_shot")
+        self.assertTrue(self.manager.alive)
+        self.manager.stop()
+        self.manager._process.join(timeout=3)
+        target = self.launch()
+        self.assertEqual(self.call("stop", tool)["reason"], "instance_changed")
+        self.call("stop", target, expect=202)
+        self.until(target, "stopped")
+        self.call("restore", {**target, "operation": request["operation"]}, expect=409)
+        self.server.stop()
+        self.server = ControlServer(0, self.token)
+        self.server.start()
+        self.addCleanup(self.server.stop)
+        self.assertEqual(self.call("restore", target)["reason"], "receipt_missing")
+        self.assertFalse(self.manager.alive)
+
+    def test_lifecycle(self):
+        import asyncio
+        from pathlib import Path
+
+        with (patch('module.webui.config.DeployConfig.read'),
+              patch('module.webui.patch.patch_executor'),
+              patch('module.webui.patch.patch_mimetype')):
+            from module.webui import app
+
+        self.server.stop()
+        css = Path(__file__).resolve().parents[2] / "assets/gui/css/toast.css"
+        with (patch.dict(os.environ, AES_CONTROL_TOKEN=self.token),
+              patch.object(app, "_control_server", None),
+              patch.object(app, "RemoteAccess"), patch.object(app, "State"),
+              patch.object(app, "task_handler"), patch.object(app, "lang"),
+              patch.object(app, "startup") as init, patch.object(app, "updater"),
+              patch.object(app.ProcessManager, "restart_processes") as restart,
+              patch.object(app.AlasGUI, "set_theme"), patch.object(app, "filepath_css", return_value=css),
+              patch("deploy.Windows.atomic.atomic_failure_cleanup"),
+              patch("sys.argv", ["gui.py"])):
+            app.State.deploy_config = SimpleNamespace(
+                Theme="default", Language="zh-CN", Password=None, CDN=False, Run=None
+            )
+            application = app.app()
+
+            async def lifecycle():
+                async with application.router.lifespan_context(application):
+                    init.assert_called_once()
+                    restart.assert_called_once()
+                    self.server = app._control_server
+                    self.assertIsNotNone(self.server)
+                    self.addCleanup(self.server.stop)
+                    self.assertEqual(self.server.server_address[0], "127.0.0.1")
+                    self.assertEqual(self.call("status", self.cn)["state"], "idle")
+                self.assertIsNone(app._control_server)
+                self.assertTrue(self.server.control.closed)
+                self.assertEqual(self.server.fileno(), -1)
+
+            asyncio.run(lifecycle())
+
+    def test_guards(self):
+        from module.config.utils import config_file_lock
+
+        request = self.launch()
+        self.event.set()
+        self.assertEqual(self.call("stop", request)["reason"], "scheduler_not_ready")
+        self.event.clear()
+        with config_file_lock("cn-test"):
+            self.assertEqual(self.call("stop", request)["reason"], "profile_unavailable")
+        self.call("stop", request, expect=202)
+        self.until(request, "stopped")
+        self.server.control.receipts["cn-test"].expires = 0
+        self.assertEqual(self.call("restore", request)["reason"], "expired")
+        self.assertFalse(self.manager.alive)
+        request = self.pause()
+        self.call("restore", request, expect=202)
+        self.server.control.receipts["cn-test"].expires = 0
+        with patch.object(self.manager, "start") as start:
+            self.assertEqual(self.call("restore", request)["reason"], "start_timeout")
+            self.assertEqual(self.call("restore", request)["reason"], "start_timeout")
+            start.assert_not_called()
+
+    def test_timeout(self):
+        request = self.launch()
+        proc = self.manager._process
+        with patch.object(proc, "kill") as kill:
+            self.call("stop", request, expect=202)
+            self.assertEqual(self.call("stop", request, expect=202)["state"], "stopping")
+            self.server.control.receipts["cn-test"].expires = 0
+            self.assertEqual(self.call("restore", request)["reason"], "stop_timeout")
+            kill.assert_called_once()
+        self.manager.stop()
+        proc.join(timeout=3)
+        self.assertEqual(self.call("restore", request)["reason"], "stop_timeout")
+        request = self.launch()
+        self.call("stop", request, expect=202)
+        self.manager._process.join(timeout=3)
+        with patch.object(self.manager._process._popen, "returncode", 0):
+            self.assertEqual(self.call("restore", request)["reason"], "exit_unconfirmed")
+        self.assertFalse(self.manager.alive)
+
+    def test_spawn_failure(self):
+        request = self.pause()
+        with patch.object(self.manager, "start", side_effect=OSError) as start:
+            self.call("restore", request, expect=503)
+            self.assertEqual(self.call("restore", request)["reason"], "restart_failed")
+            start.assert_called_once()
+        request = self.pause()
+        self.call("restore", request, expect=202)
+        self.manager._process.kill()
+        self.manager._process.join(timeout=3)
+        self.assertEqual(self.call("restore", request)["reason"], "restart_exited")
+        self.assertFalse(self.manager.alive)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ from msgspec import NODEFAULT
 
 from module.config import server
 from module.config.config_manual import ManualConfig
-from module.config.utils import ensure_time, get_server_next_update, nearest_future
+from module.config.utils import config_file_lock, ensure_time, get_server_next_update, nearest_future
 from module.config_alasio._index.config_generated import ConfigGenerated
 from module.config_alasio.adapter import ConfigAdapterError, _ensure_env, check_config_owner
 from module.config_alasio.injected_config import InjectedTaskConfig
@@ -131,15 +131,18 @@ class TaskConfig(TaskOperations, ConfigGenerated):
             if not self._modified or self.is_template_config:
                 return
             events = list(self._modified.values())
-            try:
-                check_config_owner(self.config_name)
-                success, responses = self.mod.config_batch_set(self.config_name, events)
-                if not success:
-                    paths = ', '.join(f'{r.task}.{r.group}.{r.arg}' for r in responses if r.error)
-                    raise ConfigAdapterError(f'Config write rejected: {paths}')
-            except BaseException:
-                self._reload_after_rollback()
-                raise
+            # Cooperating saves serialize with local-control profile snapshots
+            # and restores, as the legacy config writer lock did.
+            with config_file_lock(self.config_name):
+                try:
+                    check_config_owner(self.config_name)
+                    success, responses = self.mod.config_batch_set(self.config_name, events)
+                    if not success:
+                        paths = ', '.join(f'{r.task}.{r.group}.{r.arg}' for r in responses if r.error)
+                        raise ConfigAdapterError(f'Config write rejected: {paths}')
+                except BaseException:
+                    self._reload_after_rollback()
+                    raise
             self._modified.clear()
             backend = BackendBridge()
             if backend.inited:

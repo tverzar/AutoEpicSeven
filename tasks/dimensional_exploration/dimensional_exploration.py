@@ -55,6 +55,7 @@ from tasks.dungeon.assets.assets_dungeon_action import AUTO_COMBAT
 from tasks.dungeon.assets.assets_dungeon_state import (
     AUTO_COMBAT_EXIST, COMBAT_RESULT_CLEAR,
 )
+from tasks.dimensional_exploration.text import is_english, is_term, loot_words
 
 
 class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin, EventIntroductionMixin, EventRecruitmentLimitMixin, UpgradeMixin, SacrificeMixin, RecruitmentMixin, UI):
@@ -170,8 +171,8 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             in: main, combat common, exploration title/lobby, or an ongoing run
             out: main after the requested number of rewarded settlements
         """
-        if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang != "global_cn":
-            logger.info("Dimensional exploration currently supports the global Chinese client only.")
+        if not server.is_oversea_server(self.config.Emulator_PackageName) or server.lang not in ("global_cn", "global_en"):
+            logger.info("Dimensional exploration currently supports the overseas Chinese and English clients only.")
             return False
         self.validate_upgrade_priority()
         self.target = int(self.task_config.DimensionalExploration.RunCount)
@@ -229,6 +230,14 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
                 continue
             vision = ExplorationVision(self.device.image, hero_name_ocr=self._hero_name_ocr)
             state = self.resolve_state(vision)
+            # Boss clears and event branches can play a plain story scene with no
+            # exploration HUD. A battle that was just active keeps that context
+            # through unknown frames, which would otherwise hide the generic
+            # story controls and end in the ten-minute stuck guard. The base
+            # story assets are language-neutral here and already cover English.
+            if state in ("battle", "unknown") and self.handle_story_dialogue(interval=1):
+                self._battle_active = False
+                continue
             if state in ("title", "lobby") and self.progress.completed >= self.target:
                 return
             self.observe_state(state)
@@ -371,7 +380,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         if vision.bright_text(HERO_CONFIRM_ACTIVE):
             return self.click_action(EXPLORE_ENTER)
         tokens = vision.tokens(OCR_INITIAL_RECRUITMENT)
-        buttons = [t for t in tokens if normalize(t.ocr_text) == "招募英雄"]
+        buttons = [t for t in tokens if is_term(t.ocr_text, "recruit_hero")]
         if buttons:
             self._initial_reserved = 2 * (len(buttons) - 1)
             self._initial_recruitment = True
@@ -408,7 +417,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             # All captured titles use templates. The shop preview has no
             # supplied source yet; preserve its verified OCR path explicitly.
             if kind is None and self._node_kind == "shop":
-                kind = "shop" if normalize(vision.text(OCR_PREVIEW_TITLE)) == "商店" else None
+                kind = "shop" if is_term(vision.text(OCR_PREVIEW_TITLE), "shop") else None
             if kind is not None and kind == self._node_kind:
                 return self.click_action(NODE_ENTER)
         return self.handle_map(vision)
@@ -420,6 +429,15 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         introduction = self.event_introduction_button(vision)
         if introduction is not None:
             return self.click_action(introduction)
+        # English event branches can present their reward on a card above the
+        # event page instead of the ordinary victory screen. Its large Continue
+        # Exploration button is the same shared control; leaving it unhandled
+        # stalls the event state forever. Unclaimed hero tickets still ask for
+        # confirmation, which the reward-leave handler answers.
+        if is_english() and self.appear(VICTORY_CONTINUE) and vision.bright_text(VICTORY_CONTINUE_ACTIVE):
+            if self.click_action(VICTORY_CONTINUE):
+                self._reward_leave_authorized = True
+                return True
         resources = vision.resources()
         if resources is None:
             return False
@@ -587,7 +605,11 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         # replaced by partial OCR. The receipt still rechecks each name/price.
         if self._shop_offers is None:
             offers = vision.offers()
-            if any(not o.name or (o.price is None and not o.sold) for o in offers):
+            # Theme-gated English slots have no name or price and are marked
+            # sold by the reader. Chinese cards keep the original strict check.
+            unreadable = any(o.price is None and not o.sold for o in offers) if is_english() else any(
+                not o.name or (o.price is None and not o.sold) for o in offers)
+            if unreadable:
                 self._shop_candidate = None
                 return False
             if offers != self._shop_candidate:
@@ -630,7 +652,11 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         name = normalize(vision.text(OCR_BUY_NAME))
         price = vision.number(OCR_BUY_PRICE)
         expected = self._pending_offer
-        if name != normalize(expected.name) or price != expected.price or not self.appear(BUY_CURRENCY):
+        # The English dialog is translucent and the item row behind it can add
+        # a neighbouring shop name to the crop. The selected offer must still
+        # appear in the dialog text and its price must match exactly.
+        name_matches = normalize(expected.name) in name if is_english() else name == normalize(expected.name)
+        if not name_matches or price != expected.price or not self.appear(BUY_CURRENCY):
             self.require_human("Shop confirmation does not match the selected offer; purchase stopped.")
         if self.click_action(BUY_CONFIRM):
             self._purchase_confirmed = True
@@ -655,7 +681,7 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
             scores = []
             for index, region in enumerate(OCR_LOOT_EFFECT.iter_buttons()):
                 text = "".join(t.ocr_text for t in vision.tokens(region))
-                scores.append((sum(term in text for term in ("速度", "攻击力", "暴击", "伤害")), -index))
+                scores.append((sum(term in text.lower() for term in loot_words()), -index))
             self._loot_index = -max(scores)[1]
         button = list(LOOT_CARD.iter_buttons())[self._loot_index]
         return self.click_action(ClickButton(button.area, name="ExplorationLoot"))
@@ -672,20 +698,22 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         # otherwise creates an endless Continue -> Cancel -> Continue loop.
         for token in tokens:
             text = normalize(token.ocr_text)
-            if text in ("选择战利品", "英雄升阶") or (text == "招募英雄" and not self._recruit_skipped):
+            if is_term(text, "select_loot") or is_term(text, "hero_rank_up") or (
+                    is_term(text, "recruit_hero") and not self._recruit_skipped):
                 self._initial_recruitment = False
                 self._initial_reserved = 0
                 return self.click_action(ClickButton(token.box, name="ClaimExplorationBattleReward"))
         # Empty or partly read text can open a confirmation but must never
         # authorize discarding a reward. Only completed cards and deliberately
         # skipped recruitment cards prove that nothing still needs claiming.
-        may_leave = bool(tokens) and all(normalize(token.ocr_text) in ("完成领取", "招募英雄") for token in tokens)
+        may_leave = bool(tokens) and all(
+            is_term(token.ocr_text, "claim_done") or is_term(token.ocr_text, "recruit_hero") for token in tokens)
         # The resumed event card also exposes story text beside its button.
         # An explicitly skipped, single-kind hero reward is still safe to
         # discard when quota allows nobody. Require the current persisted
         # event branch and the positively read recruitment button; unrelated
         # narration, a stale/restarted popup or a mixed reward proves nothing.
-        if resumed and self._recruit_skipped and any(normalize(t.ocr_text) == "招募英雄" for t in tokens):
+        if resumed and self._recruit_skipped and any(is_term(t.ocr_text, "recruit_hero") for t in tokens):
             branch = event_branch(self.event_memory.pending)
             if branch and branch.rewards and all(reward['kind'] == 'hero' for reward in branch.rewards):
                 may_leave = True

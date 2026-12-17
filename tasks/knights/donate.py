@@ -25,13 +25,13 @@ def normalize_donation_text(text):
 
 
 def parse_donation_stock(text):
-    matched = re.fullmatch(r'持有[:：]?(\d+|\d{1,3}(?:,\d{3})+)', normalize_donation_text(text))
+    matched = re.fullmatch(r'(?:持有|owned)[:：]?(\d+|\d{1,3}(?:,\d{3})+)', normalize_donation_text(text).lower())
     return int(matched[1].replace(',', '')) if matched else None
 
 
 def parse_donation_quantity(text):
-    matched = re.fullmatch(r'支援([1-9]\d?)个', normalize_donation_text(text))
-    return int(matched[1]) if matched else None
+    matched = re.fullmatch(r'(?:支援([1-9]\d?)个|support([1-9]\d?))', normalize_donation_text(text).lower())
+    return int(matched[1] or matched[2]) if matched else None
 
 
 def donation_views_match(before, after):

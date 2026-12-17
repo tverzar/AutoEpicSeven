@@ -31,6 +31,24 @@ Arena:
 PetsGift:
   Scheduler:
     Enable: true
+Reputation:
+  Scheduler:
+    Enable: true
+JourneyCheckIn:
+  Scheduler:
+    Enable: false
+EpicRoadDaily:
+  Scheduler:
+    Enable: false
+GoldenDestiny:
+  Scheduler:
+    Enable: false
+ShadowCompany:
+  Scheduler:
+    Enable: false
+ArteraIdleForge:
+  Scheduler:
+    Enable: false
 SecretShop:
   Scheduler:
     Enable: true

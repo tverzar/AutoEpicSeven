@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 ARENA_CHECK = ButtonWrapper(
     name='ARENA_CHECK',
@@ -67,7 +67,13 @@ AUTO_BATTLE_RESULT_CONFIRM = ButtonWrapper(
         color=(126, 143, 128),
         button=(1150, 649, 1190, 669),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/arena/AUTO_BATTLE_RESULT_CONFIRM.png',
+        area=(1133, 648, 1208, 670),
+        search=(1113, 628, 1228, 690),
+        color=(98, 120, 102),
+        button=(1133, 648, 1208, 670),
+    ),
 )
 AUTO_FIGHT = ButtonWrapper(
     name='AUTO_FIGHT',
@@ -163,7 +169,13 @@ CHALLENGE = ButtonWrapper(
             button=(598, 651, 682, 671),
         ),
     ],
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/arena/CHALLENGE.png',
+        area=(593, 650, 688, 677),
+        search=(573, 630, 708, 697),
+        color=(98, 122, 99),
+        button=(593, 650, 688, 677),
+    ),
 )
 FAST_BATTLE_LOCKED = ButtonWrapper(
     name='FAST_BATTLE_LOCKED',

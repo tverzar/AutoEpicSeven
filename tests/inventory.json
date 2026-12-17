@@ -268,6 +268,77 @@
           ],
           "status": "已纳入",
           "reason": "两服满仓标记、自动锻造、回访时间及升级提示"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_batch_budget",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-offers"
+          ],
+          "status": "已纳入",
+          "reason": "铁匠铺按银币余额和技能优先级选择本批升级项，验证整批识别与反向点击顺序"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_continues_after_full_row",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-before-panel",
+            "artena-tier-two",
+            "artena-locked",
+            "artena-middle-sorted",
+            "artena-recovery-2",
+            "artena-poor"
+          ],
+          "status": "已纳入",
+          "reason": "国服智能挂机，模拟首排上锁和箭头消失，重新排稳后连升三批"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_waits_for_partial_batch",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-recovery-1",
+            "artena-locked",
+            "artena-recovery-2",
+            "artena-poor",
+            "artena-after"
+          ],
+          "status": "已纳入",
+          "reason": "部分卡片先上锁，剩余项价格稍后才更新，不能提前关闭或重复点击"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_partial_debit",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-recovery-1",
+            "artena-locked",
+            "artena-poor",
+            "artena-after",
+            "artena-tier-two"
+          ],
+          "status": "已纳入",
+          "reason": "整批部分扣费、全部扣费、价格相同和缩写余额，拒绝重复付款"
+        },
+        {
+          "id": "tests.activity.test_artena_forge.ArtenaTests.test_upgrade_conflicting_balance",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "artena-tier-two",
+            "artena-speed",
+            "artena-poor",
+            "artena-after"
+          ],
+          "status": "已纳入",
+          "reason": "第二批银币读数短暂与按钮矛盾时不误付或退出，整批无回执时有界结束"
         }
       ]
     },
@@ -369,6 +440,142 @@
           ],
           "status": "已纳入",
           "reason": "验证一次领取和逐项到账、部分领取、禁止兑换及调度范围"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidTests.test_after_asia_reset_missing_sidebar_exits_without_claim_while_europe_remains_open",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page",
+            "royal-maid-claim-ready"
+          ],
+          "status": "已纳入",
+          "reason": "无关联入口证据时不能推断活动结束"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_three_scheduler_wakes_after_asia_reset",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "分服截止后连续三次调度、回厅与战后唤醒"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_empty_first_read_recovers_before_sweep",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "首读为空后恢复，四种采样间隔均先确认列表再双向核对"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_single_first_row_recovers_before_sweep",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "首读仅首行后恢复，四种采样间隔均不重入或累计失败"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_missing_overlap_keeps_failure_retry",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "相邻页没有共同标签时保留异常和重试"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_incomplete_cached_sidebar_is_read_again",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "同画面首读不完整时重新识别，未读全前不滑动"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_multi_page_sweep_survives_reload_and_does_not_affect_another_profile",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "多页连续性、配置重载与其他账号隔离"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_europe_final_second_collects_and_confirms_then_closes",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-claim-ready",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "欧洲截止前领取并核对回执，整点不再进入"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_transient_ocr_loss_then_actual_maid_page",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page",
+            "royal-maid-claim-received"
+          ],
+          "status": "已纳入",
+          "reason": "短时漏读后恢复页面"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_before_first_closure_missing_page_still_reaches_takeover",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "有效期内真实失败仍延迟和触发保护"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_unreadable_or_unrelated_sidebar_cannot_defer",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "空列表或无关联标签不能推断活动结束"
+        },
+        {
+          "id": "tests.activity.test_royal_maid.RoyalMaidScheduleTests.test_other_reward_still_processed_and_can_wake_after_missing_maid",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [
+            "20261029-204832-039",
+            "royal-maid-exchange-page"
+          ],
+          "status": "已纳入",
+          "reason": "共用入口继续处理签到和战后复查"
         }
       ]
     },
@@ -5466,6 +5673,60 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "上游通用更新；合成数据与模拟设备，不访问实际账号或网络"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_source_and_portable_use_separate_pack_paths",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包独立发布目录、校验顺序与过期任务保护"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_manifest_follows_verified_packs_only",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包独立发布目录、校验顺序与过期任务保护"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_failed_or_stale_packs_cannot_switch_manifest",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包独立发布目录、校验顺序与过期任务保护"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_disabled_does_not_fetch",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_rejected_or_incomplete_update_is_not_success",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
+        },
+        {
+          "id": "tests.upstream.test_deploy.PortableUpdateTests.test_missing_git_does_not_use_system_git",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "便携包更新开关、更新失败识别与随包工具隔离"
         }
       ]
     },
@@ -10262,6 +10523,26 @@
           "reason": "原断言迁移；模拟输入或既有资产，不代表实机截图验证",
           "input_kind": "mock_or_rule",
           "original_source": "test/test_game_info_seasons.py"
+        },
+        {
+          "id": "tests.game_info.test_game_info_seasons.CurrentSeasonTests.test_december_timeline_distinguishes_asia_and_includes_last_minute_of_dirge",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "亚洲服通行证单列，国际服支援活动保留最后一分钟并在截止时移除",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_game_info_seasons.CurrentSeasonTests.test_arena_2027_1_pass_ends_by_server_after_settlement_starts",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "结算开始后按国服和亚洲服各自的赛季时段核对通行证上限、截止和复查时间",
+          "input_kind": "mock_or_rule"
         }
       ]
     },
@@ -23925,6 +24206,330 @@
           "status": "已纳入",
           "reason": "前台短时新增大量日志时逐批显示每条保留记录",
           "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_before_permission",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "子进程已检查配置，父进程放行前保存并改回仍禁止调度"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_send_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实管道发送许可失败不算放行，不进入受控循环"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_peer",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行后新增占用要提示冲突，解除后按原记录查询"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_intervention",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行后人工启停要区分原进程就绪历史、退出及替换"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_binding",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行后换绑返回冲突，同时保留原进程放行与就绪证据"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_exit",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "已放行未就绪期间超时及退出，不可误报成功或重复启动"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_save_with_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "许可发出后同设备保存并查询，核实原配置执行、进程身份、回执和另一服"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_save_without_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "同设备保存但中间不查，结果与查询组一致"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_revert_with_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "放行后改回并查询，核实调度执行与回执一致"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_handoff_revert_without_query",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "放行后改回不查询，核实原进程、当前状态和最终回执"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_binding",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动中设备换绑后不执行调度，旧操作不能按新设备恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_manual_intent",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动中用户再次请求启动，即使原进程仍存活也撤销本次恢复资格"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_adjacent_hosts",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "模拟可用列表与生产选择一致，跨主机相邻端口拒绝停机、空闲误判及恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_save",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "受控恢复进程采用配置前人工保存，同设备不同内容拒绝执行及成功回执"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_revert",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动中修改再改回不得取得原配置恢复权"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_unchanged",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "恢复子进程实际采用原配置，进入调度后正常写入不影响首次成功确认"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_peer",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "请求恢复后同设备新增占用，原进程不能进入调度"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_pending_replaced",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "恢复期间用户另启新进程，旧记录不能误停或认领新实例"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_lifecycle",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "实际应用工厂创建路由，执行启动和关闭回调确认监听、查询和释放，隔离调度与外部服务"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_guards",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "更新事件、配置锁、停止凭据过期和恢复超时均禁止重复启停"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_concurrent_restore",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "本机请求确认强停退出，并发恢复只启动一次，保留原模式和更新事件，另一服进程不变"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_disconnect",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "停止和恢复回包丢失后按原操作重查，重复请求不重跑"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_authorization",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "禁用及授权、来源、主机、输入、配置和设备校验，不回传私有字段"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_manual",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "用户停止以及手动重新启停后拒绝恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_modified",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "保存、改回配置及更换绑定后拒绝旧请求"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_peers",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "其他实例、模拟器别名、自动或失效绑定影响占用确认，拒绝不安全的启停"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_stale",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "未运行、一次性任务、错误实例、竞争请求、后端重建均不能取得恢复资格"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_timeout",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "未确认退出保持等待，超时及意外退出拒绝恢复"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.LocalControlTests.test_spawn_failure",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "重启异常或子进程提前退出不重复启动"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_session_poll_waits_until_overview_controls_are_mounted",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "总览重建期间触发后台刷新，等控件创建完成后再更新任务列表"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_pending_browser_reply_does_not_block_navigation_or_revive_overview",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "浏览器未回复时允许切页，回复后仍发送运行状态，旧总览不重新生成任务列表"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_queued_scheduler_and_tool_clicks_cannot_control_another_profile",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "过滤旧总览和工具页的启停点击，新配置的调度按钮正常生效"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_profile_switch_during_start_validation_cancels_old_click",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "启动前查询可用配置时切换账号，过期点击不能启动任一账号"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_slow_poll_does_not_delay_new_page_buttons",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "慢查询仅延后原有任务，期间新建的页面按钮按注册时间刷新"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_retired_button_tasks_cannot_update_reopened_overview",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "重新打开总览时，已选中的旧调度和自动滚动按钮回调不能更新新页面"
+        },
+        {
+          "id": "tests.core.test_runtime_ui.OverviewNavigationUITests.test_overview_refresh_after_navigation_does_not_recreate_task_lists",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "离开总览后到达的刷新不读取配置，也不在当前页面创建任务列表"
         }
       ]
     },
@@ -30639,6 +31244,1008 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "独立临时数据库验证活动拆分时保留已保存开关、调度与历史记录，后续修改不被旧值覆盖"
+        }
+      ]
+    },
+    {
+      "source": "tests/sanctuary/test_global_en.py",
+      "business": "圣域英文客户端",
+      "status": "已纳入",
+      "reason": "国际服英文客户端的圣域页面、精灵之森领取图标和倒计时识别回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.sanctuary.test_global_en.GlobalEnSanctuaryTests.test_sanctuary_page_check",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文圣域标题模板只匹配圣域页面"
+        },
+        {
+          "id": "tests.sanctuary.test_global_en.GlobalEnSanctuaryTests.test_forest_page_and_three_claimable_rewards",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文精灵之森三个可领取行及其分类"
+        },
+        {
+          "id": "tests.sanctuary.test_global_en.GlobalEnSanctuaryTests.test_duration_ocr_misread_separators",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文识别把冒号读成点或逗号时仍能解析倒计时"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_global_en_tasks.py",
+      "business": "国际服英文客户端任务",
+      "status": "已纳入",
+      "reason": "英文客户端邮件、竞技场、骑士团、秘密商店的模板匹配与文本解析回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_mail_receive",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文邮箱领取按钮只匹配邮箱页面"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_arena_challenge_needs_a_selected_opponent_color",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文挑战按钮在选中对手后匹配"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_knights_guild_activity_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文骑士团活动面板、支援、请求与每周任务按钮"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_secret_shop_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文秘密商店购买按钮与确认按钮"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_pets_adoption_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文宠物领养按钮与结果横幅"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_close_cross_sits_left_of_tap_to_close",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文关闭叉号位于点击关闭文字左侧"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_hidden_lobby_interface_is_recognised_only_when_hidden",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "大厅界面被游戏隐藏时才识别"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_story_scene_skip_and_confirmation",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文剧情跳过按钮及其确认对话框"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_battle_result_confirm",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文战斗结果确认按钮"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnTemplateTests.test_story_reward_popups",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文剧情通关与领取奖励弹窗只匹配各自页面"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_mail_remaining_time_drops_the_word_left",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文邮件剩余时间 6d left 可解析"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_knights_donation_labels",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文持有与支援数量标签可解析"
+        },
+        {
+          "id": "tests.global_en.test_global_en_tasks.GlobalEnParsingTests.test_secret_shop_refresh_duration_reads_n_as_m",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文自动刷新倒计时的 m 被读成 n 时仍可解析"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_i18n_ru.py",
+      "business": "俄语界面",
+      "status": "已纳入",
+      "reason": "俄语界面文本与英文界面文本保持同一组键，占位符不丢失；只读取翻译文件，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_russian_is_a_selectable_language",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语在可选语言列表中"
+        },
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_russian_has_exactly_the_english_keys",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语文件与英文文件的键完全一致"
+        },
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_russian_is_translated",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语文件中绝大多数文本已翻译"
+        },
+        {
+          "id": "tests.global_en.test_i18n_ru.RussianInterfaceTests.test_placeholders_survive_translation",
+          "category": "界面文本",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "翻译后的 {time} 与 {0} 占位符仍保留"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_story_video_hold.py",
+      "business": "剧情视频过场",
+      "status": "已纳入",
+      "reason": "无法识别的全屏画面先等待几秒再长按跳过视频，并限制重试间隔；不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_story_video_hold.VideoHoldTests.test_waits_then_holds_then_throttles",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "等待、长按、限频三个阶段"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_reputation.py",
+      "business": "声望",
+      "status": "已纳入",
+      "reason": "声望页面的图标模板与按钮亮暗识别；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_reputation.ReputationTests.test_menu_entry_and_page_check",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "声望菜单入口与页面检查模板在各语言下都匹配"
+        },
+        {
+          "id": "tests.global_en.test_reputation.ReputationTests.test_receive_all_is_bright_only_when_something_can_be_claimed",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "全部领取按钮仅在有可领取奖励时为亮色"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_dimensional_exploration_en.py",
+      "business": "次元探查英文客户端",
+      "status": "已纳入",
+      "reason": "次元探查在英文客户端的画面识别与文本解析回归；使用已保存截图，不连接设备",
+      "cases": [
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.ScreenTests.test_templates_match_their_screens_only",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "次元探查英文界面的入口、标题、补给、招募、准备、胜利、休整、结算等模板只匹配各自画面"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_terms_accept_both_languages",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "中英文词表互相兼容"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_hero_names_survive_ocr_decoration",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英雄名称在识别带有装饰符时仍可比较"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_chinese_normalisation_is_unchanged",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "中文文本规范化行为不变"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.WordingTests.test_event_option_costs_in_english",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文事件选项的代价与层级解析"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_event_daily.py",
+      "business": "英文每日活动模块（Record of the Journey / Epic Road）与 Gacha 免费召唤",
+      "status": "已纳入",
+      "reason": "英文实机截图模板、OCR解析、领取流程回放、新任务独立开关及 Gacha 免费召唤英文模板。",
+      "cases": [
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyConfigTests.test_new_tasks_have_independent_scheduler_switches_and_action_toggles",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "新任务有各自独立的调度与动作开关"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyTemplateTests.test_event_page_and_sidebar_markers_are_language_specific_and_exclusive",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文活动/Gacha模板只匹配对应页面或状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyTemplateTests.test_journey_highlighted_cell_is_claimable_only_before_the_claim",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文活动/Gacha模板只匹配对应页面或状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyTemplateTests.test_epic_road_page_button_and_dialog_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文活动/Gacha模板只匹配对应页面或状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyTemplateTests.test_gacha_free_summon_templates_no_longer_use_chinese_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文活动/Gacha模板只匹配对应页面或状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyParsingTests.test_live_english_ocr_reads_four_incomplete_daily_rows",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文 OCR 只接受完整且一致的四行任务状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyParsingTests.test_pending_incomplete_and_received_rows_are_distinct",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文 OCR 只接受完整且一致的四行任务状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyParsingTests.test_unknown_or_inconsistent_controls_fail_closed",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文 OCR 只接受完整且一致的四行任务状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyParsingTests.test_received_row_without_text_control_requires_completed_counter",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文 OCR 只接受完整且一致的四行任务状态"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyFlowTests.test_journey_waits_for_popup_to_close_and_confirms_highlight_gone",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "领取前等待弹窗并确认高亮/回执消失，不点击 Go 或错误行"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyFlowTests.test_journey_never_confirms_while_highlight_remains",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "领取前等待弹窗并确认高亮/回执消失，不点击 Go 或错误行"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyFlowTests.test_journey_no_highlight_is_reported_as_no_available_reward",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "领取前等待弹窗并确认高亮/回执消失，不点击 Go 或错误行"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyFlowTests.test_epic_road_claims_only_completed_row_and_waits_for_receipt",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "领取前等待弹窗并确认高亮/回执消失，不点击 Go 或错误行"
+        },
+        {
+          "id": "tests.global_en.test_event_daily.EventDailyFlowTests.test_epic_road_claims_multiple_rows_and_reports_all_done",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "领取前等待弹窗并确认高亮/回执消失，不点击 Go 或错误行"
+        }
+      ]
+    },
+    {
+      "source": "tests/arena/test_real_opponents.py",
+      "business": "竞技场真实对手识别、胜率评估与配置",
+      "status": "已纳入",
+      "reason": "英文实机列表模板、英雄等级 OCR、三行安全解析、胜率阈值及新增 Arena 设置；仅离线使用截图。",
+      "cases": [
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_estimate_uses_visible_hero_levels",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按可见英雄等级估算胜率并限制在 0–100"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_choose_best_opponent_respects_minimum_chance",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "只选择达到最低预计胜率的最弱对手"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentEstimateTests.test_parser_fails_closed_for_missing_or_impossible_rows",
+          "category": "OCR解析",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "缺少行或徽章数量异常时拒绝评估"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentLiveCaptureTests.test_real_english_list_assets_and_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实玩家页签、页标题与 Challenge 可用状态匹配"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentLiveCaptureTests.test_live_english_ocr_reads_levels_names_points_and_estimation",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文实机列表读取三名对手、等级、积分和预估胜率"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentConfigTests.test_new_arena_options_and_hidden_relationships",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "对手类型和最低胜率默认值以及隐藏联动"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentConfigTests.test_config_localization_has_real_labels_for_new_options",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "六种界面语言都有 Arena 新选项标签"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentLiveCaptureTests.test_rating_and_own_team_cp_ocr_from_live_screenshots",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "从实机截图读取竞技场积分和己方 Team CP"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentLiveCaptureTests.test_outcome_is_inferred_from_rating_change_only",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "只根据赛前后积分变化推断胜/负/未知"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentStatsTests.test_record_roundtrip_and_summary",
+          "category": "统计",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "JSONL 写入读取、胜负汇总、概率分桶、Brier 分数和未知结果处理"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentStatsTests.test_combat_mixin_persists_result_with_before_and_after_rating",
+          "category": "统计",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Arena 战斗 mixin 把赛前/赛后积分结果写入对应配置档案的统计文件"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_arena_weekly.py",
+      "business": "英文竞技场周排名奖励选择与 Receive",
+      "status": "已纳入",
+      "reason": "英文实机 Weekly Rank Reward Selection 的 SkyStone/MysticMedals 选中边框、Receive 模板及开关控制；离线回放，不连接设备。",
+      "cases": [
+        {
+          "id": "tests.global_en.test_arena_weekly.EnglishWeeklyRewardTests.test_popup_rewards_selection_borders_and_receive_are_readable",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文弹窗中两种奖励的选中边框与 Receive 均可识别"
+        },
+        {
+          "id": "tests.global_en.test_arena_weekly.EnglishWeeklyRewardTests.test_skystone_setting_claims_after_skystone_selected",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "配置 Skystone 时只点击已选中的 Receive"
+        },
+        {
+          "id": "tests.global_en.test_arena_weekly.EnglishWeeklyRewardTests.test_mystic_setting_claims_after_mystic_selected",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "配置 MysticMedals 时只点击已选中的 Receive"
+        },
+        {
+          "id": "tests.global_en.test_arena_weekly.EnglishWeeklyRewardTests.test_switching_from_mystic_to_skystone_selects_before_claiming",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "先切换奖励选择，确认边框后才领取"
+        },
+        {
+          "id": "tests.global_en.test_arena_weekly.EnglishWeeklyRewardTests.test_disabled_weekly_reward_toggle_never_selects_or_claims",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "关闭 ClaimWeeklyRewards 后不选择也不领取"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_automaton_tower_i18n.py",
+      "business": "Automaton Tower WebUI 本地化",
+      "status": "已纳入",
+      "reason": "Automaton Tower 面板不再硬编码中文：GUI 声明、六语翻译、俄语渲染无中文残留。",
+      "cases": [
+        {
+          "id": "tests.global_en.test_automaton_tower_i18n.AutomatonTowerWebUiTranslationTests.test_every_key_used_by_panel_is_declared_and_present_in_all_locales",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "面板使用的翻译键与 gui.yaml 一致，六种语言均存在"
+        },
+        {
+          "id": "tests.global_en.test_automaton_tower_i18n.AutomatonTowerWebUiTranslationTests.test_russian_and_english_panels_are_really_translated",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语和英语面板包含真实译文且中文界面文件名不变"
+        },
+        {
+          "id": "tests.global_en.test_automaton_tower_i18n.AutomatonTowerWebUiTranslationTests.test_translation_helper_returns_russian_and_counts",
+          "category": "界面",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "WebUI 翻译助手按语言返回俄语并保留计数占位符"
+        },
+        {
+          "id": "tests.global_en.test_automaton_tower_i18n.AutomatonTowerWebUiTranslationTests.test_russian_panel_render_contains_no_chinese_literals",
+          "category": "界面",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "俄语渲染 Automaton Tower 面板时没有中文字符串残留"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_new_menu_activities.py",
+      "business": "Golden Destiny / Shadow Company / Artera Idle Forge 新活动",
+      "status": "已纳入",
+      "reason": "英文实机入口/页面/按钮/弹窗模板、Golden Destiny 免费状态 OCR、新任务配置与六语 i18n；均为离线断言。",
+      "cases": [
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityConfigTests.test_new_tasks_are_wired_into_daily_menu_and_config",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "三个新活动已进入 Daily 菜单、模板、参数声明与 GeneratedConfig"
+        },
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityConfigTests.test_new_tasks_have_names_and_option_help_in_all_ui_languages",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "六种界面语言都包含任务名、说明、选项名和帮助"
+        },
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityTemplateTests.test_artera_templates_and_strike_count_validation",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Artera 入口/页面/Strike/升级弹窗模板与 StrikeCount 取值边界"
+        },
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityTemplateTests.test_golden_destiny_entry_and_page_markers",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Golden Destiny 大厅入口与活动页面标记"
+        },
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityTemplateTests.test_golden_destiny_summon_button_is_free_only_when_label_says_so",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实截图上免费/付费按钮的 OCR 判定，只有 Free 才视为可领"
+        },
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityTemplateTests.test_shadow_company_entry_tab_and_popup_markers",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Shadow Company 入口、Request Rewards 页签和 Receive Reward 弹窗模板"
+        },
+        {
+          "id": "tests.global_en.test_new_menu_activities.NewActivityTemplateTests.test_shadow_company_reward_columns_are_in_screen_bounds",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Shadow Company 可见奖励列点击区域均在 1280×720 内"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_pets_release.py",
+      "business": "Pet House 自动放生低星宠物腾位",
+      "status": "已纳入",
+      "reason": "真实释放界面/Auto Select 设置/确认/奖励模板，OCR 选中数与宠物栏数量，检测勾选状态与新设置本地化。",
+      "cases": [
+        {
+          "id": "tests.global_en.test_pets_release.PetsReleaseTemplateTests.test_checkbox_states_are_detected_by_green_check_mark",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Auto Select 弹窗中 C/D/特殊宠物勾选状态通过绿色像素检测，切换 B 后可检测"
+        },
+        {
+          "id": "tests.global_en.test_pets_release.PetsReleaseTemplateTests.test_pack_and_selected_count_ocr",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "真实截图读取宠物栏 22/30、Selected Pet(s) 11/0 以及解析函数"
+        },
+        {
+          "id": "tests.global_en.test_pets_release.PetsReleaseTemplateTests.test_pets_release_settings_have_translations",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "六种界面语言都包含宠物自动放生设置及帮助"
+        },
+        {
+          "id": "tests.global_en.test_pets_release.PetsReleaseTemplateTests.test_release_checkbox_config_and_hidden_arguments",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Pets 自动放生默认值、GeneratedConfig 与关闭自动放生时隐藏子选项"
+        },
+        {
+          "id": "tests.global_en.test_pets_release.PetsReleaseTemplateTests.test_release_entry_and_page_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Pet House 的 Release 入口与 Release 页面模板"
+        },
+        {
+          "id": "tests.global_en.test_pets_release.PetsReleaseTemplateTests.test_settings_confirm_and_reward_markers",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Auto Select 设置、二次确认和 Received Reward 弹窗模板"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_knights_english.py",
+      "business": "Английские экраны гильдии и регрессии Knights",
+      "status": "已纳入",
+      "reason": "Реальные английские скриншоты Guild: шаблоны навигации, попап перехода в Guild War, OCR герба 3/3 и исправление границ поиска Aid.",
+      "cases": [
+        {
+          "id": "tests.global_en.test_knights_english.EnglishGuildScreenTests.test_expanded_support_search_finds_shifted_later_rows",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Расширенный поиск Support матчит сдвинутые на 1px нижние строки английского Aid (минимум 3 кнопки, 2 Newbie Penguin)"
+        },
+        {
+          "id": "tests.global_en.test_knights_english.EnglishGuildScreenTests.test_first_aid_screen_has_four_action_buttons",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "На стартовом английском Aid распознаются все 4 кнопки Support и 2 Newbie Penguin"
+        },
+        {
+          "id": "tests.global_en.test_knights_english.EnglishGuildScreenTests.test_guild_home_and_activity_tabs_use_english_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Шаблоны навигации и вкладок английских Guild Home, Aid и Weekly Mission"
+        },
+        {
+          "id": "tests.global_en.test_knights_english.EnglishGuildScreenTests.test_guild_war_redirect_popup_and_defense_screen",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Переход в Guild War закрывается общим Tap to close; OCR герба Defense Team читает 3/3"
+        },
+        {
+          "id": "tests.global_en.test_knights_english.EnglishGuildScreenTests.test_world_boss_page_marker_is_recognized",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Маркер английской страницы World Boss отличается от Guild Home"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_knights_world_shop.py",
+      "business": "Английские World Boss, Member Shop и Weekly Mission Go",
+      "status": "已纳入",
+      "reason": "Реальные английские скриншоты: шаблоны World Boss и Supporters Management, иконки товаров Member Shop, диалоги покупки и кнопки Go.",
+      "cases": [
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_icon_templates_decode_all_supported_english_cards",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "14 предметов английского Member Shop декодируются по иконкам (наличие, лимит, цена, валюта)"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_icons_survive_scrolling_where_english_titles_are_marquee",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "После сдвига магазина иконки по-прежнему матчатся, когда английские названия бегут строкой"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_parse_stock_tolerates_ocr_bracket_artifacts_only",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Сток принимает скобочные артефакты OCR, но отвергает буквы и неверные лимиты"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_purchase_dialogs_use_english_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские шаблоны одиночного и количественного диалога покупки, Min/Max/Cancel"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishMemberShopTests.test_shop_page_template",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский заголовок Member Shop"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_english_weekly_go_buttons_map_to_three_rows",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Три кнопки Go еженедельных заданий и их привязка к строкам"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_supporters_management_templates_match_english_screen",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Экран Supporters Management и кнопка Auto Assign"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_supporters_tabs_cover_five_elements",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Пять вкладок стихий для назначения саппортов"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_world_boss_flow_markers_match_english_screens",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские шаблоны World Boss: выбор команды, Auto Assign, результаты, награды"
+        },
+        {
+          "id": "tests.global_en.test_knights_world_shop.EnglishWorldBossTests.test_supporter_helper_visits_five_elements_and_auto_assigns",
+          "category": "配置",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "_configure_world_boss_supporters проходит 5 вкладок, нажимает Auto Assign и возвращает BACK"
+        }
+      ]
+    },
+    {
+      "source": "tests/global_en/test_artena_english.py",
+      "business": "Адаптация новых активностей для global_en: Artena Forge",
+      "status": "已纳入",
+      "reason": "Первые английские шаблоны, календарное окно и разбор таймера Artena Forge.",
+      "cases": [
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_lobby_and_forge_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские шаблоны входа Artena Forge и его заголовка/иконки Crafting Info"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_activity_window_is_limited_to_adapted_modes",
+          "category": "调度",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Для global_en календарь открывает только адаптированные режимы (пока Artena Forge)"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_countdown_parser",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский таймер 43d 6h 13m left разбирается в секунды"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_upgrade_panel_choices",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английская панель Upgrade: 4 доступные карточки и соответствие названий"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_storage_box_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский экран Storage: BOX, SELL, DISMISS"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_forge_level_up_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английский экран Forge Level Up: LEVEL_UP и DISMISS"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_production_rate_and_box_value",
+          "category": "OCR识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английская скорость 12.43/s и стоимость ящика 200"
+        },
+        {
+          "id": "tests.global_en.test_artena_english.EnglishArtenaTests.test_english_daily_delivery_and_ready_quest_templates",
+          "category": "截图识别",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "Английские вкладки Daily Delivery и шаблоны Request/Notice/QuestReady на Level 5"
         }
       ]
     }

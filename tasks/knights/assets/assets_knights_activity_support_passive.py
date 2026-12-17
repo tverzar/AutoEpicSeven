@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 REQUEST_ACTION = ButtonWrapper(
     name='REQUEST_ACTION',
@@ -19,7 +19,13 @@ REQUEST_ACTION = ButtonWrapper(
         color=(140, 157, 144),
         button=(973, 590, 1014, 610),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/knights/activity/support/passive/REQUEST_ACTION.png',
+        area=(958, 589, 1071, 616),
+        search=(938, 569, 1091, 636),
+        color=(96, 123, 100),
+        button=(958, 589, 1071, 616),
+    ),
 )
 REQUEST_BEGGINER_PENGUIN = ButtonWrapper(
     name='REQUEST_BEGGINER_PENGUIN',

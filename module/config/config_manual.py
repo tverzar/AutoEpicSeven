@@ -21,7 +21,8 @@ class ManualConfig:
     # Daily budgets decide how much a task does, never reorder the due queue.
     # Manual-only tools use their own entry points; scheduled tools remain here.
     SCHEDULER_PRIORITY = """
-    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift
+    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift > Reputation
+    > JourneyCheckIn > EpicRoadDaily > GoldenDestiny > ShadowCompany > ArteraIdleForge
     > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
     > SecretShop > Pets
     > LimitedActivity > SpecialActivity

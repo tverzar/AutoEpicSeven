@@ -53,6 +53,8 @@ class KnightsTeamBattle(a.GroupBase):
 
 
 LITERAL_Arena_BurnoutMode = t.Literal['Daily', 'Burnout']
+LITERAL_Arena_OpponentType = t.Literal['NPC', 'Real']
+LITERAL_Arena_RealOpponentMinWinChance = t.Literal[50, 60, 70, 80, 90]
 LITERAL_Arena_WeeklyReward = t.Literal['Skystone', 'MysticMedals']
 
 
@@ -62,6 +64,8 @@ class Arena(a.GroupBase):
     ClaimWeeklyBattleRewards: bool = True
     ClaimBattlePassRewards: bool = True
     NPCCombat: bool = True
+    OpponentType: LITERAL_Arena_OpponentType = 'NPC'
+    RealOpponentMinWinChance: LITERAL_Arena_RealOpponentMinWinChance = 70
     NPCCombatFastBattle: bool = True
     NPCCombatCount: int = 5
     WeeklyReward: LITERAL_Arena_WeeklyReward = 'Skystone'
@@ -185,6 +189,26 @@ class GachaResult(a.GroupBase):
     OcrResult: bool = False
 
 
+class JourneyCheckIn(a.GroupBase):
+    ClaimDailyReward: bool = True
+
+
+class EpicRoadDaily(a.GroupBase):
+    ClaimDailyRewards: bool = True
+
+
+class GoldenDestiny(a.GroupBase):
+    ClaimFreeSummon: bool = True
+
+
+class ShadowCompany(a.GroupBase):
+    ClaimRequestRewards: bool = True
+
+
+class ArteraIdleForge(a.GroupBase):
+    StrikeCount: int = 30
+
+
 LITERAL_SpecialActivity_ArtenaMode = t.Literal['normal', 'smart', 'accelerated']
 
 
@@ -203,6 +227,16 @@ class ActivityRuntime(a.GroupBase):
     TaskRewardClaimedAt: a.T_DATETIME = a.DEFAULT_TIME
     FreeGacha20CheckedAt: a.T_DATETIME = a.DEFAULT_TIME
     CheckedEvents: str = '{}'
+
+
+class Pets(a.GroupBase):
+    AutoReleaseLowGrade: bool = False
+    ReleaseGradeS: bool = False
+    ReleaseGradeA: bool = False
+    ReleaseGradeB: bool = False
+    ReleaseGradeC: bool = True
+    ReleaseGradeD: bool = True
+    IncludeSpecialPets: bool = False
 
 
 LITERAL_KnightsShopWeekly_MysticMedals = t.Literal[0, 1]

@@ -63,7 +63,8 @@ Scheduler:
   # The DSL of alasio.base.filter: 'A > B > C', a line starting with '>'
   # continues the order of the line above it
   scheduler_priority: |-
-    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift
+    RestartDevice > RestartGame > Restart > MissionReward > Gacha > SanctuaryDaily > RedeemCode > Mail > Store > PetsGift > Reputation
+    > JourneyCheckIn > EpicRoadDaily > GoldenDestiny > ShadowCompany > ArteraIdleForge
     > DataUpdate > Arena > Combat > SanctuaryMonthly > Knights
     > SecretShop > Pets
     > LimitedActivity > SpecialActivity

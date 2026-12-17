@@ -28,7 +28,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration import 
     OCR_UPGRADE_RANK, SACRIFICE_CHECK, SACRIFICE_NORMAL_CORNER, SACRIFICE_SPECIAL_CORNER,
     OCR_SACRIFICE_COUNTER, OCR_SACRIFICE_LOOT_COUNT, OCR_EVENT_LOOT,
 )
-from tasks.dimensional_exploration.policy import EventChoice, Offer, normalize, parse_counter, parse_number
+from tasks.dimensional_exploration.policy import EventChoice, Offer, name_key, normalize, parse_counter, parse_number
 from tasks.dimensional_exploration.recognition.hero_names import HeroNameOcr
 from tasks.dimensional_exploration.assets.assets_dimensional_exploration_navigation import (
     PREVIEW_BATTLE, PREVIEW_BOSS, PREVIEW_ELITE, PREVIEW_EVENT, PREVIEW_REST, PREVIEW_SUPPLY,
@@ -38,6 +38,7 @@ from tasks.dimensional_exploration.assets.assets_dimensional_exploration_event_r
 )
 from tasks.dungeon.assets.assets_dungeon_state import AUTO_COMBAT_EXIST
 from tasks.dungeon.execute import detect_auto_combat_state
+from tasks.dimensional_exploration.text import has_term, is_english, ocr_lang
 
 
 @dataclass(frozen=True)
@@ -214,17 +215,17 @@ class ExplorationVision:
 
     def text(self, area, name="ExplorationText"):
         region = area if hasattr(area, "area") else ClickButton(area, name=name)
-        return Ocr(region, lang="cn", name=getattr(region, "name", name)).ocr_single_line(self.image)
+        return Ocr(region, lang=ocr_lang(), name=getattr(region, "name", name)).ocr_single_line(self.image)
 
     def tokens(self, area, name="ExplorationOptions"):
         region = area if hasattr(area, "area") else ClickButton(area, name=name)
         if name in ("HeroName", "UpgradeName", "RosterName"):
             return self.hero_name_ocr.read(self.image, region.area, name)
-        return Ocr(region, lang="cn", name=getattr(region, "name", name)).detect_and_ocr(self.image)
+        return Ocr(region, lang=ocr_lang(), name=getattr(region, "name", name)).detect_and_ocr(self.image)
 
     def number(self, area, maximum=99999):
         if getattr(area, "name", None) == OCR_EVENT_LOOT.name:
-            return parse_number(EventLootCountOcr(area, lang="cn").ocr_single_line(self.image), maximum)
+            return parse_number(EventLootCountOcr(area, lang=ocr_lang()).ocr_single_line(self.image), maximum)
         return parse_number(self.text(area), maximum)
 
     def resources(self):
@@ -238,7 +239,7 @@ class ExplorationVision:
         fragment_area = OCR_FRAGMENT.area
         fragment_region = ClickButton(
             (fragment[1][2], fragment_area[1], fragment_area[2], fragment_area[3]), name="OCR_FRAGMENT")
-        fragments = parse_number(FragmentBalanceOcr(fragment_region, lang="cn").ocr_single_line(self.image))
+        fragments = parse_number(FragmentBalanceOcr(fragment_region, lang=ocr_lang()).ocr_single_line(self.image))
         if cores is None or fragments is None:
             return None
         return Resources(cores, fragments, *life)
@@ -283,15 +284,31 @@ class ExplorationVision:
         regions = zip(OCR_SHOP_NAME.iter_buttons(), OCR_SHOP_PRICE.iter_buttons(), OCR_SHOP_NEW.iter_buttons())
         for index, (name_area, price_area, badge_area) in enumerate(regions):
             name = self.text(name_area)
+            if is_english():
+                # English card names wrap onto two lines ("Future" / "Investment").
+                # The single-line reader keeps only the lower line, so read every
+                # line and join them; Chinese names stay on one line and keep the
+                # original single-line reader unchanged.
+                lines = self.tokens(name_area)
+                if lines:
+                    name = " ".join(line.ocr_text for line in lines)
             price = self.text(price_area)
             badge = any(point_in_area(center, badge_area.area, threshold=0) for center in badges)
             # SALE is paired with its own card before reading the payable
             # amount to its lower right. Parsing all digits from a struck-out
             # price would silently turn "149 -> 108" into a different amount.
             sale = [box for box in discounts if point_in_area(area_center(box), badge_area.area, threshold=0)]
-            if len(sale) == 1 and "购买完毕" not in normalize(price):
+            if len(sale) == 1 and not has_term(price, "sold_out"):
                 price = self.text(relative_area(OCR_SHOP_DISCOUNT_PRICE, SHOP_DISCOUNT, sale[0]))
-            offers.append(Offer(index, name, parse_number(price), "购买完毕" in normalize(price), badge))
+            sold = has_term(price, "sold_out")
+            value = parse_number(price)
+            if is_english() and not name and value is None:
+                # Theme-gated shop slots show a padlock and "This product has
+                # not been unlocked yet" instead of a name or price. They cannot
+                # be bought now; mark them unavailable so the remainder of the
+                # shop is still read instead of waiting for a price forever.
+                sold = True
+            offers.append(Offer(index, name, value, sold, badge))
         logger.attr("ExplorationShopNew", [(o.index + 1, o.name) for o in offers if o.new])
         return offers
 
@@ -364,7 +381,7 @@ class ExplorationVision:
         return heroes
 
     def selected_hero(self):
-        return normalize(self.text(OCR_SELECTED_HERO))
+        return name_key(self.text(OCR_SELECTED_HERO))
 
     def roster_health(self):
         """Read owned heroes with ALAS's color-bar reader, never the death allowance."""
@@ -393,7 +410,16 @@ class ExplorationVision:
                 return None
             percent = round(100 * color_bar_percentage(self.image, area, (139, 196, 25), threshold=35))
             heroes.append(HeroHealth(name, percent))
-        if len({h.name for h in heroes}) != count:
+        if is_english():
+            # Dead heroes show "Revival Required" instead of a name. Several
+            # dead rows share that label; their 0% bar still belongs in the
+            # complete roster. Living names must stay unique, so a duplicated
+            # name still rejects a partial read.
+            alive = [h.name for h in heroes if not has_term(h.name, 'revival_required')]
+            dead = sum(1 for h in heroes if has_term(h.name, 'revival_required'))
+            if len(set(alive)) != len(alive) or len(alive) + dead != count:
+                return None
+        elif len({h.name for h in heroes}) != count:
             return None
         return tuple(heroes)
 
@@ -437,7 +463,13 @@ class ExplorationVision:
         return np.count_nonzero(np.min(self.image[y1:y2, x1:x2], axis=2) > 190) >= minimum
 
     def sacrifice_counter(self):
-        return parse_counter(self.text(OCR_SACRIFICE_COUNTER), maximum=99)
+        if is_english():
+            # The English button prints "Select (0/1)"; the Chinese crop stops
+            # after the opening parenthesis and cannot be reused.
+            area = ClickButton((640, 650, 700, 685), name="OCR_SACRIFICE_COUNTER")
+        else:
+            area = OCR_SACRIFICE_COUNTER
+        return parse_counter(self.text(area), maximum=99)
 
     def sacrifice_loot_count(self):
         return self.number(OCR_SACRIFICE_LOOT_COUNT, maximum=99)

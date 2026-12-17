@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 from module.base.decorator import cached_property
 from module.config.deep import deep_get, deep_set
-from module.config.utils import DEFAULT_TIME
+from module.config.utils import DEFAULT_TIME, config_file_lock
 from module.config.visibility import iter_hidden_args as iter_config_hidden_args
 from module.logger import logger
 
@@ -678,39 +678,42 @@ class AesSqliteAdapter:
         return merged
 
     def _persist(self, config_name, modified, *, inherited_fields=(), merge_receipt=False):
-        check_config_owner(config_name)
-        paths = {
-            tuple(path.split('.') if isinstance(path, str) else path): value
-            for path, value in modified.items()
-        }
-        if inherited_fields or any(len(path) > 3 for path in paths):
-            from alasio.config.table.config import AlasioConfigTable
-            table = AlasioConfigTable(config_name)
-            with table.exclusive_transaction() as cursor:
-                merged = self._merge_stored_paths(paths, table, cursor, merge_receipt)
-                events = self._build_events(merged)
-                # A redirected JSON option only fills a missing destination.
-                # Even an empty saved row owns its default-valued fields.
-                if inherited_fields:
-                    target_groups = {(task, group) for task, group, _ in inherited_fields}
-                    existing = {
-                        (task, group) for task, group in target_groups
-                        if table.select_one(task=task, group=group, _cursor_=cursor) is not None
-                    }
-                    events = [event for event in events if (event.task, event.group) not in existing
-                              or (event.task, event.group, event.arg) not in inherited_fields]
+        # Cooperating saves serialize with local-control profile snapshots and
+        # restores, just like the legacy JSON account writer lock did.
+        with config_file_lock(config_name):
+            check_config_owner(config_name)
+            paths = {
+                tuple(path.split('.') if isinstance(path, str) else path): value
+                for path, value in modified.items()
+            }
+            if inherited_fields or any(len(path) > 3 for path in paths):
+                from alasio.config.table.config import AlasioConfigTable
+                table = AlasioConfigTable(config_name)
+                with table.exclusive_transaction() as cursor:
+                    merged = self._merge_stored_paths(paths, table, cursor, merge_receipt)
+                    events = self._build_events(merged)
+                    # A redirected JSON option only fills a missing destination.
+                    # Even an empty saved row owns its default-valued fields.
+                    if inherited_fields:
+                        target_groups = {(task, group) for task, group, _ in inherited_fields}
+                        existing = {
+                            (task, group) for task, group in target_groups
+                            if table.select_one(task=task, group=group, _cursor_=cursor) is not None
+                        }
+                        events = [event for event in events if (event.task, event.group) not in existing
+                                  or (event.task, event.group, event.arg) not in inherited_fields]
+                    if not events:
+                        return []
+                    ok, result = self._mod.config_batch_set(config_name, events, _cursor_=cursor)
+            else:
+                events = self._build_events(paths)
                 if not events:
                     return []
-                ok, result = self._mod.config_batch_set(config_name, events, _cursor_=cursor)
-        else:
-            events = self._build_events(paths)
-            if not events:
-                return []
-            ok, result = self._mod.config_batch_set(config_name, events)
-        if not ok:
-            raise ConfigAdapterError(f'Config write rejected: {_write_errors(result)}')
-        self._broadcast_config_events(result)
-        return events
+                ok, result = self._mod.config_batch_set(config_name, events)
+            if not ok:
+                raise ConfigAdapterError(f'Config write rejected: {_write_errors(result)}')
+            self._broadcast_config_events(result)
+            return events
 
     @staticmethod
     def write_file(config_name, data, mod_name='alas'):

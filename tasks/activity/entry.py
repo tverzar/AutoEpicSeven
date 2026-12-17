@@ -1,8 +1,16 @@
 from module.config_alasio.task_config import bind_task_config
 from module.logger import logger
-from tasks.activity.calendar import ACTIVITY_OPTIONS, ACTIVITY_TASK_MODES, active_activities
+from tasks.activity.calendar import (
+    ACTIVITY_OPTIONS,
+    ACTIVITY_TASK_MODES,
+    active_activities,
+)
 from tasks.activity.common_activity import CommonActivityBatch
-from tasks.activity.scheduling import delay_next_activity_check, is_activity_checked_in_window
+from tasks.activity.scheduling import (
+    delay_next_activity_check,
+    is_activity_checked_in_window,
+    is_page_deferred,
+)
 from tasks.base.page import page_main
 
 
@@ -39,6 +47,8 @@ class SpecialActivityEntry:
         runnable = []
         for event in activities:
             logger.info(f"{self.SCHEDULER_TASK}: {event.event_id}, ends at {event.end}")
+            if is_page_deferred(self.config, event):
+                continue
             if event.mode != "legacy" and is_activity_checked_in_window(self.config, event):
                 logger.info(f"{self.SCHEDULER_TASK}: reward already checked this period")
                 continue
@@ -85,7 +95,9 @@ class SpecialActivityEntry:
                 last_activity = activity
                 continue
             else:
-                from tasks.activity.legacy.summer_2026_06_25.special_activity import SpecialActivity
+                from tasks.activity.legacy.summer_2026_06_25.special_activity import (
+                    SpecialActivity,
+                )
 
                 activity = SpecialActivity(
                     config=self.config,
@@ -99,7 +111,7 @@ class SpecialActivityEntry:
             last_activity = None
 
         if last_activity is not None:
-            logger.info(f"{self.SCHEDULER_TASK}: all activity rewards checked, return to main")
+            logger.info(f"{self.SCHEDULER_TASK}: activity batch finished, return to main")
             last_activity.ui_goto(page_main, skip_first_screenshot=True)
         delay_next_activity_check(self.config, task=self.SCHEDULER_TASK)
         return True
@@ -119,7 +131,9 @@ class SpecialActivityEntry:
         if not self.task_config.SpecialActivity.GetDailyReward:
             return True
 
-        from tasks.activity.legacy.summer_2026_06_25.special_activity import SpecialActivity
+        from tasks.activity.legacy.summer_2026_06_25.special_activity import (
+            SpecialActivity,
+        )
 
         activity = SpecialActivity(
             config=self.config,

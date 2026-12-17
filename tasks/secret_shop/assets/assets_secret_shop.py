@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 BUY_BOTTOM = ButtonWrapper(
     name='BUY_BOTTOM',
@@ -19,7 +19,13 @@ BUY_BOTTOM = ButtonWrapper(
         color=(136, 152, 139),
         button=(1172, 659, 1212, 679),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/secret_shop/BUY_BOTTOM.png',
+        area=(1175, 659, 1211, 685),
+        search=(1155, 639, 1231, 705),
+        color=(95, 118, 96),
+        button=(1175, 659, 1211, 685),
+    ),
 )
 BUY_BOTTOM_STABLE = ButtonWrapper(
     name='BUY_BOTTOM_STABLE',
@@ -37,7 +43,13 @@ BUY_BOTTOM_STABLE = ButtonWrapper(
         color=(136, 152, 139),
         button=(1172, 659, 1212, 679),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/secret_shop/BUY_BOTTOM_STABLE.png',
+        area=(1175, 659, 1211, 685),
+        search=(1155, 639, 1231, 705),
+        color=(95, 118, 96),
+        button=(1175, 659, 1211, 685),
+    ),
 )
 BUY_CONFIRM = ButtonWrapper(
     name='BUY_CONFIRM',
@@ -55,7 +67,13 @@ BUY_CONFIRM = ButtonWrapper(
         color=(132, 148, 135),
         button=(798, 499, 837, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/secret_shop/BUY_CONFIRM.png',
+        area=(801, 499, 835, 524),
+        search=(781, 479, 855, 544),
+        color=(102, 125, 104),
+        button=(801, 499, 835, 524),
+    ),
 )
 BUY_TOP = ButtonWrapper(
     name='BUY_TOP',
@@ -73,7 +91,13 @@ BUY_TOP = ButtonWrapper(
         color=(136, 152, 139),
         button=(1172, 586, 1212, 606),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/secret_shop/BUY_TOP.png',
+        area=(1175, 586, 1211, 612),
+        search=(1155, 566, 1231, 632),
+        color=(94, 118, 96),
+        button=(1175, 586, 1211, 612),
+    ),
 )
 BUY_TOP_STABLE = ButtonWrapper(
     name='BUY_TOP_STABLE',
@@ -91,7 +115,13 @@ BUY_TOP_STABLE = ButtonWrapper(
         color=(136, 152, 139),
         button=(1172, 586, 1212, 606),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/secret_shop/BUY_TOP_STABLE.png',
+        area=(1175, 586, 1211, 612),
+        search=(1155, 566, 1231, 632),
+        color=(94, 118, 96),
+        button=(1175, 586, 1211, 612),
+    ),
 )
 COVENANT_BOOKMARK_BOTTOM = ButtonWrapper(
     name='COVENANT_BOOKMARK_BOTTOM',
@@ -135,6 +165,13 @@ MYSTIC_MEDAL_TOP = ButtonWrapper(
 )
 OCR_AUTO_REFRESH = ButtonWrapper(
     name='OCR_AUTO_REFRESH',
+    global_en=Button(
+        file='./assets/global_en/secret_shop/OCR_AUTO_REFRESH.png',
+        area=(66, 578, 103, 602),
+        search=(46, 558, 123, 622),
+        color=(36, 35, 33),
+        button=(66, 578, 103, 602),
+    ),
     share=Button(
         file='./assets/share/secret_shop/OCR_AUTO_REFRESH.png',
         area=(260, 580, 302, 598),
@@ -169,7 +206,13 @@ REFRESH_CONFIRM = ButtonWrapper(
         color=(120, 132, 149),
         button=(728, 450, 768, 470),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/secret_shop/REFRESH_CONFIRM.png',
+        area=(712, 449, 785, 471),
+        search=(692, 429, 805, 491),
+        color=(99, 113, 133),
+        button=(712, 449, 785, 471),
+    ),
 )
 SECRET_SHOP_CHECK = ButtonWrapper(
     name='SECRET_SHOP_CHECK',

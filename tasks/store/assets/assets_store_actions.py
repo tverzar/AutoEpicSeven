@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 BUY_CONFIRM_MULTI = ButtonWrapper(
     name='BUY_CONFIRM_MULTI',
@@ -19,7 +19,13 @@ BUY_CONFIRM_MULTI = ButtonWrapper(
         color=(134, 150, 136),
         button=(816, 579, 854, 599),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/store/actions/BUY_CONFIRM_MULTI.png',
+        area=(812, 575, 857, 608),
+        search=(792, 555, 877, 628),
+        color=(70, 101, 71),
+        button=(812, 575, 857, 608),
+    ),
 )
 BUY_CONFIRM_SINGLE = ButtonWrapper(
     name='BUY_CONFIRM_SINGLE',
@@ -37,7 +43,13 @@ BUY_CONFIRM_SINGLE = ButtonWrapper(
         color=(132, 148, 135),
         button=(798, 499, 837, 519),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/store/actions/BUY_CONFIRM_SINGLE.png',
+        area=(801, 499, 835, 524),
+        search=(781, 479, 855, 544),
+        color=(102, 125, 104),
+        button=(801, 499, 835, 524),
+    ),
 )
 BUY_MAX = ButtonWrapper(
     name='BUY_MAX',
@@ -55,7 +67,13 @@ BUY_MAX = ButtonWrapper(
         color=(102, 108, 115),
         button=(887, 459, 931, 482),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/store/actions/BUY_MAX.png',
+        area=(885, 460, 935, 489),
+        search=(865, 440, 955, 509),
+        color=(64, 74, 85),
+        button=(885, 460, 935, 489),
+    ),
 )
 BUY_MIN = ButtonWrapper(
     name='BUY_MIN',
@@ -73,7 +91,13 @@ BUY_MIN = ButtonWrapper(
         color=(109, 114, 120),
         button=(349, 461, 391, 481),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/store/actions/BUY_MIN.png',
+        area=(351, 460, 392, 487),
+        search=(331, 440, 412, 507),
+        color=(73, 82, 92),
+        button=(351, 460, 392, 487),
+    ),
 )
 BUY_TIMES_MINUS = ButtonWrapper(
     name='BUY_TIMES_MINUS',
