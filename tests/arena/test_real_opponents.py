@@ -259,6 +259,83 @@ class RealOpponentStatsTests(unittest.TestCase):
             self.assertEqual(records[0]["rating_delta"], 18)
 
 
+class RealOpponentRefreshTests(unittest.TestCase):
+    """Only a free list refresh may ever be confirmed."""
+
+    def setUp(self):
+        server.set_lang("global_en")
+        from tasks.arena.npc_combat import ArenaNpcCombatMixin
+
+        clicked = self.clicked = []
+
+        class Task(ArenaNpcCombatMixin):
+            def __init__(self):
+                self.device = SimpleNamespace(
+                    image=None, click=lambda button: clicked.append(button.name)
+                )
+
+            def appear(self, button, interval=0):
+                return bool(button.match_template(self.device.image))
+
+            def appear_then_click(self, button, interval=0):
+                if not self.appear(button):
+                    return False
+                self.device.click(button)
+                return True
+
+        self.task = Task()
+
+    def show(self, name):
+        self.task.device.image = load(f"arena_real_refresh_{name}")
+
+    def test_refresh_starts_only_from_the_free_button(self):
+        for name in ("timer", "confirm_paid", "confirm_free"):
+            self.show(name)
+            self.assertFalse(self.task._start_real_refresh(), name)
+        self.assertEqual(self.clicked, [])
+        self.show("free")
+        self.assertTrue(self.task._start_real_refresh())
+        self.assertEqual(self.clicked, ["REAL_REFRESH_FREE"])
+
+    def test_refresh_is_limited_per_run(self):
+        self.show("free")
+        for _ in range(self.task.ARENA_REAL_REFRESH_LIMIT):
+            self.assertTrue(self.task._start_real_refresh())
+        self.assertFalse(self.task._start_real_refresh())
+
+    def test_free_dialog_is_confirmed(self):
+        self.show("free")
+        self.task._start_real_refresh()
+        self.show("confirm_free")
+        self.assertEqual(self.task._handle_real_refresh(), "running")
+        self.assertEqual(self.clicked[-1], "REAL_REFRESH_CONFIRM_FREE")
+        self.show("timer")
+        self.assertEqual(self.task._handle_real_refresh(), "running")
+        settle = self.task._arena_real_refresh["settle"]
+        settle.reached = lambda: True
+        self.assertEqual(self.task._handle_real_refresh(), "done")
+
+    def test_paid_dialog_is_cancelled(self):
+        self.show("free")
+        self.task._start_real_refresh()
+        self.show("confirm_paid")
+        self.assertEqual(self.task._handle_real_refresh(), "running")
+        self.assertEqual(self.clicked, ["REAL_REFRESH_FREE"])
+        self.task._arena_real_refresh["not_free"].reached = lambda: True
+        self.assertEqual(self.task._handle_real_refresh(), "running")
+        self.assertEqual(self.clicked, ["REAL_REFRESH_FREE", "REAL_REFRESH_CANCEL"])
+        self.show("timer")
+        self.task._handle_real_refresh()
+        self.task._arena_real_refresh["settle"].reached = lambda: True
+        self.assertEqual(self.task._handle_real_refresh(), "refused")
+
+    def test_npc_fallback_disables_real_mode(self):
+        self.task.config = SimpleNamespace(Arena_OpponentType="Real")
+        self.assertTrue(self.task._real_opponents_enabled())
+        self.task._arena_real_fallback = True
+        self.assertFalse(self.task._real_opponents_enabled())
+
+
 class RealOpponentConfigTests(unittest.TestCase):
     def test_new_arena_options_and_hidden_relationships(self):
         arguments = json.loads(

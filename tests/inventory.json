@@ -31846,6 +31846,51 @@
           "reason": "英文实机列表读取三名对手、等级、积分和预估胜率"
         },
         {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_refresh_starts_only_from_the_free_button",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "只有显示 Free 时才打开刷新"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_refresh_is_limited_per_run",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "单次任务的刷新次数上限"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_free_dialog_is_confirmed",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "免费刷新弹窗确认后等待列表"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_paid_dialog_is_cancelled",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "付费刷新弹窗只取消不确认"
+        },
+        {
+          "id": "tests.arena.test_real_opponents.RealOpponentRefreshTests.test_npc_fallback_disables_real_mode",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "无安全对手时回退到 NPC"
+        },
+        {
           "id": "tests.arena.test_real_opponents.RealOpponentConfigTests.test_new_arena_options_and_hidden_relationships",
           "category": "配置",
           "requires_device": false,

@@ -40,6 +40,10 @@ from tasks.arena.assets.assets_arena import (
 from tasks.arena.assets.assets_arena_real_opponents import (
     REAL_OPPONENT_CHECK,
     REAL_OPPONENT_TAB,
+    REAL_REFRESH_CANCEL,
+    REAL_REFRESH_CONFIRM_FREE,
+    REAL_REFRESH_DIALOG,
+    REAL_REFRESH_FREE,
 )
 from tasks.arena.real_opponents import (
     choose_best_opponent,
@@ -79,6 +83,18 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
     ARENA_NPC_CHALLENGE_PENDING_SECONDS = 4.5
     ARENA_NPC_BATTLE_START_PENDING_SECONDS = 6
 
+    # A list with nobody safe (or an unreadable row) must persist this long
+    # before acting on it: a single frame can catch the list mid-animation.
+    ARENA_REAL_NO_TARGET_CONFIRM_SECONDS = 2
+    ARENA_REAL_REFRESH_LIMIT = 3
+    ARENA_REAL_REFRESH_TIMEOUT_SECONDS = 20
+    ARENA_REAL_REFRESH_SETTLE_SECONDS = 2.5
+    ARENA_REAL_REFRESH_NOT_FREE_SECONDS = 2
+
+    _arena_real_fallback = False
+    _arena_real_refreshes = 0
+    _arena_real_refresh = None
+
     ARENA_NPC_STAGE_SEEK = "seek_npc_lane"
     ARENA_NPC_STAGE_SELECT = "select_opponent"
     ARENA_NPC_STAGE_PENDING = "challenge_pending"
@@ -92,7 +108,68 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
     )
 
     def _real_opponents_enabled(self) -> bool:
-        return self._real_opponents_requested() and server.lang == "global_en"
+        return (
+            self._real_opponents_requested()
+            and server.lang == "global_en"
+            and not self._arena_real_fallback
+        )
+
+    def _start_real_refresh(self) -> bool:
+        """Open the refresh dialog, only while the list button reads Free."""
+        if self._arena_real_refreshes >= self.ARENA_REAL_REFRESH_LIMIT:
+            return False
+        if not self.appear(REAL_REFRESH_FREE):
+            return False
+        logger.info("Arena Real: nobody safe to fight, use the free list refresh")
+        self.device.click(REAL_REFRESH_FREE)
+        self._arena_real_refreshes += 1
+        self._arena_real_refresh = {
+            "confirmed": False,
+            "timeout": Timer(self.ARENA_REAL_REFRESH_TIMEOUT_SECONDS, count=20).start(),
+            "settle": Timer(self.ARENA_REAL_REFRESH_SETTLE_SECONDS, count=3).clear(),
+            "not_free": Timer(self.ARENA_REAL_REFRESH_NOT_FREE_SECONDS, count=3).clear(),
+        }
+        return True
+
+    def _handle_real_refresh(self) -> str:
+        """
+        Drive a started refresh on the current screenshot.
+
+        Returns:
+            str: running / done / refused
+        """
+        state = self._arena_real_refresh
+        if self.appear(REAL_REFRESH_CONFIRM_FREE):
+            state["not_free"].clear()
+            state["settle"].clear()
+            if self.appear_then_click(REAL_REFRESH_CONFIRM_FREE, interval=2):
+                logger.info("Arena Real: confirm free refresh")
+                state["confirmed"] = True
+            return "running"
+        if self.appear(REAL_REFRESH_DIALOG):
+            # Same dialog without the Free price costs gold. Give the price a
+            # moment to render, then cancel; never press Confirm here.
+            state["settle"].clear()
+            if not state["not_free"].started():
+                state["not_free"].start()
+            elif state["not_free"].reached() and self.appear_then_click(
+                REAL_REFRESH_CANCEL, interval=2
+            ):
+                logger.warning("Arena Real: refresh is not free, cancel")
+                self._arena_real_refreshes = self.ARENA_REAL_REFRESH_LIMIT
+            return "running"
+        state["not_free"].clear()
+        if self.appear(REAL_OPPONENT_CHECK):
+            if not state["settle"].started():
+                state["settle"].start()
+                return "running"
+            if not state["settle"].reached():
+                return "running"
+            if state["confirmed"]:
+                return "done"
+            return "refused"
+        state["settle"].clear()
+        return "running"
 
     def _real_opponents_requested(self) -> bool:
         return (
@@ -284,7 +361,7 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
         stage_log_timer = Timer(1.5, count=0).start()
         last_stage = None
         real_mode = self._real_opponents_enabled()
-        if self._real_opponents_requested() and not real_mode:
+        if self._real_opponents_requested() and server.lang != "global_en":
             logger.warning(
                 "Arena Real: currently supports the English client only; "
                 f"falling back to NPC mode for language={server.lang}"
@@ -292,6 +369,10 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
         real_choice = None
         real_row_clicked = False
         select_settle_timer = Timer(0.8, count=2).clear()
+        no_target_timer = Timer(
+            self.ARENA_REAL_NO_TARGET_CONFIRM_SECONDS, count=3
+        ).clear()
+        self._arena_real_refresh = None
         real_rating_before = None
         real_team_cp = None
         real_team_cp_checked = False
@@ -412,6 +493,21 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                     continue
 
                 if real_mode:
+                    if self._arena_real_refresh is not None:
+                        refresh = self._handle_real_refresh()
+                        if refresh == "running":
+                            if self._arena_real_refresh["timeout"].reached():
+                                logger.warning("Arena Real: list refresh did not finish")
+                                return "failed"
+                            continue
+                        self._arena_real_refresh = None
+                        no_target_timer.clear()
+                        timeout.reset()
+                        if refresh == "refused":
+                            return "no_safe_opponent"
+                        logger.info("Arena Real: opponent list refreshed")
+                        continue
+
                     if not self.appear(REAL_OPPONENT_CHECK):
                         if not select_lost_timer.started():
                             select_lost_timer.start()
@@ -431,12 +527,19 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                         opponents = read_real_opponents(
                             self.device.image, lang=resolve_ocr_lang(self.config)
                         )
+                        minimum = self._real_opponent_min_win_chance()
+                        best = choose_best_opponent(opponents, minimum)
+                        if best is None:
+                            if not no_target_timer.started():
+                                no_target_timer.start()
+                                continue
+                            if not no_target_timer.reached():
+                                continue
+                        no_target_timer.clear()
                         if not opponents:
                             logger.warning(
-                                "Arena Real: could not read all three opponents safely; "
-                                "skip combat without clicking a row"
+                                "Arena Real: could not read all three opponents safely"
                             )
-                            return "no_safe_opponent"
                         for opponent in opponents:
                             logger.info(
                                 f"Arena Real: opponent #{opponent.index + 1} "
@@ -444,14 +547,16 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                                 f"points={opponent.points}, "
                                 f"estimated win={opponent.win_chance}%"
                             )
-                        minimum = self._real_opponent_min_win_chance()
-                        best = choose_best_opponent(opponents, minimum)
                         if best is None:
-                            best_chance = max(item.win_chance for item in opponents)
-                            logger.info(
-                                f"Arena Real: best estimated win chance {best_chance}% "
-                                f"is below configured minimum {minimum}%; skip combat"
-                            )
+                            if opponents:
+                                best_chance = max(item.win_chance for item in opponents)
+                                logger.info(
+                                    f"Arena Real: best estimated win chance {best_chance}% "
+                                    f"is below configured minimum {minimum}%"
+                                )
+                            if self._start_real_refresh():
+                                timeout.reset()
+                                continue
                             return "no_safe_opponent"
                         real_choice = best
                         logger.info(
@@ -822,6 +927,8 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
 
         self._arena_npc_completed_rounds = 0
         self._arena_npc_stop_reason = None
+        self._arena_real_fallback = False
+        self._arena_real_refreshes = 0
         config = self.task_config
         raw_count = getattr(config.Arena, "NPCCombatCount", 5)
         self._arena_daily_budget = DailyBudget(config, "Arena", {"arena": raw_count})
@@ -960,10 +1067,12 @@ class ArenaNpcCombatMixin(TaskConfigMixin):
                 return True
             if status == "no_safe_opponent":
                 logger.info(
-                    "Arena stop early: no real opponent above the win-chance "
-                    f"threshold ({completed}/{target_count})"
+                    "Arena Real: no opponent above the win-chance threshold, "
+                    f"spend the remaining flags on NPC ({completed}/{target_count})"
                 )
-                return True
+                self._arena_real_fallback = True
+                use_fast_battle = getattr(config.Arena, "NPCCombatFastBattle", True)
+                continue
 
             logger.warning(f"Arena NPC round failed at {completed + 1}/{target_count}")
             return False
