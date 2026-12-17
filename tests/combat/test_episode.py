@@ -1426,12 +1426,15 @@ class EpisodeEnglishStoryClearTests(unittest.TestCase):
     def test_story_clear_dialog_is_recognised(self):
         import cv2
         from module.config import server as game_server
-        from tasks.dungeon.assets.assets_dungeon_episode_reward import EPISODE_CHAPTER_REWARD
+        from tasks.dungeon.assets.assets_dungeon_episode_reward import (
+            EPISODE_CHAPTER_REWARD, EPISODE_STORY_COMPLETE,
+        )
         image = cv2.cvtColor(cv2.imread('tests/fixtures/global_en/episode_story_clear.png'), cv2.COLOR_BGR2RGB)
         previous = game_server.lang
         game_server.set_lang('global_en')
         try:
-            self.assertTrue(EPISODE_CHAPTER_REWARD.match_template(image))
+            self.assertTrue(EPISODE_STORY_COMPLETE.match_template(image))
+            self.assertFalse(EPISODE_CHAPTER_REWARD.match_template(image))
         finally:
             game_server.set_lang(previous)
 

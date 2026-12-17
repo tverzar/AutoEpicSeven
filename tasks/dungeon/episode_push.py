@@ -378,13 +378,18 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             # repeated prepare frames, cinematics, and chained reward dialogs.
             # Count once only after a result AND an unobscured map are seen;
             # neither repeated rewards nor an entry click can count a clear.
-            # The English "Story Clear" dialog leaves the map markers visible
-            # around it, so it must be closed before the map is read.
-            if server.lang == 'global_en' and self.appear(EPISODE_CHAPTER_REWARD):
-                self._reset_story_intro()
-                timeout.reset()
-                self._click(EPISODE_CHAPTER_REWARD)
-                continue
+            # English reward dialogs leave the map markers visible around
+            # them, so they must be closed before the map is read.
+            if server.lang == 'global_en':
+                story_complete = self.appear(EPISODE_STORY_COMPLETE)
+                if story_complete or self.appear(EPISODE_CHAPTER_REWARD):
+                    self._reset_story_intro()
+                    timeout.reset()
+                    if story_complete:
+                        pending = pending or ('resumed_story',)
+                        result_seen = True
+                    self._click(EPISODE_STORY_COMPLETE if story_complete else EPISODE_CHAPTER_REWARD)
+                    continue
             if self._map_ready():
                 self._reset_story_intro()
                 chapter_timeout.clear()

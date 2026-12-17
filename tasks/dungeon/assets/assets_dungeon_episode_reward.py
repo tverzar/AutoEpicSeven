@@ -5,22 +5,13 @@ from module.base.button import Button, ButtonWrapper
 
 EPISODE_CHAPTER_REWARD = ButtonWrapper(
     name='EPISODE_CHAPTER_REWARD',
-    global_en=[
-        Button(
-            file='./assets/global_en/dungeon/episode/reward/EPISODE_CHAPTER_REWARD.png',
-            area=(520, 151, 761, 183),
-            search=(500, 131, 781, 203),
-            color=(101, 104, 109),
-            button=(520, 151, 761, 183),
-        ),
-        Button(
-            file='./assets/global_en/dungeon/episode/reward/EPISODE_CHAPTER_REWARD.2.png',
-            area=(561, 158, 719, 198),
-            search=(541, 138, 739, 218),
-            color=(79, 86, 89),
-            button=(561, 158, 719, 198),
-        ),
-    ],
+    global_en=Button(
+        file='./assets/global_en/dungeon/episode/reward/EPISODE_CHAPTER_REWARD.png',
+        area=(520, 151, 761, 183),
+        search=(500, 131, 781, 203),
+        color=(101, 104, 109),
+        button=(520, 151, 761, 183),
+    ),
     share=Button(
         file='./assets/share/dungeon/episode/reward/EPISODE_CHAPTER_REWARD.png',
         area=(591, 159, 689, 183),

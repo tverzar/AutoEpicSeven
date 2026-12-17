@@ -37,6 +37,10 @@ EVENT_DAILY_MODULES = (
     "tests.global_en.test_arena_weekly",
     "tests.global_en.test_automaton_tower_i18n",
     "tests.global_en.test_new_menu_activities",
+    "tests.global_en.test_lobby_background",
+    "tests.global_en.test_login_title",
+    "tests.global_en.test_network_popups",
+    "tests.global_en.test_sanctuary_monthly_duplicate",
     "tests.global_en.test_pets_release",
 )
 ARENA_MODULES = (
