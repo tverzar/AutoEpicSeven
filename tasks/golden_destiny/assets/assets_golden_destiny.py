@@ -21,10 +21,10 @@ GOLDEN_DESTINY_ENTRY = ButtonWrapper(
     global_cn=None,
     global_en=Button(
         file='./assets/global_en/golden_destiny/GOLDEN_DESTINY_ENTRY.png',
-        area=(588, 611, 699, 700),
-        search=(568, 591, 719, 720),
-        color=(87, 57, 41),
-        button=(588, 611, 699, 700),
+        area=(606, 658, 659, 701),
+        search=(586, 638, 679, 720),
+        color=(177, 153, 120),
+        button=(606, 658, 659, 701),
     ),
 )
 GOLDEN_DESTINY_FREE_SUMMON_BUTTON = ButtonWrapper(

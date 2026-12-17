@@ -33,10 +33,10 @@ ARTERA_IDLE_FORGE_ENTRY = ButtonWrapper(
     global_cn=None,
     global_en=Button(
         file='./assets/global_en/artera_idle_forge/ARTERA_IDLE_FORGE_ENTRY.png',
-        area=(663, 609, 772, 700),
-        search=(643, 589, 792, 720),
-        color=(83, 54, 39),
-        button=(663, 609, 772, 700),
+        area=(686, 658, 756, 700),
+        search=(666, 638, 776, 720),
+        color=(134, 100, 84),
+        button=(686, 658, 756, 700),
     ),
 )
 ARTERA_STRIKE = ButtonWrapper(

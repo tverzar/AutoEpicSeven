@@ -72,6 +72,8 @@ class GoldenDestiny(UI):
                 continue
             if self._is_event_page():
                 return True
+            if self._handle_lobby_ui_hidden():
+                continue
             if self.appear_then_click(GOLDEN_DESTINY_ENTRY, interval=1.5):
                 logger.info("GoldenDestiny: clicked lobby entry")
                 continue

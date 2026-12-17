@@ -74,6 +74,8 @@ class ArteraIdleForge(UI):
                 continue
             if self._is_event_page():
                 return True
+            if self._handle_lobby_ui_hidden():
+                continue
             if self.appear_then_click(ARTERA_IDLE_FORGE_ENTRY, interval=1.5):
                 logger.info("ArteraIdleForge: clicked lobby entry")
                 continue
@@ -105,6 +107,8 @@ class ArteraIdleForge(UI):
     def _strike(self, target_count: int) -> tuple[int, bool]:
         clicked = 0
         click_timer = Timer(self.STRIKE_INTERVAL_SECONDS, count=0).start()
+        # The entry transition shows loading frames after the first page match.
+        lost = Timer(8, count=10).start()
         timeout = Timer(
             max(45, target_count * 2 + 30),
             count=max(180, target_count * 8),
@@ -128,8 +132,11 @@ class ArteraIdleForge(UI):
                 click_timer.reset()
                 continue
             if not self._is_event_page():
-                logger.warning("ArteraIdleForge: left the event page while striking")
-                return clicked, False
+                if lost.reached():
+                    logger.warning("ArteraIdleForge: left the event page while striking")
+                    return clicked, False
+                continue
+            lost.reset()
             if self.appear(ARTERA_STRIKE) and click_timer.reached():
                 # The Strike button is intentionally pressed many times in a
                 # row; without clearing its own record the generic anti-loop
