@@ -1410,6 +1410,52 @@ class EpisodePushTests(unittest.TestCase):
             tool.return_value.run.assert_called_once_with()
 
 
+class EpisodeMapIdentityTests(unittest.TestCase):
+    def test_english_chapter_label_without_separator(self):
+        for text, expected in (('Chapter4AweAnctent', (3, 4)), ('Chapter 4. The Ancient', (3, 4)),
+                               ('Chapter8S. Reunion', None), ('Chapter', None)):
+            task = object.__new__(Episode)
+            with self.subTest(text=text), \
+                    patch.object(task, '_ocr_episode_number', return_value=3, create=True), \
+                    patch.object(task, '_ocr_episode_chapter_text', return_value=text, create=True), \
+                    patch.object(task, '_ocr_episode_current_stage_text', return_value='9.Belief', create=True):
+                self.assertEqual(task._map_identity(), (expected, 9))
+
+
+class EpisodeEnglishStoryClearTests(unittest.TestCase):
+    def test_story_clear_dialog_is_recognised(self):
+        import cv2
+        from module.config import server as game_server
+        from tasks.dungeon.assets.assets_dungeon_episode_reward import EPISODE_CHAPTER_REWARD
+        image = cv2.cvtColor(cv2.imread('tests/fixtures/global_en/episode_story_clear.png'), cv2.COLOR_BGR2RGB)
+        previous = game_server.lang
+        game_server.set_lang('global_en')
+        try:
+            self.assertTrue(EPISODE_CHAPTER_REWARD.match_template(image))
+        finally:
+            game_server.set_lang(previous)
+
+
+class EpisodeEnglishTwoLineChapterTests(unittest.TestCase):
+    def test_two_line_chapter_title_is_read(self):
+        import cv2
+        from types import SimpleNamespace
+        from module.config import server as game_server
+        previous = game_server.lang
+        game_server.set_lang('global_en')
+        try:
+            task = object.__new__(Episode)
+            image = cv2.cvtColor(cv2.imread('tests/fixtures/global_en/episode_chapter_two_lines.png'), cv2.COLOR_BGR2RGB)
+            task.device = SimpleNamespace(image=image)
+            with patch.object(task, '_ocr_episode_number', return_value=3, create=True), \
+                    patch.object(task, '_ocr_lang', return_value='en', create=True), \
+                    patch.object(task, '_ocr_episode_chapter_text', return_value='chapter t.spectators Tron', create=True), \
+                    patch.object(task, '_ocr_episode_current_stage_text', return_value='1. Up in Flames', create=True):
+                self.assertEqual(task._map_identity(), ((3, 5), 1))
+        finally:
+            game_server.set_lang(previous)
+
+
 class EpisodeSelectionRecognitionTests(unittest.TestCase):
     MAP = '20261021-220726-466'
     SELECTORS = (

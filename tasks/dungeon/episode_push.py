@@ -65,6 +65,7 @@ from tasks.dungeon.assets.assets_dungeon_state import (
     COMBAT_RESULT_CLEAR,
     COMBAT_RESULT_FAILED,
 )
+from tasks.dungeon.assets.assets_dungeon_configs_episode_entry import OCR_CHAPTER_NAME
 from tasks.dungeon.entry import CombatEntryMixin
 from tasks.dungeon.episode import EpisodeNavigateMixin, OcrEpisodeLabel
 from tasks.dungeon.episode_navigation import EPISODE_ENTRIES
@@ -146,10 +147,22 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
         self.device.long_click(STORY_VIDEO_HOLD, duration=self.VIDEO_HOLD_DURATION)
         return True
 
+    @staticmethod
+    def _match_chapter(text):
+        return (
+            re.match(r'(?:第\s*|chapter\s*)?(\d{1,2})(?:\s*章|[.．、\s])', text, re.IGNORECASE)
+            # English OCR often drops the period and spaces: "Chapter4AweAnctent".
+            or re.match(r'chapter\s*(\d{1,2})(?!\d)(?!S[.\s])(?=[A-Za-z])', text, re.IGNORECASE)
+        )
+
     def _map_identity(self):
         episode = self._ocr_episode_number()
-        chapter_text = self._ocr_episode_chapter_text()
-        chapter = re.match(r'(?:第\s*|chapter\s*)?(\d{1,2})(?:\s*章|[.．、\s])', chapter_text, re.IGNORECASE)
+        chapter = self._match_chapter(self._ocr_episode_chapter_text())
+        if not chapter and server.lang == 'global_en':
+            # A long English title wraps to two lines, which single-line OCR
+            # garbles together with the number. Read the lines separately.
+            lines = OcrEpisodeLabel(OCR_CHAPTER_NAME, lang=self._ocr_lang()).detect_and_ocr(self.device.image)
+            chapter = next(filter(None, (self._match_chapter(line.ocr_text) for line in lines)), None)
         selected = parse_stage_index(self._ocr_episode_current_stage_text())
         if episode and chapter:
             return (episode, int(chapter[1])), selected
@@ -365,6 +378,13 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
             # repeated prepare frames, cinematics, and chained reward dialogs.
             # Count once only after a result AND an unobscured map are seen;
             # neither repeated rewards nor an entry click can count a clear.
+            # The English "Story Clear" dialog leaves the map markers visible
+            # around it, so it must be closed before the map is read.
+            if server.lang == 'global_en' and self.appear(EPISODE_CHAPTER_REWARD):
+                self._reset_story_intro()
+                timeout.reset()
+                self._click(EPISODE_CHAPTER_REWARD)
+                continue
             if self._map_ready():
                 self._reset_story_intro()
                 chapter_timeout.clear()
@@ -571,6 +591,8 @@ class Episode(SideStoryPushMixin, StorySkipMixin, EpisodeNavigateMixin, CombatEn
                 self.ui_goto(page_episode, skip_first_screenshot=True)
                 skip_first_screenshot = True
                 timeout.reset()
+                continue
+            if not entered and server.lang == 'global_en' and self._handle_lobby_ui_hidden():
                 continue
             # A full-screen video cutscene shows no interface at all. It is
             # skipped by holding a finger on the screen for a few seconds.
