@@ -1,10 +1,11 @@
 # AutoEpicSeven — English (`global_en`) fork
 
-Epic Seven automation script, based on the second-generation Alas framework and adapted from [StarRailCopilot](https://github.com/LmeSzinc/StarRailCopilot).
+Epic Seven automation script, based on the second-generation Alas framework and
+adapted from [StarRailCopilot](https://github.com/LmeSzinc/StarRailCopilot).
 
-This is the [tverzar/AutoEpicSeven](https://github.com/tverzar/AutoEpicSeven) fork.
-It supports the **global English client (`global_en`) only**; other client languages
-and server locales from upstream are not supported in this fork.
+This is the [tverzar/AutoEpicSeven](https://github.com/tverzar/AutoEpicSeven)
+fork. It supports the **Epic Seven global English client (`global_en`) only**.
+Other client languages and server locales from upstream are not supported here.
 For the original multilingual project, see
 [Rea1-ms/AutoEpicSeven](https://github.com/Rea1-ms/AutoEpicSeven).
 
@@ -12,59 +13,81 @@ For the original multilingual project, see
 
 ![Guild settings (English)](README.assets/setting_en.png)
 
-## Features
+## Quick start — download a portable release
 
-- **Farming**: Hunts, Spirit Altar, Episode 4 catalysts and Adin Specialty Change materials, the "Holy Maiden" side story 3-7, and urgent missions.
-- **Rewards**: Complete daily missions, collect daily and monthly Sanctuary resources with smart storage, and claim Arena pass rewards, expiring mail, and pet gifts.
-- **Summoning**: Use daily free summons and free Pet House opportunities automatically. ~~(Screenshot capture and recognition of summon results are still unreliable)~~.
-- **Arena**: Farm Arena NPC opponents and claim weekly battle rewards.
-- **Shop**: Buy daily and weekly items and Inheritance Shop items automatically.
-- **Secret Shop**: Automatically refresh the shop to buy Covenant Bookmarks and Mystic Medals.
-- **Guild**: Automate World Boss, detect and remind about Guild War attacks, donate blooms and penguins, claim weekly rewards, and buy weekly and monthly Guild Shop items.
-- **Background Automation**: Start the emulator and game automatically, run stamina and daily tasks in the background, and view resources from the dashboard.
-- **Events**: Updated as time allows.
-- **Tools**: Helpers for Dimensional Exploration farming, buying penguins, equipment substat rerolls, and more. Updated as time allows.
+**No Python, Git, Node.js, or other installation is needed.**
+
+1. Open the [English fork releases](https://github.com/tverzar/AutoEpicSeven/releases).
+2. Download `AutoEpicSeven-Windows-x64.zip`.
+   The optional `.sha256` file is provided for verification.
+3. Extract the archive to a new writable folder, for example `D:\Games\AutoEpicSeven`.
+4. Run `AutoEpicSeven.cmd` from the extracted folder.
+
+The current release is
+[English fork portable Windows x64 — v0.0.1](https://github.com/tverzar/AutoEpicSeven/releases/tag/AES-en-v0.0.1).
+
+The archive includes Python 3.10.19, `uv`, PortableGit 2.56.1.2, ADB, the
+Electron desktop shell, and all Python dependencies. On first launch the WebUI
+is in English (`en-US`) and listens on `http://127.0.0.1:22669`. Automatic
+updates point to this fork's `global-en-5` branch, not to upstream.
+
+Windows x64 is required.
 
 ## English client scope
 
-This fork is maintained for the Epic Seven global English client. English adaptations
-include the guild World Boss supporter flow, Member Shop purchases, Weekly Mission
-`Go` buttons, and the first English activity integration for Artena's Idle Forge.
-CN/`global_cn`-only activity modes remain disabled for `global_en` until their English
-UI and templates are verified.
+- **Guild**: World Boss with supporter management, Member Shop purchases,
+  Weekly Mission `Go` buttons, Guild Support, and Guild War attack reminders.
+- **Events**: first English integration for Artena's Idle Forge; CN/`global_cn`-only
+  activity modes stay disabled for `global_en` until their English UI is verified.
+- Other upstream modules are available where English assets are implemented;
+  see the [audit](MODULE_AUDIT_RU.md) and [testing records](testing_records) for
+  current status and known limitations.
 
-See the [audit](MODULE_AUDIT_RU.md) and [testing records](testing_records) for the
-current adaptation and verification status.
+Known gaps at the time of v0.0.1: Guild War attack automation and Ancient
+Inheritance are not implemented; Artena's Daily Delivery claim and Challenge
+flow remain unfinished until they can be verified with the live account.
 
-## Installation
+## Run from source — advanced
 
-Download the portable Windows x64 app from the
-[English fork releases](https://github.com/tverzar/AutoEpicSeven/releases),
-extract it to a writable directory, and run `AutoEpicSeven.cmd`. No Python,
-Git, or other installation is required for the portable package. See the
-[desktop guide](webapp/README.md) for build instructions.
-
-Install `uv`, then run these commands from the project root to install the runtime dependencies and start the local web interface.
+Requirements: 64-bit Windows, [Git](https://git-scm.com/), and
+[`uv`](https://docs.astral.sh/uv/). Then:
 
 ```shell
+git clone --branch global-en-5 https://github.com/tverzar/AutoEpicSeven.git
+cd AutoEpicSeven
 uv sync --locked --no-dev
 uv run --no-sync gui.py --host 127.0.0.1
 ```
 
-Keep the terminal open and visit [the local web interface](http://127.0.0.1:22669). If you changed the port, use the one shown in the startup log.
+Keep the terminal open and visit [the local WebUI](http://127.0.0.1:22669).
+If the port is already in use, pass a different one, for example:
+`uv run --no-sync gui.py --host 127.0.0.1 --port 22367`.
 
-[Device support guide](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Emulator_cn), supporting Windows, Mac, Linux, and various ways to run the script.
+This is the development/source path: it needs Python and installed project
+dependencies, unlike the portable release above.
 
-> **Why use an emulator?** When running the script on the desktop client, the game window must remain in the foreground. You probably do not want to lose mouse and keyboard control while it runs, so use an emulator.
+### Build the portable Windows archive from the fork source
 
-## Development
+The desktop shell and portable archive follow the upstream build guide in
+[webapp/README.md](webapp/README.md). In short, install Node.js 24.x and pnpm
+10.x for the Electron frontend, then from the repository root:
 
-- Reading the source code and commit history is recommended.
-- Pull requests are welcome. Pick any area you are interested in.
-- A dedicated skill is available; see [ALAS-Game-Porting-For-AutoEpicSeven](https://github.com/Rea1-ms/ALAS-Game-Porting-For-AutoEpicSeven).
+```powershell
+cd webapp
+pnpm install --frozen-lockfile
+pnpm run test:runtime
+pnpm run test:main
+pnpm run test:preload
+pnpm run compile
+cd ..
+./deploy/package_windows.ps1 -OutputDirectory ./build/windows-local
+```
 
-> **How do I add multi-language or multi-server support?** Assets need to be adapted. Refer to the ["Adding a Button" section of the development documentation](https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/4.1.-Detection-objects#%E6%B7%BB%E5%8A%A0%E4%B8%80%E4%B8%AA-button).
+The packaging script uses `uv` to install Python 3.10.19 and assemble the
+portable archive. It configures auto-updates for this fork (`global-en-5`) and
+an English (`en-US`) first-run WebUI.
 
 ## About Alas
 
-AES is built on the Honkai: Star Rail automation script [StarRailCopilot](https://github.com/LmeSzinc/StarRailCopilot).
+AES is built on the Honkai: Star Rail automation script
+[StarRailCopilot](https://github.com/LmeSzinc/StarRailCopilot).
