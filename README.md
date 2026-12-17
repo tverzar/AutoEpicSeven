@@ -8,9 +8,9 @@ and server locales from upstream are not supported in this fork.
 For the original multilingual project, see
 [Rea1-ms/AutoEpicSeven](https://github.com/Rea1-ms/AutoEpicSeven).
 
-![gui](https://raw.githubusercontent.com/Rea1-ms/AutoEpicSeven/refs/heads/master/README.assets/gui_cn.png)
+![WebUI overview (English)](README.assets/gui_en.png)
 
-![setting](https://raw.githubusercontent.com/Rea1-ms/AutoEpicSeven/refs/heads/master/README.assets/setting_cn.png)
+![Guild settings (English)](README.assets/setting_en.png)
 
 ## Features
 
