@@ -38,7 +38,11 @@ current adaptation and verification status.
 
 ## Installation
 
-Download the portable Windows x64 app from a [published GitHub release](https://github.com/Rea1-ms/AutoEpicSeven/releases). See the [desktop guide](webapp/README.md) for download, startup, and build instructions.
+Download the portable Windows x64 app from the
+[English fork releases](https://github.com/tverzar/AutoEpicSeven/releases),
+extract it to a writable directory, and run `AutoEpicSeven.cmd`. No Python,
+Git, or other installation is required for the portable package. See the
+[desktop guide](webapp/README.md) for build instructions.
 
 Install `uv`, then run these commands from the project root to install the runtime dependencies and start the local web interface.
 

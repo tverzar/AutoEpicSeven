@@ -53,7 +53,13 @@ def copy_backend(target, branch):
     # The legacy deploy reader uses a line-oriented YAML parser. Preserve the template layout.
     template = (ROOT / "config/deploy.template-cn.yaml").read_text(encoding="utf-8")
     options = {
-        "Repository": "cn" if branch == "master" else "global", "Branch": branch,
+        # This English fork must update from its own releases. Upstream has no
+        # global-en-5 branch, so retaining the upstream URL would break the
+        # portable updater on first launch.
+        "Repository": ("https://github.com/tverzar/AutoEpicSeven"
+                       if branch == "global-en-5"
+                       else "cn" if branch == "master" else "global"),
+        "Branch": branch,
         "GitExecutable": "./toolkit/Git/cmd/git.exe", "AutoUpdate": "true",
         "InstallDependencies": "true", "AppAsarUpdate": "false",
         "ReplaceAdb": "false", "AutoConnect": "false",
