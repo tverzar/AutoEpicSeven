@@ -116,6 +116,16 @@
         "dt": "input",
         "value": "02:00"
       }
+    },
+    "RedeemCode": {
+      "Codes": {
+        "task": "RedeemCode",
+        "group": "RedeemCode",
+        "arg": "Codes",
+        "dt": "textarea",
+        "value": "",
+        "layout": "vert"
+      }
     }
   },
   "card-DataUpdate-DataUpdate": {

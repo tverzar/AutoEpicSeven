@@ -13,12 +13,9 @@ Mail:
 RedeemCode:
   groups:
     Scheduler: AesScheduler
+    RedeemCode: null
     RedeemCodeRuntime: null
-  displays:
-  - info: RedeemCode
-    groups:
-      task: RedeemCode
-      group: Scheduler
+  displays: flat
 
 DataUpdate:
   groups:

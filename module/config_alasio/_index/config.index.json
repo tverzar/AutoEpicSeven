@@ -19,7 +19,7 @@
     ],
     "config": {
       "task": ["MissionReward", "Mail", "SanctuaryDaily", "Arena", "Store", "Reputation", "JourneyCheckIn", "EpicRoadDaily", "GoldenDestiny", "ShadowCompany", "ArteraIdleForge", "Gacha", "Pets", "LimitedActivity"],
-      "group": [["RedeemCode", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
+      "group": [["RedeemCode", "RedeemCode"], ["RedeemCode", "Scheduler"], ["DataUpdate", "Scheduler"], ["Knights", "Knights"], ["Knights", "KnightsShopMonthly"], ["Knights", "KnightsShopWeekly"], ["Knights", "KnightsTeamBattle"], ["Knights", "Scheduler"], ["PetsGift", "Scheduler"], ["SecretShop", "Scheduler"], ["SecretShop", "SecretShop"], ["Combat", "Combat"], ["Combat", "Scheduler"], ["SpecialActivity", "Scheduler"], ["SpecialActivity", "SpecialActivity"]]
     }
   },
   "dashboard": {

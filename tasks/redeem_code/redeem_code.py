@@ -14,6 +14,7 @@ from enum import Enum
 
 import numpy as np
 
+import module.config.server as server
 from module.base.decorator import cached_property
 from module.base.timer import Timer
 from module.config.server import is_cn_server
@@ -24,6 +25,7 @@ from module.ocr.ocr import Ocr, OcrResultButton
 from tasks.activity.assets.assets_activity_common import COMMON_ACTIVITY_LIST
 from tasks.base.page import page_common_activity, page_main
 from tasks.base.ui import UI
+from tasks.redeem_code.coupon_en import CouponRedeemMixin
 from tasks.redeem_code.assets.assets_redeem_code import (
     OCR_REDEEM_CODE,
     OCR_REDEEM_RESULT,
@@ -68,8 +70,8 @@ class RedeemInputOcr(Ocr):
         return result
 
 
-class RedeemCode(UI):
-    """Redeem currently active official codes through the CN activity panel."""
+class RedeemCode(CouponRedeemMixin, UI):
+    """Redeem official codes on CN, or user-provided coupon codes on the English client."""
 
     TASK_NAME = "RedeemCode"
 
@@ -296,6 +298,8 @@ class RedeemCode(UI):
     def run(self) -> bool:
         logger.hr("RedeemCode", level=1)
         config = self.task_config
+        if server.lang == "global_en":
+            return self._run_global_en()
         if not is_cn_server(config.Game.PackageName):
             config.task_delay(server_update=True)
             return True

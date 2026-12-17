@@ -257,8 +257,6 @@ class AzurLaneConfig(AesSqliteAdapter, ManualConfig):
         for func in functions:
             if func.command in self.UNSCHEDULED_TASKS:
                 continue
-            if func.command == "RedeemCode" and server_.is_oversea_server(self.Emulator_PackageName):
-                continue
             if not isinstance(func.next_run, datetime):
                 error.append(func)
             elif func.next_run < now:

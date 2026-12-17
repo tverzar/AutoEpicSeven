@@ -13,6 +13,7 @@ class AesIndexGenerator(IndexGenerator):
         source = Path(cls.entry.root) / 'module' / 'config' / 'i18n'
         legacy_daily_args = {
             'Arena': ('OpponentType', 'RealOpponentMaxLevelPercent'),
+            'RedeemCode': ('Codes',),
             'Pets': (
                 'AutoReleaseLowGrade', 'ReleaseGradeS', 'ReleaseGradeA',
                 'ReleaseGradeB', 'ReleaseGradeC', 'ReleaseGradeD',

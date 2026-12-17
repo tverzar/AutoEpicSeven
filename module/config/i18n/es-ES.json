@@ -1410,6 +1410,16 @@
       "help": "Conserva los registros diarios guardados por versiones anteriores."
     }
   },
+  "RedeemCode": {
+    "_info": {
+      "name": "Canjear códigos de regalo",
+      "help": "Comprueba a diario los códigos activos de la versión china y canjea los que este perfil aún no ha procesado."
+    },
+    "Codes": {
+      "name": "Códigos de cupón",
+      "help": "Solo para el cliente en inglés. Escribe los códigos separados por espacios o saltos de línea. Cada código se envía una sola vez."
+    }
+  },
   "RedeemCodeRuntime": {
     "_info": {
       "name": "Historial de códigos de regalo",

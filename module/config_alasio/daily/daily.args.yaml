@@ -13,7 +13,11 @@ MissionReward:
       hide: true
       advanced: true
 
-RedeemCode: null
+RedeemCode:
+  args:
+    Codes:
+      value: ''
+      dt: textarea
 
 RedeemCodeRuntime:
   args:

@@ -74,15 +74,10 @@ def generation_entry():
         gui_hide_tasks={
             'Alas.Game.PackageName': {
                 name: ['RedeemCode']
-                for name in ('auto', *server.VALID_SERVER) if not server.is_cn_server(name)
+                for name in ('auto',)
             },
         },
         scheduler_priority=dedent(ManualConfig.SCHEDULER_PRIORITY).strip(),
-        exclude_tasks={
-            'Alas.Game.PackageName': {
-                name: ['RedeemCode'] for name in server.VALID_SERVER if server.is_oversea_server(name)
-            },
-        },
         # The game reads these earlier schemas on first use. Background
         # repair can run before a worker opens the profile for migration.
         repair_preserve_rows={

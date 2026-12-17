@@ -50,6 +50,7 @@
   "RedeemCode": {
     "group": {
       "Scheduler": {"file": "aes/aes_model.py", "cls": "AesScheduler", "task": "RedeemCode"},
+      "RedeemCode": {"file": "daily/daily_model.py", "cls": "RedeemCode", "task": "RedeemCode"},
       "RedeemCodeRuntime": {"file": "daily/daily_model.py", "cls": "RedeemCodeRuntime", "task": "RedeemCode"}
     },
     "config": {"task": ["RedeemCode"], "group": []}

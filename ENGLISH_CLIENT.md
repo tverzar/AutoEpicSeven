@@ -88,3 +88,10 @@ default; the bot leaves the difficulty unchanged. Daily and new-player check-in 
 closed through English Confirm templates, and the hidden-lobby recogniser also matches a lobby whose background
 characters differ. Still unverified: selecting a higher difficulty, and any reward granted by a theme level-up
 popup (none appeared).
+
+## Coupon codes
+
+Enter the codes in **Redeem Gift Codes → Coupon codes** (spaces or new lines) and enable the task. The bot opens
+Menu → notices → *Go to Enter Coupon*, submits every code this profile has not processed yet and reads the reply
+of the web form. Redeemed, already used and invalid codes are not submitted again. There is no automatic source of
+global codes; the list is entered by hand.

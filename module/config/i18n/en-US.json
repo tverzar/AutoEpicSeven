@@ -36,7 +36,7 @@
     },
     "RedeemCode": {
       "name": "Redeem Gift Codes",
-      "help": "Check daily for active CN gift codes from official announcements and redeem codes that this profile has not processed yet."
+      "help": "Redeem gift codes this profile has not processed yet. Chinese client: active codes from official announcements. English client: the codes entered in the Coupon codes field."
     },
     "CommunityAio": {
       "name": "Community AIO",
@@ -1408,6 +1408,16 @@
     "FreeGacha20CheckedAt": {
       "name": "Previous Daily Check Time",
       "help": "Preserve daily check records from earlier versions."
+    }
+  },
+  "RedeemCode": {
+    "_info": {
+      "name": "Redeem Gift Codes",
+      "help": "Redeem gift codes this profile has not processed yet. Chinese client: active codes from official announcements. English client: the codes entered in the Coupon codes field."
+    },
+    "Codes": {
+      "name": "Coupon codes",
+      "help": "English client only. Enter the coupon codes to redeem, separated by spaces or new lines. Each code is submitted once; new codes are picked up on the next run."
     }
   },
   "RedeemCodeRuntime": {

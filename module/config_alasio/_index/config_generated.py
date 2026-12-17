@@ -44,6 +44,7 @@ class ConfigGenerated(AlasioConfigBase):
 
     # ----- RedeemCode -----
     # Scheduler: "aes.AesScheduler"
+    RedeemCode: "daily.RedeemCode"
     RedeemCodeRuntime: "daily.RedeemCodeRuntime"
 
     # ----- DataUpdate -----

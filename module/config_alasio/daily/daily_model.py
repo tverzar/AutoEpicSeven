@@ -15,6 +15,10 @@ class MissionReward(a.GroupBase):
     DailyBudget: str = '{}'
 
 
+class RedeemCode(a.GroupBase):
+    Codes: str = ''
+
+
 class RedeemCodeRuntime(a.GroupBase):
     Results: str = '{}'
 

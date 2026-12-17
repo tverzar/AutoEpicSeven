@@ -35,8 +35,6 @@ Mod:
     Alas.Game.PackageName:
       auto:
       - RedeemCode
-      OVERSEA-Play:
-      - RedeemCode
   # Stored config rows that the mod migrates or keeps for rollback
   # Map each storage task to its group names; automatic repair leaves their bytes intact
   repair_preserve_rows:
@@ -70,10 +68,7 @@ Scheduler:
     > LimitedActivity > SpecialActivity
   # Tasks unavailable for a selected config option
   # Map Task.Group.Arg to its string option values and the tasks each value excludes
-  exclude_tasks:
-    Alas.Game.PackageName:
-      OVERSEA-Play:
-      - RedeemCode
+  exclude_tasks: {}
 # Where the mod comes from and how its dependencies are installed
 Update:
   # Update source of the mod, the mirrors of its update server

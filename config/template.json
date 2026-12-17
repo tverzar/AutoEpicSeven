@@ -70,6 +70,9 @@
       "Command": "RedeemCode",
       "ServerUpdate": "02:00"
     },
+    "RedeemCode": {
+      "Codes": null
+    },
     "RedeemCodeRuntime": {
       "Results": {}
     }

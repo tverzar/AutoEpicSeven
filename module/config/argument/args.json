@@ -306,6 +306,12 @@
         "display": "hide"
       }
     },
+    "RedeemCode": {
+      "Codes": {
+        "type": "textarea",
+        "value": ""
+      }
+    },
     "RedeemCodeRuntime": {
       "Results": {
         "type": "dict",

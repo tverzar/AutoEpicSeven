@@ -4,7 +4,7 @@ from collections.abc import Callable
 from typing import Any
 
 from module.config.deep import deep_get
-from module.config.server import is_cn_server
+from module.config.server import is_cn_server, is_oversea_server
 from module.webui.automaton_tower import render_automaton_tower_panel
 from module.webui.community_auth import (
     COMMUNITY_AIO_TASK,
@@ -26,7 +26,7 @@ def _is_redeem_code_visible(gui: Any) -> bool:
         return False
     config = gui.alas_config.read_file(gui.alas_name)
     package = deep_get(config, "Alas.Emulator.PackageName", default="auto")
-    return bool(package) and is_cn_server(package)
+    return bool(package) and (is_cn_server(package) or is_oversea_server(package))
 
 
 TASK_VISIBILITY_FILTERS: dict[str, TaskVisibility] = {

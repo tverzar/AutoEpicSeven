@@ -3,6 +3,54 @@ from module.base.button import Button, ButtonWrapper
 # This file was auto-generated, do not modify it manually. To generate:
 # ``` python -m dev_tools.assets.button_extract ```
 
+COUPON_BANNER = ButtonWrapper(
+    name='COUPON_BANNER',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/redeem_code/COUPON_BANNER.png',
+        area=(655, 518, 1022, 568),
+        search=(220, 110, 1070, 630),
+        color=(175, 159, 217),
+        button=(655, 518, 1022, 568),
+    ),
+)
+COUPON_MENU_NOTICES = ButtonWrapper(
+    name='COUPON_MENU_NOTICES',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/redeem_code/COUPON_MENU_NOTICES.png',
+        area=(920, 568, 962, 612),
+        search=(900, 548, 982, 632),
+        color=(82, 94, 107),
+        button=(920, 568, 962, 612),
+    ),
+)
+COUPON_NOTICES_HEADER = ButtonWrapper(
+    name='COUPON_NOTICES_HEADER',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/redeem_code/COUPON_NOTICES_HEADER.png',
+        area=(222, 72, 266, 118),
+        search=(202, 52, 286, 138),
+        color=(86, 86, 86),
+        button=(222, 72, 266, 118),
+    ),
+)
+COUPON_WEB_CLOSE = ButtonWrapper(
+    name='COUPON_WEB_CLOSE',
+    cn=None,
+    global_cn=None,
+    global_en=Button(
+        file='./assets/global_en/redeem_code/COUPON_WEB_CLOSE.png',
+        area=(1211, 51, 1251, 91),
+        search=(1191, 31, 1271, 111),
+        color=(32, 32, 32),
+        button=(1211, 51, 1251, 91),
+    ),
+)
 OCR_REDEEM_CODE = ButtonWrapper(
     name='OCR_REDEEM_CODE',
     cn=Button(

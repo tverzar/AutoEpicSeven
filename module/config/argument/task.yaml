@@ -30,6 +30,7 @@ Daily:
       - Mail
     RedeemCode:
       - Scheduler
+      - RedeemCode
       - RedeemCodeRuntime
     CommunityAio:
       - Scheduler
