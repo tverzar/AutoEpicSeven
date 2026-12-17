@@ -53,8 +53,9 @@ class SacrificeMixin:
             # alone must never authorize sacrificing a special item.
             proof = self._sacrifice_selected
             if (proof is None or proof[1] != count
-                    or match_in(vision.image, SACRIFICE_SELECTED_MARK, proof[0],
-                                threshold=0.8 if is_english() else 0.85) is None):
+                    or (match_in(vision.image, SACRIFICE_SELECTED_MARK, proof[0],
+                                 threshold=0.8 if is_english() else 0.85) is None
+                        and not (is_english() and vision.sacrifice_check_mark(proof[0])))):
                 self._sacrifice_selected = None
                 if self.appear(SACRIFICE_REMOVE):
                     return self.click_action(SACRIFICE_REMOVE)

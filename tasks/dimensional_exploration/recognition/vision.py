@@ -491,6 +491,18 @@ class ExplorationVision:
             result.append(tuple(sorted(items, key=lambda area: (area[1], area[0]))))
         return tuple(result)
 
+    def sacrifice_check_mark(self, area):
+        """The green tick drawn over a selected loot icon.
+
+        The template includes the icon underneath, so other loot scores below
+        its threshold; the tick's own colour does not depend on the item.
+        """
+        x1, y1, x2, y2 = area
+        pixels = self.image[y1:y2, x1:x2].astype(int)
+        red, green, blue = pixels[:, :, 0], pixels[:, :, 1], pixels[:, :, 2]
+        mask = (green > 130) & (green - red > 40) & (green - blue > 50)
+        return np.count_nonzero(mask) >= 100
+
     def gold_border(self, area):
         area = area.area if hasattr(area, "area") else area
         x1, y1, x2, y2 = area

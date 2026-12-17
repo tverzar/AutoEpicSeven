@@ -490,7 +490,13 @@ LEAVE_CONFIRM_CHECK = ButtonWrapper(
         color=(67, 72, 79),
         button=(550, 301, 733, 343),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LEAVE_CONFIRM_CHECK.png',
+        area=(340, 306, 940, 342),
+        search=(320, 286, 960, 362),
+        color=(39, 47, 58),
+        button=(340, 306, 940, 342),
+    ),
 )
 LEAVE_SHOP_CONFIRM = ButtonWrapper(
     name='LEAVE_SHOP_CONFIRM',
@@ -502,7 +508,13 @@ LEAVE_SHOP_CONFIRM = ButtonWrapper(
         color=(43, 70, 101),
         button=(692, 433, 810, 484),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/dimensional_exploration/LEAVE_SHOP_CONFIRM.png',
+        area=(710, 447, 786, 474),
+        search=(690, 427, 806, 494),
+        color=(84, 101, 124),
+        button=(710, 447, 786, 474),
+    ),
 )
 LOBBY_CHECK = ButtonWrapper(
     name='LOBBY_CHECK',

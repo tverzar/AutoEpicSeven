@@ -2,6 +2,7 @@
 
 from dataclasses import asdict, dataclass
 from datetime import datetime
+from difflib import SequenceMatcher
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -92,7 +93,7 @@ def inspect_option_en(choice, raw):
         ("fragments", verbs + r"\s*(\d+)\s*(?:dimensional\s*)?fragments?"),
         ("dice", verbs + r"\s*(\d+)\s*(?:dimensional\s*)?dice"),
         ("loot", r"(?:spend|pay|use|consume|give|lose|sacrifice)\s*(\d+)\s*loot"),
-        ("life", verbs + r"\s*(\d+)\s*(?:points?\s*(?:of\s*)?)?vital\s*signs?"),
+        ("life", verbs + r"\s*(\d+)\s*(?:points?\s*(?:of\s*)?)?vitals?(?:\s*signs?)?\b"),
         ("random_hp_percent", r"(?:decrease|reduce|lower)\s*(?:the\s*)?health\s*of\s*(?:1|one|a)\s*random\s*hero(?:es)?\s*by\s*(\d+)%"),
         ("all_hp_percent", r"(?:decrease|reduce|lower)\s*(?:the\s*)?health\s*of\s*all\s*heroes\s*by\s*(\d+)%"),
     ):
@@ -102,7 +103,7 @@ def inspect_option_en(choice, raw):
         return None
     if re.search(r"\b(?:spend|pay|cost|decrease|reduce|lose|sacrifice|offer|damage|wound|die|dead|death|injur\w*)\b", residual):
         return None
-    if re.search(r"vital\s*signs?(?!\s*(?:restore|recover))", residual):
+    if re.search(r"(?<!restore )(?<!recover )\b(?:\d+ vitals?|vital\s*signs?(?!\s*(?:restore|recover)))", residual):
         return None
     values["battle"] = int(bool(re.search(r"\b(?:battle|fight|challenge)\b", text)))
     cost = EventCost(**values)
@@ -194,6 +195,24 @@ class EventSampler:
         if self.active and self.active["clicked"] and not self.active["advanced"]:
             return self.active["selected_text"]
         return None
+
+    def replaced_options(self, story, choices):
+        """Whether a clicked option set was replaced by the event's next stage.
+
+        Some events chain option sets without narration, so no outcome page
+        confirms the click. Require both the narration and every option to be
+        clearly different; OCR drift of the old screen must not qualify.
+        """
+        active = self.active
+        if not active or not active["clicked"] or active["advanced"] or not story or not choices:
+            return False
+
+        def similar(a, b):
+            return SequenceMatcher(None, normalize(a), normalize(b)).ratio()
+
+        if similar(story, active["story"]) >= 0.6:
+            return False
+        return all(similar(c.text, old) < 0.6 for c in choices for old in active["choices"])
 
     def stable(self, story, choices, balances):
         candidate = (normalize(story), tuple((normalize(c.text), c.available) for c in choices), tuple(balances.items()))

@@ -55,6 +55,8 @@ SCREENS = (
     ('REWARD_LEAVE_CONFIRM', 'de_reward_leave', 'de_shop'),
     ('REWARD_LEAVE_CANCEL', 'de_reward_leave', 'de_shop'),
     ('REVIVE_CHECK', 'de_revive', 'de_roster_down'),
+    ('LEAVE_CONFIRM_CHECK', 'de_leave_shop_confirm', 'de_shop'),
+    ('LEAVE_SHOP_CONFIRM', 'de_leave_shop_confirm', 'de_shop'),
     ('SACRIFICE_CHECK', 'de_sacrifice', 'de_shop'),
     ('SACRIFICE_CONFIRM', 'de_sacrifice', 'de_shop'),
 )
@@ -127,6 +129,83 @@ class WordingTests(unittest.TestCase):
         self.assertEqual(option('Spend 100 Dimensional Fragments to open the chest').tier, 1)
         self.assertEqual(option('Fight the guardian').tier, 6)
         self.assertIsNone(option('Decrease Health of all Heroes by 100%'))
+
+
+class EnglishChainedEventSampleTests(unittest.TestCase):
+    STORY = "As you picked up the ceremonial robe, an unfamiliar energy seeped into your body."
+    OPTIONS = ("Add a red light Decrease Health of all Heroes by 30%",
+               "Push the unfamiliar energy away. Use 1 Vitals",
+               "Throw away everything in your hands. Use 1 Loot")
+
+    def setUp(self):
+        from module.config import server
+        server.set_lang("global_en")
+
+    def choices(self, texts):
+        from tasks.dimensional_exploration.policy import EventChoice
+        return [EventChoice(i, text, False, True) for i, text in enumerate(texts)]
+
+    def test_vitals_is_a_life_cost(self):
+        from tasks.dimensional_exploration.events.sampling import inspect_option
+        option = inspect_option(self.choices(self.OPTIONS)[1])
+        self.assertEqual(option.cost.life, 1)
+
+    def test_last_vitals_is_never_spent(self):
+        from tasks.dimensional_exploration.events.sampling import choose_sample
+        choice = self.choices(self.OPTIONS)[1:2]
+        balances = dict(cores=3, fragments=90, life=1, loot=1, dice=1)
+        self.assertIsNone(choose_sample(choice, balances))
+
+    def test_loot_is_preferred_to_health_and_vitals(self):
+        from tasks.dimensional_exploration.events.sampling import choose_sample
+        balances = dict(cores=3, fragments=90, life=3, loot=1, dice=1)
+        self.assertEqual(choose_sample(self.choices(self.OPTIONS), balances).cost.loot, 1)
+
+    def test_selection_tick_is_recognised_on_any_loot_icon(self):
+        from pathlib import Path
+        from types import SimpleNamespace
+        import cv2
+        from tasks.dimensional_exploration.recognition.vision import ExplorationVision
+        fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "global_en"
+        for name, expected in (("de_sacrifice_selected_arrowhead", True), ("de_sacrifice", False)):
+            image = cv2.cvtColor(cv2.imread(str(fixtures / f"{name}.png")), cv2.COLOR_BGR2RGB)
+            vision = SimpleNamespace(image=image)
+            self.assertEqual(
+                ExplorationVision.sacrifice_check_mark(vision, (662, 150, 746, 234)), expected, name)
+
+    def test_next_stage_releases_the_previous_click(self):
+        import tempfile
+        import numpy as np
+        from tasks.dimensional_exploration.events.sampling import EventSampler
+        first = self.choices(("Take the ceremonial robe.", "Leave the ceremonial robe as it is."))
+        story = "A torn ceremonial robe lies on the floor."
+        image = np.zeros((8, 8, 3), dtype=np.uint8)
+        balances = dict(cores=3, fragments=90, life=2, loot=1, dice=1)
+        with tempfile.TemporaryDirectory() as root:
+            sampler = EventSampler(root)
+            sampler.before(image, story, first, balances, first[0], "sampling", "test")
+            sampler.clicked()
+            self.assertFalse(sampler.replaced_options(story, first))
+            drifted = self.choices(("Take the ceremonial robe", "Leave the ceremonia1 robe as it is"))
+            self.assertFalse(sampler.replaced_options("A torn ceremonial robe lies on the fl0or", drifted))
+            second = self.choices(self.OPTIONS)
+            self.assertTrue(sampler.replaced_options(self.STORY, second))
+            sampler.observe("event_options", image, text=self.STORY, resources=balances)
+            self.assertIsNone(sampler.pending_text(self.STORY))
+
+
+class EnglishEpisodeListViewTests(unittest.TestCase):
+    def test_episode_page_is_recognised_with_the_list_view_active(self):
+        from pathlib import Path
+        import cv2
+        from module.config import server
+        server.set_lang("global_en")
+        from tasks.dungeon.assets.assets_dungeon_configs_episode_entry import EPISODE_CHOOSE
+        fixtures = Path(__file__).resolve().parents[1] / "fixtures" / "global_en"
+        image = cv2.cvtColor(cv2.imread(str(fixtures / "episode_list_view_active.png")), cv2.COLOR_BGR2RGB)
+        self.assertTrue(EPISODE_CHOOSE.match_template(image))
+        other = cv2.cvtColor(cv2.imread(str(fixtures / "de_shop.png")), cv2.COLOR_BGR2RGB)
+        self.assertFalse(EPISODE_CHOOSE.match_template(other))
 
 
 if __name__ == '__main__':

@@ -1,7 +1,7 @@
 from module.base.button import Button, ButtonWrapper
 
 # This file was auto-generated, do not modify it manually. To generate:
-# ``` python -m dev_tools.button_extract ```
+# ``` python -m dev_tools.assets.button_extract ```
 
 CHAPTER_SWITCH_CHECK = ButtonWrapper(
     name='CHAPTER_SWITCH_CHECK',
@@ -15,13 +15,22 @@ CHAPTER_SWITCH_CHECK = ButtonWrapper(
 )
 EPISODE_CHOOSE = ButtonWrapper(
     name='EPISODE_CHOOSE',
-    share=Button(
-        file='./assets/share/dungeon/configs/episode/entry/EPISODE_CHOOSE.png',
-        area=(919, 645, 963, 681),
-        search=(899, 625, 983, 701),
-        color=(77, 67, 68),
-        button=(919, 645, 963, 681),
-    ),
+    share=[
+        Button(
+            file='./assets/share/dungeon/configs/episode/entry/EPISODE_CHOOSE.png',
+            area=(919, 645, 963, 681),
+            search=(899, 625, 983, 701),
+            color=(77, 67, 68),
+            button=(919, 645, 963, 681),
+        ),
+        Button(
+            file='./assets/share/dungeon/configs/episode/entry/EPISODE_CHOOSE.2.png',
+            area=(919, 645, 963, 681),
+            search=(899, 625, 983, 701),
+            color=(60, 103, 129),
+            button=(919, 645, 963, 681),
+        ),
+    ],
 )
 EPISODE_STAGE_SEARCH = ButtonWrapper(
     name='EPISODE_STAGE_SEARCH',

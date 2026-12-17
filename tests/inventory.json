@@ -31614,6 +31614,60 @@
       "reason": "次元探查在英文客户端的画面识别与文本解析回归；使用已保存截图，不连接设备",
       "cases": [
         {
+          "id": "tests.global_en.test_dimensional_exploration_en.EnglishChainedEventSampleTests.test_vitals_is_a_life_cost",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文次元探索连续事件与生命代价"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.EnglishChainedEventSampleTests.test_last_vitals_is_never_spent",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文次元探索连续事件与生命代价"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.EnglishChainedEventSampleTests.test_loot_is_preferred_to_health_and_vitals",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文次元探索连续事件与生命代价"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.EnglishChainedEventSampleTests.test_selection_tick_is_recognised_on_any_loot_icon",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文献祭页面按绿色勾选标记确认选中"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.EnglishEpisodeListViewTests.test_episode_page_is_recognised_with_the_list_view_active",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "列表视图激活时识别主线页面"
+        },
+        {
+          "id": "tests.global_en.test_dimensional_exploration_en.EnglishChainedEventSampleTests.test_next_stage_releases_the_previous_click",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文次元探索连续事件与生命代价"
+        },
+        {
           "id": "tests.global_en.test_dimensional_exploration_en.ScreenTests.test_templates_match_their_screens_only",
           "category": "截图识别",
           "requires_device": false,

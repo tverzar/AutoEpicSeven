@@ -533,6 +533,9 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         # must not become a supposedly free trial on its first frame.
         if not story or not self.sampler.stable(story, observed, balances):
             return False
+        if self.sampler.replaced_options(story, observed):
+            self.sampler.observe("event_options", vision.image,
+                                 text="\n".join([story, *(c.text for c in observed)]), resources=balances)
         selected = choose_sample(observed, balances, self.sampler.visits(story), self.sampler.pending_text(story))
         if selected is not None and (selected.cost.random_hp_percent or selected.cost.all_hp_percent):
             ready, clicked = self.inspect_event_health(vision, observed, story)
