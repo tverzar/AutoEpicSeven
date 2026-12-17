@@ -21,6 +21,7 @@ import module.config.server as server
 from module.exception import RequestHumanTakeover
 from module.execution_progress import report_task_progress
 from module.logger import logger
+from tasks.base.assets.assets_base_page import LOBBY_BACKGROUND
 from tasks.base.ui import UI
 from tasks.base.assets.assets_base_popup import NETWORK_ERROR_ABNORMAL, TOUCH_TO_CLOSE
 from tasks.dimensional_exploration.assets.assets_dimensional_exploration import (
@@ -206,7 +207,9 @@ class DimensionalExploration(StartingStrategyMixin, RestMixin, EventHealthMixin,
         self.device.screenshot()
         if ExplorationVision(self.device.image).state() == "unknown":
             from tasks.base.page import Page, page_combat_common
-            if any(self.ui_page_appear(page) for page in Page.iter_pages()):
+            # A lobby that hid its interface matches no page; ui_ensure reveals it.
+            hidden_lobby = server.lang == 'global_en' and self.appear(LOBBY_BACKGROUND, similarity=0.9)
+            if hidden_lobby or any(self.ui_page_appear(page) for page in Page.iter_pages()):
                 self.ui_ensure(page_combat_common)
         self.explore()
         self.ui_goto_main()
