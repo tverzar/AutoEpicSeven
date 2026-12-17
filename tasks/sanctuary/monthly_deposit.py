@@ -3,6 +3,7 @@
 import cv2
 import numpy as np
 
+from module.config import server
 from tasks.sanctuary.assets.assets_sanctuary_heart_of_eulerbis import (
     CUSTODY,
     DEPOSIT_REWARD_TIER_A,
@@ -122,7 +123,9 @@ def match_duplicate_reward_slot(image, current_tier: str | None, deposit_tiers: 
     if current_tier not in deposit_tiers or not _monthly_frame(image):
         return None
     # The candidate uses an 80-pixel icon while stored rewards use 60 pixels.
-    candidate = cv2.resize(image[306:394, 339:419], (60, 66), interpolation=cv2.INTER_AREA)
+    # The English pedestal draws its icon two pixels lower.
+    top = 308 if server.lang == 'global_en' else 306
+    candidate = cv2.resize(image[top:top + 88, 339:419], (60, 66), interpolation=cv2.INTER_AREA)
     for slot, tier in enumerate(deposit_tiers):
         if tier == current_tier and _reward_icon_matches(candidate, _slot_icon(image, slot, margin=2)):
             return slot

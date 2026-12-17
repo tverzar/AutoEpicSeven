@@ -54,6 +54,13 @@ LOBBY_BACKGROUND = ButtonWrapper(
             color=(61, 40, 27),
             button=(960, 180, 1080, 380),
         ),
+        Button(
+            file='./assets/share/base/page/LOBBY_BACKGROUND.3.png',
+            area=(960, 300, 1075, 405),
+            search=(940, 280, 1095, 425),
+            color=(59, 26, 6),
+            button=(960, 300, 1075, 405),
+        ),
     ],
 )
 MAIN_ARENA_ENTRY = ButtonWrapper(

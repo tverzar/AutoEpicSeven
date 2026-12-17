@@ -1,6 +1,7 @@
 """Heart of Eulerbis monthly sanctuary workflow."""
 import re
 
+from module.config import server
 from module.base.button import ClickButton
 from module.base.timer import Timer
 from module.exception import ScriptError
@@ -148,6 +149,13 @@ class _DuplicateRewardReview:
             return None
         self.draw_timeout.start()
         if self.draw_timeout.reached():
+            last_draw_debited = balance < cost and self.balance_before_click == (balance + cost, cost)
+            if server.lang == 'global_en' and layout in ("full", "not_full") and last_draw_debited:
+                # The last draw can return the very same item. The debit is
+                # exact and nothing is left to spend, so no reward is at risk.
+                logger.info("Monthly: last purify debited, the reward looks unchanged")
+                self.balance_before_click = self.draw_image = self.draw_frame = None
+                return "spent"
             raise ScriptError("Monthly purify debit or new reward could not be confirmed")
         if layout not in ("full", "not_full") or self.balance_before_click != (balance + cost, cost):
             return "pending"
