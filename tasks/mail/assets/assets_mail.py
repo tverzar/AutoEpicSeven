@@ -13,7 +13,13 @@ GOTO_LINK = ButtonWrapper(
         color=(107, 123, 144),
         button=(482, 540, 566, 560),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/GOTO_LINK.png',
+        area=(464, 539, 584, 561),
+        search=(444, 519, 604, 581),
+        color=(84, 103, 127),
+        button=(464, 539, 584, 561),
+    ),
 )
 OCR_REMAINING_MAIL = ButtonWrapper(
     name='OCR_REMAINING_MAIL',
@@ -55,7 +61,13 @@ PREVIEW_LINK_CLOSE = ButtonWrapper(
         color=(125, 125, 125),
         button=(1222, 679, 1242, 699),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/PREVIEW_LINK_CLOSE.png',
+        area=(1221, 678, 1243, 699),
+        search=(1201, 658, 1263, 719),
+        color=(111, 111, 111),
+        button=(1221, 678, 1243, 699),
+    ),
 )
 RECEIVE = ButtonWrapper(
     name='RECEIVE',
@@ -115,7 +127,13 @@ RECEIVE_CONFIRM_LINK = ButtonWrapper(
         color=(111, 132, 113),
         button=(746, 540, 788, 560),
     ),
-    global_en=None,
+    global_en=Button(
+        file='./assets/global_en/mail/RECEIVE_CONFIRM_LINK.png',
+        area=(730, 540, 805, 561),
+        search=(710, 520, 825, 581),
+        color=(90, 115, 92),
+        button=(730, 540, 805, 561),
+    ),
 )
 REMAINING_TIME_ASCENDING = ButtonWrapper(
     name='REMAINING_TIME_ASCENDING',

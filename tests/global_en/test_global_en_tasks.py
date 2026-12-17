@@ -23,6 +23,7 @@ from tasks.knights.assets.assets_knights_activity_weekly_task import RECEIVE as 
 from tasks.knights.donate import parse_donation_quantity, parse_donation_stock  # noqa: E402
 from tasks.mail.assets.assets_mail import RECEIVE as MAIL_RECEIVE  # noqa: E402
 from tasks.mail.assets.assets_mail import RECEIVE_CONFIRM as MAIL_RECEIVE_CONFIRM  # noqa: E402
+from tasks.mail.assets.assets_mail import GOTO_LINK as MAIL_GOTO_LINK, RECEIVE_CONFIRM_LINK as MAIL_CONFIRM_LINK  # noqa: E402
 from tasks.login.assets.assets_login_popup import CHECK_IN_CONFIRM  # noqa: E402
 from tasks.mail.mail import Mail, OcrMailRemainingTime  # noqa: E402
 from tasks.dungeon.assets.assets_dungeon_action import COMBAT_RESULT_CONFIRM  # noqa: E402
@@ -55,6 +56,9 @@ class GlobalEnTemplateTests(unittest.TestCase):
     def test_mail_text_letter_receive_confirm(self):
         self.assertTrue(MAIL_RECEIVE_CONFIRM.match_template(load('mail_receive_confirm_text')))
         self.assertFalse(MAIL_RECEIVE_CONFIRM.match_template(load('mailbox')))
+        link = load('mail_receive_confirm_link')
+        self.assertTrue(MAIL_GOTO_LINK.match_template(link))
+        self.assertTrue(MAIL_CONFIRM_LINK.match_template(link))
 
     def test_mail_receive(self):
         self.assert_only_on(MAIL_RECEIVE, 'mailbox', ('knights_aid', 'secret_shop'))
