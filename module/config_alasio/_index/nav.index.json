@@ -116,6 +116,15 @@
         "zh-TW": "寵物禮物設定"
       }
     },
+    "card-Reputation-Reputation": {
+      "scheduler": true,
+      "i18n": {
+        "zh-CN": "声望",
+        "en-US": "Reputation",
+        "ja-JP": "名声",
+        "zh-TW": "聲望"
+      }
+    },
     "card-JourneyCheckIn-JourneyCheckIn": {
       "scheduler": true,
       "i18n": {

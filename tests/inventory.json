@@ -31244,6 +31244,15 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "独立临时数据库验证活动拆分时保留已保存开关、调度与历史记录，后续修改不被旧值覆盖"
+        },
+        {
+          "id": "tests.core.test_alasio_merge.AlasioMergeTests.test_reputation_is_wired_into_alasio_menu_and_sqlite",
+          "category": "规则",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "独立临时数据库验证活动拆分时保留已保存开关、调度与历史记录，后续修改不被旧值覆盖"
         }
       ]
     },

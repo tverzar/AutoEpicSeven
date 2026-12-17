@@ -2350,6 +2350,26 @@
       }
     }
   },
+  "Reputation": {
+    "_info": {
+      "zh-CN": {
+        "name": "声望",
+        "help": "在菜单的声望页逐个标签点击“全部领取”，领取成就奖励。"
+      },
+      "en-US": {
+        "name": "Reputation",
+        "help": "Claim the Reputation achievement rewards from the menu, tab by tab, with Receive All."
+      },
+      "ja-JP": {
+        "name": "名声",
+        "help": "メニューの名声ページで各タブの「全て受け取る」を押し、実績報酬を受け取ります。"
+      },
+      "zh-TW": {
+        "name": "聲望",
+        "help": "在選單的聲望頁逐個標籤點擊「全部領取」，領取成就獎勵。"
+      }
+    }
+  },
   "Pets": {
     "_info": {
       "zh-CN": {"name": "宠物商店", "help": ""},

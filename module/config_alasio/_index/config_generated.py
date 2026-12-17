@@ -74,6 +74,9 @@ class ConfigGenerated(AlasioConfigBase):
     # Scheduler: "aes.AesScheduler"
     PetsGift: "daily.PetsGift"
 
+    # ----- Reputation -----
+    # Scheduler: "aes.AesScheduler"
+
     # ----- JourneyCheckIn -----
     # Scheduler: "aes.AesScheduler"
     JourneyCheckIn: "daily.JourneyCheckIn"

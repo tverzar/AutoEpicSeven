@@ -48,4 +48,11 @@ class AesIndexGenerator(IndexGenerator):
                     text = legacy.get(group, {}).get(arg)
                     if isinstance(text, dict):
                         deep_set(data, [group, arg, language], legacy_row(text))
+            reputation = legacy.get('Task', {}).get('Reputation')
+            if isinstance(reputation, dict):
+                deep_set(
+                    data,
+                    ['Reputation', '_info', language],
+                    {'name': reputation.get('name', ''), 'help': reputation.get('help', '')},
+                )
         return data

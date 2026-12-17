@@ -71,6 +71,12 @@
     "ja-JP": "ペットギフト",
     "zh-TW": "寵物禮物"
   },
+  "Reputation": {
+    "zh-CN": "声望",
+    "en-US": "Reputation",
+    "ja-JP": "名声",
+    "zh-TW": "聲望"
+  },
   "JourneyCheckIn": {
     "zh-CN": "旅途记录每日签到",
     "en-US": "Record of the Journey",

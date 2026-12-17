@@ -90,6 +90,15 @@ PetsGift:
       task: PetsGift
       group: Scheduler
 
+Reputation:
+  groups:
+    Scheduler: AesScheduler
+  displays:
+  - info: Reputation
+    groups:
+      task: Reputation
+      group: Scheduler
+
 JourneyCheckIn:
   groups:
     Scheduler: AesScheduler

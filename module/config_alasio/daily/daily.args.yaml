@@ -412,6 +412,8 @@ ActivityRuntime:
 
 SanctuaryDaily: null
 
+Reputation: null
+
 Pets:
   args:
     AutoReleaseLowGrade: false

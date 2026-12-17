@@ -725,6 +725,37 @@
       }
     }
   },
+  "card-Reputation-Reputation": {
+    "_info": {"group": "Reputation", "arg": "_info", "card": "card-Reputation-Reputation"},
+    "Scheduler": {
+      "Enable": {
+        "task": "Reputation",
+        "group": "Scheduler",
+        "arg": "Enable",
+        "cls": "AesScheduler",
+        "dt": "enable",
+        "value": false,
+        "option": ["true", "false"]
+      },
+      "NextRun": {
+        "task": "Reputation",
+        "group": "Scheduler",
+        "arg": "NextRun",
+        "cls": "AesScheduler",
+        "dt": "datetime",
+        "value": "2020-01-01T00:00:00Z"
+      },
+      "ServerUpdate": {
+        "task": "Reputation",
+        "group": "Scheduler",
+        "arg": "ServerUpdate",
+        "cls": "AesScheduler",
+        "i18ngroup": "AesScheduler",
+        "dt": "input",
+        "value": "02:00"
+      }
+    }
+  },
   "card-JourneyCheckIn-JourneyCheckIn": {
     "_info": {"group": "JourneyCheckIn", "arg": "_info", "card": "card-JourneyCheckIn-JourneyCheckIn"},
     "Scheduler": {

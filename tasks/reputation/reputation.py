@@ -21,6 +21,7 @@ RECEIVE_ALL_CLICK = ClickButton((1040, 640, 1230, 684), name='REPUTATION_RECEIVE
 
 
 class Reputation(UI):
+    TASK_NAME = "Reputation"
     TAB_SETTLE_SECONDS = 1.2
     POPUP_WAIT_SECONDS = 3
     MAX_PRESSES_PER_TAB = 20
@@ -81,5 +82,5 @@ class Reputation(UI):
         total = sum(self._claim_tab(tab) for tab in REPUTATION_TABS)
         logger.info(f'Reputation: {total} claim press(es)')
         self.ui_goto(page_main, skip_first_screenshot=True)
-        self.config.task_delay(server_update=True)
+        self.task_config.task_delay(server_update=True)
         return True

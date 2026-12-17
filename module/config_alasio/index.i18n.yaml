@@ -80,6 +80,11 @@ queue:
     en-US: Pet Gift
     ja-JP: ペットギフト
     zh-TW: 寵物禮物
+  Reputation:
+    zh-CN: 声望
+    en-US: Reputation
+    ja-JP: 名声
+    zh-TW: 聲望
   SecretShop:
     zh-CN: 秘密商店
     en-US: Secret Shop

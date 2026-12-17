@@ -222,3 +222,44 @@ class AlasioMergeTests(unittest.TestCase):
         loaded = self.adapter.read_file(name)
         self.assertFalse(deep_get(loaded, 'LimitedActivity.Scheduler.Enable'))
         self.assertTrue(deep_get(loaded, 'LimitedActivity.LimitedActivity.GetFreeGacha'))
+
+    def test_reputation_is_wired_into_alasio_menu_and_sqlite(self):
+        import json
+
+        root = Path(__file__).resolve().parents[2] / 'module' / 'config_alasio'
+        load = lambda path: json.loads((root / path).read_text(encoding='utf-8'))
+        nav = load('_index/nav.index.json')
+        queue = load('_index/queue.index.json')
+        config = load('_index/config.index.json')
+        tasks = load('_index/task.index.json')
+        daily_config = load('daily/daily_config.json')
+        daily_i18n = load('daily/daily_i18n.json')
+
+        card = nav['daily']['card-Reputation-Reputation']
+        self.assertTrue(card['scheduler'])
+        self.assertEqual(card['i18n']['en-US'], 'Reputation')
+        self.assertEqual(queue['Reputation']['en-US'], 'Reputation')
+        self.assertIn('Reputation', config['daily']['config']['task'])
+        self.assertEqual(tasks['Reputation']['group']['Scheduler']['task'], 'Reputation')
+        fields = daily_config['card-Reputation-Reputation']
+        self.assertEqual(fields['_info']['group'], 'Reputation')
+        self.assertEqual(fields['Scheduler']['Enable']['task'], 'Reputation')
+        self.assertEqual(fields['Scheduler']['Enable']['dt'], 'enable')
+        self.assertEqual(fields['Scheduler']['NextRun']['task'], 'Reputation')
+        self.assertEqual(fields['Scheduler']['ServerUpdate']['task'], 'Reputation')
+        reputation_i18n = daily_i18n['Reputation']['_info']['en-US']
+        self.assertEqual(reputation_i18n['name'], 'Reputation')
+        self.assertIn('Receive All', reputation_i18n['help'])
+
+        due = datetime(2026, 12, 20, 2, 30)
+        self.adapter._persist(self.name, {
+            'Reputation.Scheduler.Enable': True,
+            'Reputation.Scheduler.NextRun': due,
+            'Reputation.Scheduler.ServerUpdate': '04:15',
+        })
+        loaded = AesSqliteAdapter().read_file(self.name)
+        self.assertTrue(deep_get(loaded, 'Reputation.Scheduler.Enable'))
+        self.assertEqual(deep_get(loaded, 'Reputation.Scheduler.NextRun'), due)
+        self.assertEqual(deep_get(loaded, 'Reputation.Scheduler.ServerUpdate'), '04:15')
+        reopened = AesSqliteAdapter().read_file(self.name)
+        self.assertEqual(deep_get(reopened, 'Reputation.Scheduler.NextRun'), due)
