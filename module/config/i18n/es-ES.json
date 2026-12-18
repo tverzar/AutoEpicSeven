@@ -941,6 +941,10 @@
       "name": "Cantidad de combate rapido",
       "help": "La prioridad diaria divide las partidas según los objetivos y después completa la cantidad fija restante. Si se agota antes de llegar a 100 de actividad, espera si otras tareas de hoy pueden cubrir la diferencia; de lo contrario, añade las partidas necesarias solo con recursos disponibles."
     },
+    "UseBackgroundBattling": {
+      "name": "Usar combate en segundo plano",
+      "help": "Activado: combate en segundo plano y luego combates rápidos. Desactivado: solo combates rápidos."
+    },
     "RepeatCombatLeifCount": {
       "name": "Hojas de vida a gastar",
       "help": "Cantidad de hojas de vida que se permite gastar. Agotamiento la calcula automáticamente a partir de la energía actual. La cacería dimensional consume 2 hojas por combate. Se usan al menos 2; los valores impares mayores se redondean hacia abajo al número par anterior. Las unidades de repetición y las partidas rápidas conservan cantidades restantes separadas. Las repeticiones diarias adicionales solo usan energía disponible y nunca aumentan este límite de hojas de Leif."

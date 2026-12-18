@@ -1402,6 +1402,24 @@
         "help": "開啟每日優先時依缺口分批，完成每日後繼續剩餘固定次數。原次數用完仍不足100活躍時，其他當日任務能補足就等，否則允許追加；追加僅使用現有資源。"
       }
     },
+    "UseBackgroundBattling": {
+      "zh-CN": {
+        "name": "使用后台战斗",
+        "help": "开启：使用游戏的后台战斗（服务器重复），之后再用快速战斗。关闭：仅快速战斗。"
+      },
+      "en-US": {
+        "name": "Use Background Battling",
+        "help": "On: use the game's Background Battling (server repeat) with the gear settings below, then quick battles. Off: quick battles only."
+      },
+      "ja-JP": {
+        "name": "バックグラウンド戦闘を使用",
+        "help": "オン：バックグラウンド戦闘を使用してからクイック戦闘。オフ：クイック戦闘のみ。"
+      },
+      "zh-TW": {
+        "name": "使用後台戰鬥",
+        "help": "開啟：使用遊戲的後台戰鬥（伺服器重複），之後再用快速戰鬥。關閉：僅快速戰鬥。"
+      }
+    },
     "RepeatCombatLeifCount": {
       "zh-CN": {
         "name": "托管消耗生命之叶数量",

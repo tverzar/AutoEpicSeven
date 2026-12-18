@@ -343,6 +343,7 @@ Combat:
     value: Daily
     option: [ Daily, Burnout ]
   FastCombatCount: 10
+  UseBackgroundBattling: true
   RepeatCombatLeifCount: 1
   RepeatCombatPrioritizeStamina: true
   RepeatCombatGearMode:

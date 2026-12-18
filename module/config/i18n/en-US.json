@@ -941,6 +941,10 @@
       "name": "Fast Combat Count",
       "help": "Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
     },
+    "UseBackgroundBattling": {
+      "name": "Use Background Battling",
+      "help": "On: use the game's Background Battling (server repeat) with the gear settings below, then quick battles. Off: quick battles only."
+    },
     "RepeatCombatLeifCount": {
       "name": "Leifs to Spend",
       "help": "The number of Leifs allowed to be spent. Burnout calculates it automatically from current Energy. Dimensional Hunt costs 2 Leifs per run. Use at least 2; larger odd values are rounded down to an even number. Repeat units and fast runs keep separate remaining allowances. Additional daily repeat units use owned stamina only and never increase this Leif allowance."

@@ -73,6 +73,16 @@ class CombatScreenTests(unittest.TestCase):
         self.assertTrue(CombatRepeatMixin._uses_server_repeat_combat(None))
 
 
+    def test_background_battling_setting(self):
+        from types import SimpleNamespace
+        task = SimpleNamespace(task_config=SimpleNamespace(Combat=SimpleNamespace(UseBackgroundBattling=False)))
+        self.assertFalse(CombatRepeatMixin._use_background_battling(task))
+        task.task_config.Combat.UseBackgroundBattling = True
+        self.assertTrue(CombatRepeatMixin._use_background_battling(task))
+        # An older config without the option keeps background battling on.
+        task.task_config.Combat = SimpleNamespace()
+        self.assertTrue(CombatRepeatMixin._use_background_battling(task))
+
     def test_gear_settings_window_values(self):
         image = cv2.cvtColor(cv2.imread(str(FIXTURES / 'combat_gear_settings.png')), cv2.COLOR_BGR2RGB)
         for button, name, expected in (

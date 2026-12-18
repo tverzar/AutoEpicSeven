@@ -242,6 +242,7 @@ Combat:
       - TRACES_OF_BRILLIANCE
     FastCombat: true
     FastCombatCount: 10
+    UseBackgroundBattling: true
     RepeatCombatCount:
       value: 5
       hide: true

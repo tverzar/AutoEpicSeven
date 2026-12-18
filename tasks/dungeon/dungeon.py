@@ -567,7 +567,10 @@ class Combat(
         repeat_combat_planned = True
         repeat_combat_started = False
         server_repeat_requested = self._uses_server_repeat_combat()
-        server_repeat_available = server_repeat_requested
+        background_battling_off = (
+            server_repeat_requested and not self._use_background_battling()
+        )
+        server_repeat_available = server_repeat_requested and not background_battling_off
 
         logger.attr("CombatDomain", domain)
         logger.attr("CombatElement", self._combat_element())
@@ -578,7 +581,10 @@ class Combat(
         logger.attr("CombatFastCombatAllowed", fast_combat_allowed)
         logger.attr("CombatFastCombatSelected", fast_combat_selected)
         logger.attr("CombatFastCombatCount", self._combat_fast_count())
-        if self._uses_server_repeat_combat():
+        if background_battling_off:
+            logger.info("Combat: background battling is off, use quick battles only")
+            repeat_combat_planned = False
+        elif self._uses_server_repeat_combat():
             logger.attr(
                 "CombatRepeatCombatLeifCount",
                 "stamina // 80"
@@ -605,7 +611,11 @@ class Combat(
         prepare_resources = None
         current_stamina = None
         if success:
-            if server_repeat_requested:
+            if background_battling_off:
+                prepare_resources = self._update_standard_prepare_resource_snapshot(
+                    skip_first_screenshot=True
+                )
+            elif server_repeat_requested:
                 prepare_resources = self._update_prepare_resource_snapshot(
                     skip_first_screenshot=True
                 )
@@ -672,6 +682,16 @@ class Combat(
             and not server_repeat_available
             and not fast_combat_selected
         ):
+            if background_battling_off:
+                logger.warning(
+                    "Combat: background battling is off and quick battles cannot run, nothing to do"
+                )
+                self._combat_runtime_clear()
+                if self._leave_to_main(skip_first_screenshot=True):
+                    self._combat_delay_after_settled()
+                    return True
+                self.task_config.task_delay(success=False)
+                return False
             # A locked repeat button only permits the fast-only branch when
             # fast combat is actually usable. Exhausted/disabled fast combat
             # must not silently mark an unperformed farming task as complete.

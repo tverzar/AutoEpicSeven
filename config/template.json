@@ -329,6 +329,7 @@
       "FastCombat": true,
       "BurnoutMode": "Daily",
       "FastCombatCount": 10,
+      "UseBackgroundBattling": true,
       "RepeatCombatLeifCount": 1,
       "RepeatCombatPrioritizeStamina": true,
       "RepeatCombatGearMode": "Extract",

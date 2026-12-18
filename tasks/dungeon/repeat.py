@@ -175,6 +175,9 @@ class CombatRepeatMixin(TaskConfigMixin):
     def _uses_server_repeat_combat(self) -> bool:
         return server.lang in ("cn", "global_cn", "global_en")
 
+    def _use_background_battling(self) -> bool:
+        return bool(getattr(self.task_config.Combat, "UseBackgroundBattling", True))
+
     def _repeat_leif_step(self) -> int:
         if self._dungeon_domain() == "Hunt" and self._combat_grade() == "Dimensional":
             return 2

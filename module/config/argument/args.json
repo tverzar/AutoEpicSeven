@@ -1467,6 +1467,10 @@
         "type": "input",
         "value": 10
       },
+      "UseBackgroundBattling": {
+        "type": "checkbox",
+        "value": true
+      },
       "RepeatCombatLeifCount": {
         "type": "input",
         "value": 1

@@ -133,6 +133,7 @@ class Combat(a.GroupBase):
     Episode4Material: LITERAL_Combat_Episode4Material = 'BREATH_OF_KARMA'
     FastCombat: bool = True
     FastCombatCount: int = 10
+    UseBackgroundBattling: bool = True
     RepeatCombatCount: int = 5
     RepeatCombatLeifCount: int = 1
     RepeatCombatPrioritizeStamina: bool = True

@@ -1142,6 +1142,13 @@
         "dt": "input-int",
         "value": 10
       },
+      "UseBackgroundBattling": {
+        "task": "Combat",
+        "group": "Combat",
+        "arg": "UseBackgroundBattling",
+        "dt": "checkbox",
+        "value": true
+      },
       "RepeatCombatLeifCount": {
         "task": "Combat",
         "group": "Combat",

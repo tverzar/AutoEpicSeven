@@ -157,6 +157,7 @@ class GeneratedConfig:
     Combat_FastCombat = True
     Combat_BurnoutMode = 'Daily'  # Daily, Burnout
     Combat_FastCombatCount = 10
+    Combat_UseBackgroundBattling = True
     Combat_RepeatCombatLeifCount = 1
     Combat_RepeatCombatPrioritizeStamina = True
     Combat_RepeatCombatGearMode = 'Extract'  # Sell, Extract
