@@ -18,7 +18,8 @@ from tasks.dungeon.assets import assets_dungeon_fast_combat as FAST  # noqa: E40
 from tasks.dungeon.assets import assets_dungeon_repeat_battle as BATTLE  # noqa: E402
 from tasks.dungeon.assets import assets_dungeon_repeat_common as COMMON  # noqa: E402
 from tasks.dungeon.assets import assets_dungeon_repeat_settlement as SETTLEMENT  # noqa: E402
-from tasks.dungeon.repeat import CombatRepeatMixin  # noqa: E402
+from tasks.dungeon.assets.assets_dungeon_repeat_gear import OCR_EQUIPMENT_SCORE, OCR_HERO_SPEED, OCR_LEGENDARY_SPEED  # noqa: E402
+from tasks.dungeon.repeat import CombatRepeatMixin, RepeatCombatDigit  # noqa: E402
 from tasks.dungeon.repeat_progress import read_repeat_combat_progress  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parents[1] / 'fixtures' / 'global_en'
@@ -71,6 +72,54 @@ class CombatScreenTests(unittest.TestCase):
     def test_english_client_uses_background_battling(self):
         self.assertTrue(CombatRepeatMixin._uses_server_repeat_combat(None))
 
+
+    def test_gear_settings_window_values(self):
+        image = cv2.cvtColor(cv2.imread(str(FIXTURES / 'combat_gear_settings.png')), cv2.COLOR_BGR2RGB)
+        for button, name, expected in (
+            (OCR_EQUIPMENT_SCORE, 'score', 30),
+            (OCR_HERO_SPEED, 'hero', 3),
+            (OCR_LEGENDARY_SPEED, 'epic', 4),
+        ):
+            with self.subTest(slider=name):
+                self.assertEqual(expected, RepeatCombatDigit(button, lang='en', name=name).ocr_single_line(image))
+
+    def test_hero_speed_slider_never_clicks_the_filter_toggle(self):
+        # The first dot of the Hero speed slider sits at x=423, but a click left of x=424
+        # toggles the Hero filter in the English window.
+        points = CombatRepeatMixin._repeat_slider_points('hero_speed')
+        self.assertEqual(3, len(points))
+        for point in points:
+            self.assertGreaterEqual(point.area[0], 424, point.name)
+        self.assertLessEqual(points[-1].area[2], 564)
+        # The first dot of the Equipment score slider (value 22) is not reachable left of x=318.
+        score = CombatRepeatMixin._repeat_slider_points('equipment_score')
+        self.assertEqual(6, len(score))
+        self.assertGreaterEqual(score[0].area[0], 318)
+        try:
+            server.set_lang('global_cn')
+            self.assertEqual(421, CombatRepeatMixin._repeat_slider_points('hero_speed')[0].area[0])
+        finally:
+            server.set_lang('global_en')
+
+    def test_disabled_toggle_does_not_loop_forever(self):
+        class Stub(CombatRepeatMixin):
+            def __init__(self):
+                self.clicks = 0
+                self.device = type('D', (), {'click': lambda d, b: setattr(self, 'clicks', self.clicks + 1)})()
+
+            def match_color(self, button, threshold=0):
+                return button == 'off'
+
+            def interval_is_reached(self, *a, **k):
+                return True
+
+            def interval_reset(self, *a, **k):
+                pass
+
+        stub = Stub()
+        results = [stub._ensure_repeat_toggle(True, 'on', 'off', 'owned energy') for _ in range(6)]
+        self.assertEqual([False, False, False, True, True, True], results)
+        self.assertEqual(3, stub.clicks)
 
 if __name__ == '__main__':
     unittest.main()

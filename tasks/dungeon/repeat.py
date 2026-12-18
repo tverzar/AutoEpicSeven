@@ -153,6 +153,7 @@ class CombatRepeatMixin(TaskConfigMixin):
     REPEAT_SETTING_COLOR_THRESHOLD = 12
     REPEAT_AVAILABILITY_COLOR_THRESHOLD = 8
     REPEAT_SLIDER_MAX_PASSES = 2
+    REPEAT_TOGGLE_MAX_CLICKS = 3
     REPEAT_FINISH_BUFFER_MINUTES = 1
 
     # The slider assets are deliberately cropped to the narrow safe tracks.
@@ -165,6 +166,11 @@ class CombatRepeatMixin(TaskConfigMixin):
         "hero_speed": (HERO_SPEED_SLIDER, 5, 6, 3),
         "legendary_speed": (LEGENDARY_SPEED_SLIDER, 5, 4, 4),
     }
+
+    # The English window reacts to a click on the first dot of these sliders only from x=424 (Hero speed) and
+    # x=318 (Equipment score).
+    # A click on x<=423 toggles the Hero filter instead, and a disabled filter ignores the slider.
+    REPEAT_SLIDER_LEFT_INSET_EN = {"hero_speed": 9, "equipment_score": 9}
 
     def _uses_server_repeat_combat(self) -> bool:
         return server.lang in ("cn", "global_cn", "global_en")
@@ -306,10 +312,18 @@ class CombatRepeatMixin(TaskConfigMixin):
         if self.match_color(expected, threshold=self.REPEAT_SETTING_COLOR_THRESHOLD):
             return True
         if self.match_color(opposite, threshold=self.REPEAT_SETTING_COLOR_THRESHOLD):
+            attempts = self.__dict__.setdefault("_repeat_toggle_attempts", {})
+            if attempts.get(label, 0) >= self.REPEAT_TOGGLE_MAX_CLICKS:
+                # The game greys a toggle out when its condition is not met, for example the owned
+                # energy option with little energy left. A disabled box looks like an unchecked one.
+                logger.warning(f"Combat: {label} did not change after {attempts[label]} clicks, "
+                               "the game disabled it; keep its current value")
+                return True
             if self.interval_is_reached(opposite, interval=1):
                 logger.info(f"Combat: set {label}={enabled}")
                 self.device.click(opposite)
                 self.interval_reset(opposite, interval=1)
+                attempts[label] = attempts.get(label, 0) + 1
             return False
         return False
 
@@ -333,6 +347,8 @@ class CombatRepeatMixin(TaskConfigMixin):
     @classmethod
     def _repeat_slider_points(cls, key: str) -> list[ClickButton]:
         slider, left_inset, right_inset, count = cls.REPEAT_SLIDER_GEOMETRY[key]
+        if server.lang == "global_en":
+            left_inset = cls.REPEAT_SLIDER_LEFT_INSET_EN.get(key, left_inset)
         x1, y1, x2, y2 = slider.area
         start = x1 + left_inset
         end = x2 - right_inset
@@ -591,6 +607,7 @@ class CombatRepeatMixin(TaskConfigMixin):
         duration_retry = Timer(3, count=8).clear()
         stage = "open"
         slider_scan: dict[str, int] = {}
+        self._repeat_toggle_attempts = {}
         self._repeat_combat_estimated_duration = timedelta()
         self._repeat_combat_prepared_leif_count = 0
         requested_leif_count = (

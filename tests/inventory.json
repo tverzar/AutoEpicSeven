@@ -31915,6 +31915,33 @@
           "fixtures": [],
           "status": "已纳入",
           "reason": "英文客户端体力刷取"
+        },
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_gear_settings_window_values",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
+        },
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_hero_speed_slider_never_clicks_the_filter_toggle",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
+        },
+        {
+          "id": "tests.global_en.test_combat_en.CombatScreenTests.test_disabled_toggle_does_not_loop_forever",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端体力刷取"
         }
       ]
     },
