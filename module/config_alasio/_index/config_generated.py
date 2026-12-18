@@ -27,6 +27,7 @@ class ConfigGenerated(AlasioConfigBase):
     # ----- Alas -----
     Game: "aes.Game"
     Notifications: "aes.Notifications"
+    AppUpdate: "aes.AppUpdate"
 
     # ----- Restart -----
     # Scheduler: "aes.AesScheduler"

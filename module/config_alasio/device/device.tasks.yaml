@@ -34,3 +34,6 @@ DevicePage:
                 WhenTaskQueueEmpty,
               ],
           }
+    - info: AboutUpdates
+      groups:
+        - { task: Alas, group: AppUpdate, args: [Version, Mode] }

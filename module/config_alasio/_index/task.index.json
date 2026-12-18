@@ -23,7 +23,8 @@
   "Alas": {
     "group": {
       "Game": {"file": "aes/aes_model.py", "cls": "Game", "task": "Alas"},
-      "Notifications": {"file": "aes/aes_model.py", "cls": "Notifications", "task": "Alas"}
+      "Notifications": {"file": "aes/aes_model.py", "cls": "Notifications", "task": "Alas"},
+      "AppUpdate": {"file": "aes/aes_model.py", "cls": "AppUpdate", "task": "Alas"}
     },
     "config": {"task": ["Alas"], "group": []}
   },
@@ -262,6 +263,7 @@
       "Optimization": {"file": "alasio/device_model.py", "cls": "Optimization", "task": "Device"},
       "Game": {"file": "aes/aes_model.py", "cls": "Game", "task": "Alas"},
       "Notifications": {"file": "aes/aes_model.py", "cls": "Notifications", "task": "Alas"},
+      "AppUpdate": {"file": "aes/aes_model.py", "cls": "AppUpdate", "task": "Alas"},
       "Gold": {"file": "dashboard/dashboard_model.py", "cls": "Gold", "task": "Dashboard"},
       "Skystone": {"file": "dashboard/dashboard_model.py", "cls": "Skystone", "task": "Dashboard"},
       "Stamina": {"file": "dashboard/dashboard_model.py", "cls": "Stamina", "task": "Dashboard"},

@@ -143,6 +143,17 @@
           "close_emulator"
         ]
       }
+    },
+    "AppUpdate": {
+      "Mode": {
+        "type": "select",
+        "value": "notify",
+        "option": [
+          "notify",
+          "install",
+          "never"
+        ]
+      }
     }
   },
   "Restart": {

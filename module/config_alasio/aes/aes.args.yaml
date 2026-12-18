@@ -22,6 +22,18 @@ Notifications:
   args:
     SystemNotification: false
 
+AppUpdate:
+  args:
+    Version:
+      value: 0.0.4
+      dt: static
+    Mode:
+      value: notify
+      option:
+      - notify
+      - install
+      - never
+
 AesScheduler:
   parent: SchedulerUedit
   args:

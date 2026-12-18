@@ -31608,6 +31608,167 @@
       ]
     },
     {
+      "source": "tests/core/test_app_update.py",
+      "business": "版本显示与更新检查",
+      "status": "已纳入",
+      "reason": "版本号、GitHub 发布检查与代码更新包安装回归；不连接设备也不访问网络",
+      "cases": [
+        {
+          "id": "tests.core.test_app_update.VersionTests.test_version_is_declared_everywhere",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.VersionTests.test_parse",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.ReleaseTests.test_update_asset_is_found",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.ReleaseTests.test_drafts_and_prereleases_are_ignored",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.ReleaseTests.test_archive_paths_are_restricted",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_notify_logs_the_link",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_up_to_date",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_never_does_not_contact_github",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_checks_are_throttled",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_network_failure_is_not_fatal",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_install_mode",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_git_checkout_is_never_overwritten",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.RunCheckTests.test_restart_hint_after_an_update",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.InstallTests.test_files_are_replaced_and_user_data_is_kept",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.InstallTests.test_bad_checksum_changes_nothing",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.InstallTests.test_unexpected_path_changes_nothing",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        },
+        {
+          "id": "tests.core.test_app_update.InstallTests.test_release_without_checksum_is_refused",
+          "category": "配置与状态",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "版本与更新"
+        }
+      ]
+    },
+    {
       "source": "tests/global_en/test_redeem_code_en.py",
       "business": "英文客户端礼包码",
       "status": "已纳入",

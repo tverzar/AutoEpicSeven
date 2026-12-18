@@ -13,6 +13,7 @@ Alas:
       - EmulatorInfo
       - Error
       - Optimization
+      - AppUpdate
     Restart:
       - Scheduler
 

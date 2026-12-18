@@ -25,6 +25,9 @@
       "ScreenshotInterval": 0.2,
       "CombatScreenshotInterval": 1.0,
       "WhenTaskQueueEmpty": "goto_main"
+    },
+    "AppUpdate": {
+      "Mode": "notify"
     }
   },
   "Restart": {

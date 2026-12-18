@@ -283,6 +283,19 @@
       "help": "發生無法處理的例外或需要業務提醒時，傳送遠端通知。相容單一管道寫法，也可使用清單設定多個管道；系統通知由獨立開關控制。設定方法：https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Onepush-configuration-%5BCN%5D"
     }
   },
+  "AppUpdate": {
+    "_info": {
+      "name": "AppUpdate._info.name",
+      "help": "AppUpdate._info.help"
+    },
+    "Mode": {
+      "name": "AppUpdate.Mode.name",
+      "help": "AppUpdate.Mode.help",
+      "notify": "notify",
+      "install": "install",
+      "never": "never"
+    }
+  },
   "Optimization": {
     "_info": {
       "name": "優化設定",

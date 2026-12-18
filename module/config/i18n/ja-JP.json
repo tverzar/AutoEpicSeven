@@ -283,6 +283,19 @@
       "help": "処理できないエラーやタスクのリマインダーを通知します。単一チャネルの設定、または複数チャネルの設定リストを使用できます。システム通知は別のスイッチで設定します。設定方法：https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Onepush-configuration-%5BEN%5D"
     }
   },
+  "AppUpdate": {
+    "_info": {
+      "name": "AppUpdate._info.name",
+      "help": "AppUpdate._info.help"
+    },
+    "Mode": {
+      "name": "AppUpdate.Mode.name",
+      "help": "AppUpdate.Mode.help",
+      "notify": "notify",
+      "install": "install",
+      "never": "never"
+    }
+  },
   "Optimization": {
     "_info": {
       "name": "最適化設定",

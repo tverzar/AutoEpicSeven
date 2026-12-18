@@ -283,6 +283,19 @@
       "help": "发生无法处理的异常或需要业务提醒时，发送远程通知。兼容单渠道写法，也可使用列表配置多个渠道；系统通知由独立开关控制。配置方法：https://github.com/LmeSzinc/AzurLaneAutoScript/wiki/Onepush-configuration-%5BCN%5D"
     }
   },
+  "AppUpdate": {
+    "_info": {
+      "name": "AppUpdate._info.name",
+      "help": "AppUpdate._info.help"
+    },
+    "Mode": {
+      "name": "AppUpdate.Mode.name",
+      "help": "AppUpdate.Mode.help",
+      "notify": "notify",
+      "install": "install",
+      "never": "never"
+    }
+  },
   "Optimization": {
     "_info": {
       "name": "优化设置",

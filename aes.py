@@ -23,6 +23,22 @@ def _artena_idle_enabled(config):
 class AutoEpicSeven(AzurLaneAutoScript):
     MANUAL_TOOL_TASKS = ManualConfig.MANUAL_TOOL_TASKS
 
+    def loop(self):
+        self.check_app_update()
+        return super().loop()
+
+    def check_app_update(self):
+        """Log the version and look for a newer release; never stops the scheduler."""
+        try:
+            from module.app_update import parse_version, run_check
+            from module.logger import logger
+            from module.version import __version__
+
+            run_check(str(getattr(self.config, "AppUpdate_Mode", "notify")), logger, parse_version(__version__))
+        except Exception as exc:
+            from module.logger import logger
+            logger.warning(f"Update check failed: {exc}")
+
     def consume_manual_task(self):
         from module.config.config import name_to_function
 

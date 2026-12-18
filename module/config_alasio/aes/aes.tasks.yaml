@@ -3,6 +3,7 @@ Alas:
   groups:
     Game:
     Notifications:
+    AppUpdate:
   displays:
     - { group: Game, args: [GameLanguage] }
 

@@ -78,5 +78,25 @@
         "help": "調整截圖頻率、任務緩衝和佇列結束行為。"
       }
     }
+  },
+  "AboutUpdates": {
+    "_info": {
+      "zh-CN": {
+        "name": "Version and Updates",
+        "help": "Shows the installed version and checks GitHub releases for a newer one when the scheduler starts."
+      },
+      "en-US": {
+        "name": "Version and Updates",
+        "help": "Shows the installed version and checks GitHub releases for a newer one when the scheduler starts."
+      },
+      "ja-JP": {
+        "name": "Version and Updates",
+        "help": "Shows the installed version and checks GitHub releases for a newer one when the scheduler starts."
+      },
+      "zh-TW": {
+        "name": "Version and Updates",
+        "help": "Shows the installed version and checks GitHub releases for a newer one when the scheduler starts."
+      }
+    }
   }
 }

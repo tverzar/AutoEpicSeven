@@ -78,6 +78,7 @@ SANCTUARY_MODULES = (
     "tests.global_en.test_automaton_tower_en",
     "tests.global_en.test_combat_en",
     "tests.global_en.test_redeem_code_en",
+    "tests.core.test_app_update",
     "tests.global_en.test_dimensional_exploration_en",
     "tests.global_en.test_reputation",
     "tests.sanctuary.test_monthly_reminder",

@@ -36,6 +36,9 @@ class GeneratedConfig:
     Error_SystemNotification = False
     Error_OnePushConfig = 'provider: null'
 
+    # Group `AppUpdate`
+    AppUpdate_Mode = 'notify'  # notify, install, never
+
     # Group `Optimization`
     Optimization_ScreenshotInterval = 0.3
     Optimization_CombatScreenshotInterval = 1.0

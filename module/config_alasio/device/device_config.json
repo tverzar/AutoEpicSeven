@@ -167,5 +167,26 @@
         "option": ["stay_there", "goto_main", "stop_game", "stop_device"]
       }
     }
+  },
+  "card-DevicePage-AboutUpdates": {
+    "_info": {"group": "AboutUpdates", "arg": "_info", "card": "card-DevicePage-AboutUpdates"},
+    "AppUpdate": {
+      "Version": {
+        "task": "Alas",
+        "group": "AppUpdate",
+        "arg": "Version",
+        "dt": "static",
+        "value": "0.0.4",
+        "option": ["0.0.4"]
+      },
+      "Mode": {
+        "task": "Alas",
+        "group": "AppUpdate",
+        "arg": "Mode",
+        "dt": "select",
+        "value": "notify",
+        "option": ["notify", "install", "never"]
+      }
+    }
   }
 }

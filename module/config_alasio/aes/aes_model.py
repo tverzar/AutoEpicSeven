@@ -23,6 +23,15 @@ class Notifications(a.GroupBase):
     SystemNotification: bool = False
 
 
+LITERAL_AppUpdate_Version = t.Literal['0.0.4']
+LITERAL_AppUpdate_Mode = t.Literal['notify', 'install', 'never']
+
+
+class AppUpdate(a.GroupBase):
+    Version: LITERAL_AppUpdate_Version = '0.0.4'
+    Mode: LITERAL_AppUpdate_Mode = 'notify'
+
+
 class AesScheduler(a.SchedulerUedit):
     ServerUpdate: str = '02:00'
 
