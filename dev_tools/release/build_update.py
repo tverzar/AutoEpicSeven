@@ -8,6 +8,7 @@ The version comes from ``module/version.py`` at the chosen ref.
 """
 import argparse
 import hashlib
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -25,7 +26,7 @@ def main():
 
     text = subprocess.run(["git", "show", f"{args.ref}:module/version.py"], cwd=ROOT, check=True,
                           capture_output=True, text=True).stdout
-    version = text.split('"')[1]
+    version = re.search(r"__version__\s*=\s*\"([^\"]+)\"", text).group(1)
     out = Path(args.out) / f"AES-en-v{version}-update.zip"
     out.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["git", "archive", "--format=zip", "-o", str(out), args.ref, *ALLOWED_TOP, *ALLOWED_FILES],
