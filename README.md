@@ -9,14 +9,14 @@ developed and tested for the English global client only.
 
 No Python, Git or Node.js needed. Windows x64.
 
-1. Download [AES-en-v0.0.4-x64.zip](https://github.com/tverzar/AutoEpicSeven/releases/download/AES-en-v0.0.4/AES-en-v0.0.4-x64.zip)
+1. Download [AES-en-v0.0.5-x64.zip](https://github.com/tverzar/AutoEpicSeven/releases/download/AES-en-v0.0.5/AES-en-v0.0.5-x64.zip)
    (about 900 MB), or see [all releases](https://github.com/tverzar/AutoEpicSeven/releases).
 2. Unzip it to a new folder.
 3. Run `toolkit\WebApp\AES.exe`.
 4. If it asks for a password: `epicseven7` (change it in `config\deploy.yaml`).
 5. Set your emulator address on the **Device** page. The game must be in English, 1280x720.
 
-Auto update is disabled on purpose: the upstream update would replace the English support.
+Alasio's own updater is disabled on purpose (the upstream update would replace the English support). The fork has its own check, see below.
 
 ## What works on the English client
 
@@ -31,6 +31,7 @@ Auto update is disabled on purpose: the upstream update would replace the Englis
 - Dimensional Exploration
 - Stamina farming (Hunt and Spirit Altar) and Automaton Tower
 - Coupon codes: enter them in Daily → Redeem Gift Codes
+- Version and updates: Device page, bottom card. The app checks GitHub releases and shows a link or installs the small code update
 
 ## Known limitations
 
