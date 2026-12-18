@@ -9,7 +9,7 @@ developed and tested for the English global client only.
 
 No Python, Git or Node.js needed. Windows x64.
 
-1. Download [AES-en-v0.0.3-x64.zip](https://github.com/tverzar/AutoEpicSeven/releases/download/AES-en-v0.0.3/AES-en-v0.0.3-x64.zip)
+1. Download [AES-en-v0.0.4-x64.zip](https://github.com/tverzar/AutoEpicSeven/releases/download/AES-en-v0.0.4/AES-en-v0.0.4-x64.zip)
    (about 900 MB), or see [all releases](https://github.com/tverzar/AutoEpicSeven/releases).
 2. Unzip it to a new folder.
 3. Run `toolkit\WebApp\AES.exe`.
@@ -29,10 +29,12 @@ Auto update is disabled on purpose: the upstream update would replace the Englis
 - Events: Golden Destiny, Artena's Idle Forge, Shadow Company
 - Story progression: battles, cutscenes, moving to the next chapter
 - Dimensional Exploration
+- Stamina farming (Hunt and Spirit Altar) and Automaton Tower
+- Coupon codes: enter them in Daily → Redeem Gift Codes
 
 ## Known limitations
 
-- Not supported on the English client: stamina farming, Automaton Tower, redeem codes.
+- Stamina farming does not cover Episode, Side Story and Urgent Tasks. Automaton Tower takes the level you chose in game and the first offered Device, and does not refill stamina with Leif.
 - Not yet verified in live runs: buying bookmarks in Secret Shop, the final pet release click,
   the Arena rank-up screen, the "Date Changed" dialog.
 - Story progression will not start if a locked stage is selected. Select an available stage first.
