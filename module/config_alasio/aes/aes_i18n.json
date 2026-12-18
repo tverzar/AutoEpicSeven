@@ -158,28 +158,28 @@
         "name": "Installed version",
         "help": "The release this folder was built from. New releases: https://github.com/tverzar/AutoEpicSeven/releases",
         "option_i18n": {
-          "0.0.5": "0.0.5"
+          "0.0.6": "0.0.6"
         }
       },
       "en-US": {
         "name": "Installed version",
         "help": "The release this folder was built from. New releases: https://github.com/tverzar/AutoEpicSeven/releases",
         "option_i18n": {
-          "0.0.5": "0.0.5"
+          "0.0.6": "0.0.6"
         }
       },
       "ja-JP": {
         "name": "Installed version",
         "help": "The release this folder was built from. New releases: https://github.com/tverzar/AutoEpicSeven/releases",
         "option_i18n": {
-          "0.0.5": "0.0.5"
+          "0.0.6": "0.0.6"
         }
       },
       "zh-TW": {
         "name": "Installed version",
         "help": "The release this folder was built from. New releases: https://github.com/tverzar/AutoEpicSeven/releases",
         "option_i18n": {
-          "0.0.5": "0.0.5"
+          "0.0.6": "0.0.6"
         }
       }
     },
