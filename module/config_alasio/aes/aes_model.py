@@ -23,12 +23,12 @@ class Notifications(a.GroupBase):
     SystemNotification: bool = False
 
 
-LITERAL_AppUpdate_Version = t.Literal['0.0.7']
+LITERAL_AppUpdate_Version = t.Literal['0.0.8']
 LITERAL_AppUpdate_Mode = t.Literal['notify', 'install', 'never']
 
 
 class AppUpdate(a.GroupBase):
-    Version: LITERAL_AppUpdate_Version = '0.0.7'
+    Version: LITERAL_AppUpdate_Version = '0.0.8'
     Mode: LITERAL_AppUpdate_Mode = 'notify'
 
 
