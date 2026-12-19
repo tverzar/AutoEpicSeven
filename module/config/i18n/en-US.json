@@ -663,7 +663,7 @@
     },
     "ClaimWeeklyBattleRewards": {
       "name": "Claim Weekly Battle Rewards",
-      "help": "After NPC arena farming, claim weekly battle rewards before leaving arena."
+      "help": "After the arena battles, claim weekly battle rewards before leaving arena."
     },
     "ClaimBattlePassRewards": {
       "name": "Read Battle Pass Level and Claim Rewards",
@@ -692,17 +692,17 @@
     },
     "NPCCombatFastBattle": {
       "name": "Use Fast Battle",
-      "help": "Prefer fast battle mode for NPC fights."
+      "help": "Prefer fast battle mode for arena fights."
     },
     "BurnoutMode": {
       "name": "Execution Mode",
-      "help": "Daily fixed count challenges the configured number of NPCs. Burnout mode spends every available flag, then runs again when flags naturally refill (1 per hour, cap 5). Requires \"Farm NPC\" to be enabled. Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only.",
+      "help": "Daily fixed count fights the configured number of arena battles. Burnout mode spends every available flag, then runs again when flags naturally refill (1 per hour, cap 5). Requires \"Automatic Arena Battles\" to be enabled. Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only.",
       "Daily": "Daily Fixed Count",
       "Burnout": "Burnout Mode"
     },
     "NPCCombatCount": {
-      "name": "NPC Battle Count",
-      "help": "Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
+      "name": "Arena Battle Count",
+      "help": "How many arena battles to fight per day (NPC or real opponents, see Opponent Type). Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
     }
   },
   "StoreDaily": {
