@@ -40,6 +40,30 @@ class TestMailAssets(unittest.TestCase):
 
 
 class TestMailParsing(unittest.TestCase):
+    def test_collect_all_mail_ignores_the_expiry_threshold(self):
+        from types import SimpleNamespace
+
+        def check(collect_all, state):
+            mail = SimpleNamespace(_collect_all_mail=lambda: collect_all, _mail_threshold=lambda: "1d")
+            return Mail._is_within_threshold(mail, state)
+
+        week = MailRemainingState(raw_text="7d", normalized_text="7d", unit="d", value=7, valid=True)
+        unlimited = MailRemainingState(raw_text="x", normalized_text="x", valid=True, unlimited=True)
+        unreadable = MailRemainingState(raw_text="", normalized_text="")
+        self.assertFalse(check(False, week))
+        self.assertFalse(check(False, unlimited))
+        self.assertTrue(check(True, week))
+        self.assertTrue(check(True, unlimited))
+        self.assertFalse(check(True, unreadable))
+
+    def test_collect_all_mail_follows_the_setting(self):
+        from types import SimpleNamespace
+
+        task = SimpleNamespace(task_config=SimpleNamespace(Mail=SimpleNamespace(CollectAll=True)))
+        self.assertTrue(Mail._collect_all_mail(task))
+        task.task_config.Mail = SimpleNamespace()
+        self.assertFalse(Mail._collect_all_mail(task))
+
     def test_parse_remaining_mail_count_text_from_plain_label(self):
         state = Mail._parse_remaining_mail_count_text("剩余12封")
         assert state.valid is True

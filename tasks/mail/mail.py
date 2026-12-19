@@ -157,6 +157,9 @@ class Mail(UI):
     def _mail_threshold(self) -> str:
         return self.task_config.Mail.CollectWithin
 
+    def _collect_all_mail(self) -> bool:
+        return bool(getattr(self.task_config.Mail, "CollectAll", False))
+
     @staticmethod
     def _button_available(button) -> bool:
         for trial in (server.lang, "share", "cn"):
@@ -420,6 +423,9 @@ class Mail(UI):
         )
 
     def _is_within_threshold(self, state: MailRemainingState) -> bool:
+        if self._collect_all_mail():
+            # Any mail with a readable remaining time, including unlimited ones.
+            return state.valid
         if not state.valid or state.unlimited:
             return False
 
@@ -722,7 +728,7 @@ class Mail(UI):
                 return True
 
             state = self._ocr_top_remaining_state()
-            if not state.valid or state.unlimited:
+            if not state.valid or (state.unlimited and not self._collect_all_mail()):
                 self.ui_goto(page_main, skip_first_screenshot=True)
                 self._schedule_after_ineligible(state)
                 return True

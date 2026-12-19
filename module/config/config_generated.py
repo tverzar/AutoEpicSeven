@@ -51,6 +51,7 @@ class GeneratedConfig:
     MissionReward_DailyBudget = {}
 
     # Group `Mail`
+    Mail_CollectAll = False
     Mail_CollectWithin = '1d'  # 1h, 1d
     Mail_LastCheckAt = datetime.datetime(2020, 1, 1, 0, 0)
     Mail_LastRemainingText = None

@@ -30,6 +30,7 @@ RedeemCodeRuntime:
 
 Mail:
   args:
+    CollectAll: false
     CollectWithin:
       value: 1d
       option:

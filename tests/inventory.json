@@ -10000,6 +10000,30 @@
           "original_source": "test/test_mail.py"
         },
         {
+          "id": "tests.core.test_mail.TestMailParsing.test_collect_all_mail_ignores_the_expiry_threshold",
+          "original_id": "test.test_mail.TestMailParsing.test_parse_remaining_mail_count_text_from_plain_label",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "原断言迁移；模拟输入或既有资产，不代表实机截图验证",
+          "input_kind": "mock_or_rule",
+          "original_source": "test/test_mail.py"
+        },
+        {
+          "id": "tests.core.test_mail.TestMailParsing.test_collect_all_mail_follows_the_setting",
+          "original_id": "test.test_mail.TestMailParsing.test_parse_remaining_mail_count_text_from_plain_label",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "原断言迁移；模拟输入或既有资产，不代表实机截图验证",
+          "input_kind": "mock_or_rule",
+          "original_source": "test/test_mail.py"
+        },
+        {
           "id": "tests.core.test_mail.TestMailParsing.test_parse_remaining_mail_count_text_from_plain_label",
           "original_id": "test.test_mail.TestMailParsing.test_parse_remaining_mail_count_text_from_plain_label",
           "category": "规则测试",

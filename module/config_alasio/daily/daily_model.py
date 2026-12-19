@@ -28,6 +28,7 @@ LITERAL_Mail_CollectWithin = t.Literal['1h', '1d']
 
 
 class Mail(a.GroupBase):
+    CollectAll: bool = False
     CollectWithin: LITERAL_Mail_CollectWithin = '1d'
     LastCheckAt: a.T_DATETIME = a.DEFAULT_TIME
     LastRemainingText: str = ''

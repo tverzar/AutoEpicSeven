@@ -345,6 +345,10 @@
       "name": "Ajustes de correo por vencer",
       "help": "Ordena el buzón por el tiempo restante mostrado y recoge correos próximos a vencer. El juego redondea la visualización a horas o días enteros, por lo que los umbrales de 1 hora y 1 día equivalen aproximadamente a 2 horas y 2 días reales."
     },
+    "CollectAll": {
+      "name": "Recoger todo el correo",
+      "help": "Activado: recoge todos los correos con recompensa, no solo los que están por caducar. Desactivado: solo según el umbral de abajo."
+    },
     "CollectWithin": {
       "name": "Recoger correos que muestren",
       "help": "Este umbral se basa en el tiempo restante que muestra el juego. '1 hora' equivale aproximadamente a 2 horas reales y '1 día' a unos 2 días reales antes del vencimiento.",

@@ -77,6 +77,13 @@
       }
     },
     "Mail": {
+      "CollectAll": {
+        "task": "Mail",
+        "group": "Mail",
+        "arg": "CollectAll",
+        "dt": "checkbox",
+        "value": false
+      },
       "CollectWithin": {
         "task": "Mail",
         "group": "Mail",

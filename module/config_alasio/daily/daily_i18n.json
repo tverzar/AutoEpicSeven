@@ -150,6 +150,24 @@
         "help": "依顯示剩餘時間升序檢查信箱，領取即將過期的郵件。遊戲顯示按整小時/整天取整，因此 1 小時/1 天檔位實際約等於 2 小時/2 天內過期。"
       }
     },
+    "CollectAll": {
+      "zh-CN": {
+        "name": "收取全部邮件",
+        "help": "开启：收取所有带奖励的邮件，而不只是临近过期的邮件。关闭：只按下方阈值收取。"
+      },
+      "en-US": {
+        "name": "Collect All Mail",
+        "help": "On: collect every mail that has a reward, not only mails close to expiration. Off: only the mails set below."
+      },
+      "ja-JP": {
+        "name": "すべてのメールを受け取る",
+        "help": "オン：期限が近いメールだけでなく、報酬のあるメールをすべて受け取ります。オフ：下のしきい値のみ。"
+      },
+      "zh-TW": {
+        "name": "收取全部郵件",
+        "help": "開啟：收取所有帶獎勵的郵件，而不只是臨近過期的郵件。關閉：只按下方門檻收取。"
+      }
+    },
     "CollectWithin": {
       "zh-CN": {
         "name": "收取显示剩余多久的邮件",

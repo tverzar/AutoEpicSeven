@@ -261,6 +261,10 @@
       }
     },
     "Mail": {
+      "CollectAll": {
+        "type": "checkbox",
+        "value": false
+      },
       "CollectWithin": {
         "type": "select",
         "value": "1d",

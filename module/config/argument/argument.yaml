@@ -112,6 +112,7 @@ MissionReward:
     value: {}
 
 Mail:
+  CollectAll: false
   CollectWithin:
     value: 1d
     option: [ 1h, 1d ]
