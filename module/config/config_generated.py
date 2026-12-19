@@ -270,6 +270,7 @@ class GeneratedConfig:
     ActivityRuntime_FreeGacha20CheckedAt = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `RedeemCode`
+    RedeemCode_UseAnnouncedCodes = True
     RedeemCode_Codes = None
 
     # Group `RedeemCodeRuntime`

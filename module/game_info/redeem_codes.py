@@ -26,7 +26,10 @@ class RedeemCode:
         receipt = results.get(self.code, {})
         if self.server == SERVER_FAMILY_CN:
             return receipt.get("status") in ("success", "already_redeemed", "manual")
-        return receipt.get("oversea_checked") is True
+        # A code the bot submitted is shown as done, like one the player ticked by hand.
+        if "oversea_checked" in receipt:
+            return receipt["oversea_checked"] is True
+        return receipt.get("status") in ("success", "already_redeemed")
 
     def needs_redemption(self, results: dict) -> bool:
         # A confirmed invalid CN code stays unchecked, but the worker must

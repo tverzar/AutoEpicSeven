@@ -16,6 +16,7 @@ class MissionReward(a.GroupBase):
 
 
 class RedeemCode(a.GroupBase):
+    UseAnnouncedCodes: bool = True
     Codes: str = ''
 
 

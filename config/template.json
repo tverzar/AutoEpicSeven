@@ -74,6 +74,7 @@
       "ServerUpdate": "02:00"
     },
     "RedeemCode": {
+      "UseAnnouncedCodes": true,
       "Codes": null
     },
     "RedeemCodeRuntime": {

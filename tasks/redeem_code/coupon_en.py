@@ -137,9 +137,27 @@ class CouponRedeemMixin:
         logger.warning("RedeemCode: timed out closing the coupon form")
         return False
 
+    def _announced_codes(self) -> tuple[str, ...]:
+        """Active global codes found in the official STOVE announcements."""
+        if not getattr(self.task_config.RedeemCode, "UseAnnouncedCodes", True):
+            return ()
+        try:
+            from module.game_info.coupon_feed import refresh
+            from module.game_info.redeem_codes import load_redeem_codes
+
+            refresh(log=logger.info)
+            return tuple(row.code for row in load_redeem_codes() if row.server == "OVERSEA")
+        except Exception as exc:
+            logger.warning(f"RedeemCode: could not read the announced codes: {exc}")
+            return ()
+
     def _run_global_en(self) -> bool:
         config = self.task_config
         codes = parse_coupon_codes(config.RedeemCode.Codes)
+        for code in self._announced_codes():
+            if code not in codes:
+                logger.info(f"RedeemCode: announced code {code}")
+                codes += (code,)
         results = config.read_receipt("RedeemCodeRuntime", "Results", default={})
         pending = [
             code for code in codes

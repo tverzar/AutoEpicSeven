@@ -1432,6 +1432,10 @@
       "name": "Canjear códigos de regalo",
       "help": "Comprueba a diario los códigos activos de la versión china y canjea los que este perfil aún no ha procesado."
     },
+    "UseAnnouncedCodes": {
+      "name": "Usar códigos de los anuncios",
+      "help": "Canjea también los códigos globales activos de los anuncios oficiales de STOVE (se ven en Overview). Solo cliente inglés."
+    },
     "Codes": {
       "name": "Códigos de cupón",
       "help": "Solo para el cliente en inglés. Escribe los códigos separados por espacios o saltos de línea. Cada código se envía una sola vez."

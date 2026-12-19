@@ -545,6 +545,7 @@ ActivityRuntime:
     value: 2020-01-01 00:00:00
 
 RedeemCode:
+  UseAnnouncedCodes: true
   Codes:
     type: textarea
     value: ''

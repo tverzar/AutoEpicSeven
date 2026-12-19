@@ -36,6 +36,7 @@ class CouponTests(unittest.TestCase):
         self.task.ui_goto = MagicMock()
         self.task._open_coupon_form = MagicMock(return_value=True)
         self.task._close_coupon_windows = MagicMock(return_value=True)
+        self.task._announced_codes = MagicMock(return_value=())
 
     def test_templates_match_their_screens(self):
         for button, shown, absent in (
@@ -70,6 +71,35 @@ class CouponTests(unittest.TestCase):
         args = self.task.task_config.write_receipt.call_args.args
         self.assertEqual(('NEW',), args[2])
         self.assertEqual('success', args[3]['status'])
+
+    def test_announced_codes_are_added_once(self):
+        self.task.task_config.RedeemCode.Codes = 'MINE ANN'
+        self.task._announced_codes = MagicMock(return_value=('ANN', 'DONE', 'FRESH'))
+        self.task._submit_coupon = MagicMock(return_value='The coupon has been redeemed.')
+        self.assertTrue(self.task._run_global_en())
+        self.assertEqual(['MINE', 'ANN', 'FRESH'], [c.args[0] for c in self.task._submit_coupon.call_args_list])
+
+    def test_announced_codes_follow_the_setting(self):
+        from unittest.mock import patch
+        row = MagicMock(server='OVERSEA', code='ANN')
+        cn = MagicMock(server='CN', code='CNONLY')
+        with patch('module.game_info.coupon_feed.refresh'), \
+                patch('module.game_info.redeem_codes.load_redeem_codes', return_value=(row, cn)):
+            task = CouponRedeemMixin()
+            task.task_config = MagicMock()
+            task.task_config.RedeemCode.UseAnnouncedCodes = True
+            self.assertEqual(('ANN',), task._announced_codes())
+            task.task_config.RedeemCode.UseAnnouncedCodes = False
+            self.assertEqual((), task._announced_codes())
+
+    def test_a_submitted_code_is_shown_as_redeemed(self):
+        from module.game_info.redeem_codes import RedeemCode
+        from datetime import datetime
+        code = RedeemCode('ANN', 'OVERSEA', datetime(2030, 1, 1))
+        self.assertTrue(code.is_redeemed({'ANN': {'status': 'success'}}))
+        self.assertTrue(code.is_redeemed({'ANN': {'status': 'already_redeemed'}}))
+        self.assertFalse(code.is_redeemed({'ANN': {'status': 'success', 'oversea_checked': False}}))
+        self.assertFalse(code.is_redeemed({}))
 
     def test_nothing_pending_does_not_touch_the_game(self):
         self.task.task_config.RedeemCode.Codes = 'DONE'

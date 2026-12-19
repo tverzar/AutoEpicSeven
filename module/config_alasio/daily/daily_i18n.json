@@ -74,6 +74,24 @@
         "help": "每天檢查官方公告庫，兌換目前設定尚未處理的有效中國伺服器禮包碼。"
       }
     },
+    "UseAnnouncedCodes": {
+      "zh-CN": {
+        "name": "使用公告中的兑换码",
+        "help": "同时兑换官方 STOVE 公告中的有效国际服兑换码（在概览页显示）。仅英文客户端。"
+      },
+      "en-US": {
+        "name": "Use codes from announcements",
+        "help": "Also redeem the active global codes found in the official STOVE announcements (shown on the Overview page). English client only."
+      },
+      "ja-JP": {
+        "name": "告知のコードを使用",
+        "help": "STOVE公式告知にある有効なグローバル版コードも交換します（概要ページに表示）。英語クライアントのみ。"
+      },
+      "zh-TW": {
+        "name": "使用公告中的兌換碼",
+        "help": "同時兌換官方 STOVE 公告中的有效國際服兌換碼（顯示於概覽頁）。僅英文客戶端。"
+      }
+    },
     "Codes": {
       "zh-CN": {
         "name": "礼包码",

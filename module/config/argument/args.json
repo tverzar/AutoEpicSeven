@@ -318,6 +318,10 @@
       }
     },
     "RedeemCode": {
+      "UseAnnouncedCodes": {
+        "type": "checkbox",
+        "value": true
+      },
       "Codes": {
         "type": "textarea",
         "value": ""

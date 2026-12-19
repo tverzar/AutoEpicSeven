@@ -31893,6 +31893,33 @@
           "reason": "英文客户端礼包码"
         },
         {
+          "id": "tests.global_en.test_redeem_code_en.CouponTests.test_announced_codes_are_added_once",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端礼包码"
+        },
+        {
+          "id": "tests.global_en.test_redeem_code_en.CouponTests.test_announced_codes_follow_the_setting",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端礼包码"
+        },
+        {
+          "id": "tests.global_en.test_redeem_code_en.CouponTests.test_a_submitted_code_is_shown_as_redeemed",
+          "category": "流程回放",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "英文客户端礼包码"
+        },
+        {
           "id": "tests.global_en.test_redeem_code_en.CouponTests.test_nothing_pending_does_not_touch_the_game",
           "category": "流程回放",
           "requires_device": false,

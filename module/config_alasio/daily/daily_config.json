@@ -118,6 +118,13 @@
       }
     },
     "RedeemCode": {
+      "UseAnnouncedCodes": {
+        "task": "RedeemCode",
+        "group": "RedeemCode",
+        "arg": "UseAnnouncedCodes",
+        "dt": "checkbox",
+        "value": true
+      },
       "Codes": {
         "task": "RedeemCode",
         "group": "RedeemCode",

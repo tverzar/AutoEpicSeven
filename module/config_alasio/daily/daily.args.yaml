@@ -15,6 +15,7 @@ MissionReward:
 
 RedeemCode:
   args:
+    UseAnnouncedCodes: true
     Codes:
       value: ''
       dt: textarea
