@@ -65,6 +65,7 @@ class ArteraIdleForge(UI):
             if self._is_event_page():
                 return True
         self.ui_goto(page_main, skip_first_screenshot=True)
+        entry_attempts = 0
         timeout = Timer(self.OPEN_TIMEOUT_SECONDS, count=120).start()
         while 1:
             self.device.screenshot()
@@ -76,7 +77,14 @@ class ArteraIdleForge(UI):
                 return True
             if self._handle_lobby_ui_hidden():
                 continue
-            if self.appear_then_click(ARTERA_IDLE_FORGE_ENTRY, interval=1.5):
+            if self.appear(ARTERA_IDLE_FORGE_ENTRY, interval=1.5):
+                # The lobby sometimes ignores plain taps on this icon; every
+                # other attempt is a short press instead.
+                entry_attempts += 1
+                if entry_attempts % 2 == 0:
+                    self.device.long_click(ARTERA_IDLE_FORGE_ENTRY, duration=(0.25, 0.35))
+                else:
+                    self.device.click(ARTERA_IDLE_FORGE_ENTRY)
                 logger.info("ArteraIdleForge: clicked lobby entry")
                 continue
             if timeout.reached():
