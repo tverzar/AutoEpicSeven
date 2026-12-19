@@ -10146,6 +10146,18 @@
           "input_kind": "mock_or_rule"
         },
         {
+          "id": "tests.game_info.test_game_info.CatalogTests.test_english_calendar_titles",
+          "original_id": "test.test_game_info.CatalogTests.test_server_cap_override_and_default_outside_season",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "原断言迁移；模拟输入或既有资产，不代表实机截图验证",
+          "input_kind": "mock_or_rule",
+          "original_source": "test/test_game_info.py"
+        },
+        {
           "id": "tests.game_info.test_game_info.CatalogTests.test_server_cap_override_and_default_outside_season",
           "original_id": "test.test_game_info.CatalogTests.test_server_cap_override_and_default_outside_season",
           "category": "规则测试",

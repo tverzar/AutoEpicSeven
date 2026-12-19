@@ -47,7 +47,7 @@ def _translations(lang):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def _calendar(root, now, labels):
+def _calendar(root, now, labels, lang='zh-CN'):
     try:
         periods = load_info(root / 'module' / 'game_info' / 'data.yaml').periods
     except (OSError, ValueError):
@@ -71,7 +71,7 @@ def _calendar(root, now, labels):
         if period.inferred:
             parts.append(labels['Estimated'])
         return {
-            'title': period.name,
+            'title': period.display_name(lang),
             'detail': ' · '.join(parts),
             'start_epoch_ms': int(period.start.timestamp() * 1000),
             'end_epoch_ms': int(period.end.timestamp() * 1000),
@@ -189,7 +189,7 @@ def sections(root, lang, *, config_name=None):
     return {'sections': [
         {'title': texts['MenuDevelop']['ActivityCalendar'],
          'timezone_offset_minutes': int(now.utcoffset().total_seconds() // 60),
-         'groups': _calendar(root, now, texts['ActivityCalendar'])},
+         'groups': _calendar(root, now, texts['ActivityCalendar'], lang)},
         {'title': texts['MenuDevelop']['RedeemCodes'], 'groups': codes},
     ]}
 

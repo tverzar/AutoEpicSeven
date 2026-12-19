@@ -77,6 +77,18 @@ class RedeemCodesTests(unittest.TestCase):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_english_calendar_titles(self):
+        from module.game_info.dashboard import sections
+        root = Path(__file__).resolve().parents[2]
+        info = catalog.load_info(root / "module" / "game_info" / "data.yaml")
+        self.assertTrue(all(period.name_en for period in info.periods))
+        titles = {
+            lang: {row["title"] for group in sections(root, lang)["sections"][0]["groups"] for row in group["rows"]}
+            for lang in ("en-US", "zh-CN")
+        }
+        self.assertFalse([t for t in titles["en-US"] if any("\u4e00" <= c <= "\u9fff" for c in t)])
+        self.assertTrue(any("\u4e00" <= c <= "\u9fff" for t in titles["zh-CN"] for c in t))
+
     def test_server_cap_override_and_default_outside_season(self):
         info = parse(document(cn_values={"max_level": 42}))
         self.assertEqual(info.level_cap("arena_pass", "CN", NOW), 42)

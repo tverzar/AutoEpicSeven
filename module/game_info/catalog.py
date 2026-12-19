@@ -36,6 +36,11 @@ class GamePeriod:
     values: Mapping
     source: str
     inferred: bool = False
+    name_en: str = ""
+
+    def display_name(self, lang: str) -> str:
+        """English interface shows the English title when one is recorded."""
+        return self.name_en if lang == "en-US" and self.name_en else self.name
 
     @property
     def grace_start(self) -> datetime | None:
@@ -168,7 +173,7 @@ def parse_info(text: str) -> GameInfo:
     periods, ids = [], set()
     for event in data["events"]:
         _mapping(event, "event")
-        _keys(event, ("id", "kind", "name", "source", "start", "end", "oversea_start", "oversea_end",
+        _keys(event, ("id", "kind", "name", "name_en", "source", "start", "end", "oversea_start", "oversea_end",
                       "cn_start", "cn_end", "values", "cn_values"), "event")
         event_id = _identifier(event.get("id"))
         if event_id in ids:
@@ -176,6 +181,7 @@ def parse_info(text: str) -> GameInfo:
         ids.add(event_id)
         kind = _identifier(event.get("kind"))
         name = _text(event.get("name"), f"{event_id}.name")
+        name_en = _text(event["name_en"], f"{event_id}.name_en") if "name_en" in event else ""
         source = _text(event.get("source"), f"{event_id}.source")
         common = dict(_values(event.get("values", {})))
         cn_values = dict(_values(event.get("cn_values", {})))
@@ -219,7 +225,7 @@ def parse_info(text: str) -> GameInfo:
             if values.get("grace_days", 0) >= (window["end"] - window["start"]) / timedelta(days=1):
                 raise ValueError(f"grace_days must leave time to play: {event_id}/{family}")
             periods.append(GamePeriod(event_id, kind, name, family, window["start"], window["end"],
-                                      MappingProxyType(values), source, inferred and family == "CN"))
+                                      MappingProxyType(values), source, inferred and family == "CN", name_en))
     # A category describes one version of a feature per server. Ambiguous
     # overlaps must fail validation rather than depend on YAML ordering.
     for index, first in enumerate(periods):
