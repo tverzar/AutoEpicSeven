@@ -10126,6 +10126,76 @@
       "migration_batch": "20261002-1",
       "cases": [
         {
+          "id": "tests.game_info.test_coupon_feed.ParseTests.test_developer_mail_and_event_formats",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_coupon_feed.ParseTests.test_text_without_a_code_or_period_is_ignored",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_coupon_feed.ParseTests.test_html_is_reduced_to_text",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_coupon_feed.RefreshTests.test_new_codes_are_cached_and_not_fetched_twice",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_coupon_feed.RefreshTests.test_check_is_throttled",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_coupon_feed.RefreshTests.test_network_failure_keeps_the_cache",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
+          "id": "tests.game_info.test_coupon_feed.RefreshTests.test_cached_codes_appear_in_the_public_list",
+          "category": "规则测试",
+          "requires_device": false,
+          "has_automatic_assertion": true,
+          "fixtures": [],
+          "status": "已纳入",
+          "reason": "按区服展示已生效且截止时间明确的兑换码",
+          "input_kind": "mock_or_rule"
+        },
+        {
           "id": "tests.game_info.test_game_info.RedeemCodesTests.test_only_confirmed_active_codes_are_shown_for_each_server",
           "category": "规则测试",
           "requires_device": false,

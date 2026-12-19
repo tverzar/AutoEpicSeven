@@ -58,8 +58,14 @@ def load_redeem_codes(
         raise TypeError("Expected an object containing a codes list")
 
     now = aware_time(now)
+    entries = list(data["codes"])
+    if Path(path).resolve() == Path(REDEEM_CODES_PATH).resolve():
+        # Codes read from the official announcements by the running app win over the bundled list.
+        from module.game_info.coupon_feed import feed_records
+
+        entries += feed_records()
     records = {}
-    for entry in data["codes"]:
+    for entry in entries:
         if not isinstance(entry, dict):
             continue
         code, server = entry.get("code"), entry.get("server")

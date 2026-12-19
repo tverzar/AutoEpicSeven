@@ -25,6 +25,7 @@ class AutoEpicSeven(AzurLaneAutoScript):
 
     def loop(self):
         self.check_app_update()
+        self.check_coupon_feed()
         return super().loop()
 
     def check_app_update(self):
@@ -38,6 +39,18 @@ class AutoEpicSeven(AzurLaneAutoScript):
         except Exception as exc:
             from module.logger import logger
             logger.warning(f"Update check failed: {exc}")
+
+    def check_coupon_feed(self):
+        """Read new global coupon codes from the official announcements; never stops the scheduler."""
+        try:
+            from module.game_info.coupon_feed import refresh
+            from module.logger import logger
+
+            if str(getattr(self.config, "AppUpdate_Mode", "notify")) != "never":
+                refresh(log=logger.info)
+        except Exception as exc:
+            from module.logger import logger
+            logger.warning(f"Coupon list update failed: {exc}")
 
     def consume_manual_task(self):
         from module.config.config import name_to_function

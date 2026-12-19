@@ -112,6 +112,7 @@ CORE_MODULES = (
     "tests.core.test_mail",
     "tests.core.test_login_domain_popup",
     "tests.core.test_login_update",
+    "tests.game_info.test_coupon_feed",
     "tests.game_info.test_game_info",
     "tests.game_info.test_game_info_seasons",
 )

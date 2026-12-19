@@ -68,7 +68,9 @@ class RedeemCodesTests(unittest.TestCase):
             json.dumps({"codes": [code, dict(code, expires_at=NOW.isoformat())]}),
             json.dumps({"codes": None}),
         ]
-        with patch.object(Path, "read_text", side_effect=snapshots):
+        # The live announcement cache is read through the same call; keep it out of this file-only check.
+        with patch.object(Path, "read_text", side_effect=snapshots), \
+                patch("module.game_info.coupon_feed.feed_records", return_value=[]):
             self.assertEqual(load_redeem_codes(now=NOW), ())
             self.assertEqual([row.code for row in load_redeem_codes(now=NOW)], ["EXAMPLE"])
             self.assertEqual(load_redeem_codes(now=NOW), ())
