@@ -701,7 +701,7 @@
       "Burnout": "Burnout Mode"
     },
     "NPCCombatCount": {
-      "name": "Arena Battle Count",
+      "name": "Battle Count",
       "help": "How many arena battles to fight per day (NPC or real opponents, see Opponent Type). Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
     }
   },

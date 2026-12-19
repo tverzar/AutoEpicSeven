@@ -700,7 +700,7 @@
         "help": "每日优先开启时按缺口分批，完成每日后继续剩余固定次数。原次数用完仍不足100活跃时，其他当天任务能补足就等，否则允许追加；追加仅使用现有资源。"
       },
       "en-US": {
-        "name": "Arena Battle Count",
+        "name": "Battle Count",
         "help": "How many arena battles to fight per day (NPC or real opponents, see Opponent Type). Daily priority splits runs at mission milestones, then resumes the remaining fixed allowance. If that allowance is exhausted below 100 activity, wait when other tasks today can fill the gap; otherwise add necessary runs using owned resources only."
       },
       "ja-JP": {
