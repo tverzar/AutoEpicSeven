@@ -1,3 +1,4 @@
+import module.config.server as server
 from module.base.button import ButtonWrapper
 from module.base.timer import Timer
 from module.config_alasio.dashboard_storage import dashboard_item
@@ -316,6 +317,9 @@ class CombatEntryMixin:
 
         timeout = Timer(self.COMBAT_PREPARE_TIMEOUT_SECONDS, count=90).start()
         grade_pending = Timer(self.COMBAT_GRADE_PENDING_SECONDS, count=0).clear()
+        # The grade rows show "Complete" or "Available" depending on the account, so the
+        # English client cannot rely on the row text. The rows keep fixed positions.
+        blind_click = Timer(3, count=6).start()
 
         while 1:
             if skip_first_screenshot:
@@ -340,4 +344,15 @@ class CombatEntryMixin:
             if self.appear_then_click(grade_button, interval=1):
                 grade_pending.reset()
                 timeout.reset()
+                continue
+
+            if (
+                server.lang == "global_en"
+                and blind_click.reached()
+                and self.match_template_luma(plan.stage_check, similarity=self.COMBAT_CHECK_SIMILARITY)
+            ):
+                logger.info(f"Combat: grade {grade_name} row not recognized, click its position")
+                self.device.click(grade_button)
+                blind_click.reset()
+                grade_pending.reset()
                 continue

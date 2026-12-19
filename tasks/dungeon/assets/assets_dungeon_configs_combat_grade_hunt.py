@@ -15,6 +15,13 @@ DIMENSIONAL = ButtonWrapper(
 )
 HELL = ButtonWrapper(
     name='HELL',
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/grade_hunt/HELL.png',
+        area=(782, 388, 872, 408),
+        search=(762, 368, 892, 428),
+        color=(82, 95, 109),
+        button=(782, 388, 872, 408),
+    ),
     share=Button(
         file='./assets/share/dungeon/configs/combat/grade_hunt/HELL.png',
         area=(782, 415, 806, 431),
@@ -25,6 +32,13 @@ HELL = ButtonWrapper(
 )
 HIGH = ButtonWrapper(
     name='HIGH',
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/grade_hunt/HIGH.png',
+        area=(782, 280, 880, 300),
+        search=(762, 260, 900, 320),
+        color=(86, 97, 108),
+        button=(782, 280, 880, 300),
+    ),
     share=Button(
         file='./assets/share/dungeon/configs/combat/grade_hunt/HIGH.png',
         area=(782, 307, 806, 323),
@@ -35,6 +49,13 @@ HIGH = ButtonWrapper(
 )
 MID = ButtonWrapper(
     name='MID',
+    global_en=Button(
+        file='./assets/global_en/dungeon/configs/combat/grade_hunt/MID.png',
+        area=(782, 172, 903, 192),
+        search=(762, 152, 923, 212),
+        color=(84, 95, 107),
+        button=(782, 172, 903, 192),
+    ),
     share=Button(
         file='./assets/share/dungeon/configs/combat/grade_hunt/MID.png',
         area=(782, 198, 806, 215),

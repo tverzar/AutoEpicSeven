@@ -14,6 +14,7 @@ server.set_lang('global_en')
 
 from module.ocr.ocr import Duration  # noqa: E402
 from tasks.dungeon.assets import assets_dungeon_configs_combat_entry as ENTRY  # noqa: E402
+from tasks.dungeon.assets import assets_dungeon_configs_combat_grade_hunt as HUNT_GRADES  # noqa: E402
 from tasks.dungeon.assets import assets_dungeon_fast_combat as FAST  # noqa: E402
 from tasks.dungeon.assets import assets_dungeon_repeat_battle as BATTLE  # noqa: E402
 from tasks.dungeon.assets import assets_dungeon_repeat_common as COMMON  # noqa: E402
@@ -30,6 +31,9 @@ SCREENS = (
     (ENTRY.SEASON_ENTRY, 'battle_normal', 'altar'),
     (ENTRY.HUNT_CHECK, 'hunt', 'altar'),
     (ENTRY.ALTER_CHECK, 'altar', 'hunt'),
+    (HUNT_GRADES.MID, 'hunt_grades', 'battle_normal'),
+    (HUNT_GRADES.HIGH, 'hunt_grades', 'battle_normal'),
+    (HUNT_GRADES.HELL, 'hunt_grades', 'battle_normal'),
     (FAST.FAST_COMBAT_RESULT_CLOSE, 'quick_result', 'bg_calculated'),
     (COMMON.REPEAT_COMBAT_MENU_CHECK, 'bg_menu', 'bg_running'),
     (COMMON.REPEAT_COMBAT_MENU_CHECK, 'bg_gear', 'hunt'),
@@ -82,6 +86,39 @@ class CombatScreenTests(unittest.TestCase):
         # An older config without the option keeps background battling on.
         task.task_config.Combat = SimpleNamespace()
         self.assertTrue(CombatRepeatMixin._use_background_battling(task))
+
+    def test_unrecognized_grade_row_is_clicked_by_position(self):
+        from unittest.mock import MagicMock, patch
+
+        import tasks.dungeon.entry as entry
+        from tasks.dungeon.plan import HUNT_PLAN
+
+        class Clock:
+            def __init__(self, limit=0, count=0):
+                self.limit = limit
+
+            def start(self):
+                return self
+
+            clear = reset = start
+
+            def started(self):
+                return False
+
+            def reached(self):
+                return self.limit == 3  # only the position fallback timer
+
+        task = MagicMock()
+        task._combat_grade.return_value = "Hell"
+        task._hunt_boss.return_value = "Wyvern"
+        prepared = iter([False, True])
+        task._is_prepare_page.side_effect = lambda: next(prepared)
+        task._handle_dungeon_additional.return_value = False
+        task.appear_then_click.return_value = False
+        task.match_template_luma.return_value = True
+        with patch.object(entry, "Timer", Clock):
+            self.assertTrue(entry.CombatEntryMixin._enter_prepare_page(task, HUNT_PLAN))
+        task.device.click.assert_called_once_with(HUNT_PLAN.grades["Hell"])
 
     def test_gear_settings_window_values(self):
         image = cv2.cvtColor(cv2.imread(str(FIXTURES / 'combat_gear_settings.png')), cv2.COLOR_BGR2RGB)
