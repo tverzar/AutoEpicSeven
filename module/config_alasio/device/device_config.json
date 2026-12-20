@@ -176,8 +176,8 @@
         "group": "AppUpdate",
         "arg": "Version",
         "dt": "static",
-        "value": "0.0.8",
-        "option": ["0.0.8"]
+        "value": "0.0.9",
+        "option": ["0.0.9"]
       },
       "Mode": {
         "task": "Alas",

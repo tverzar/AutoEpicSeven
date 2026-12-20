@@ -9,7 +9,7 @@ developed and tested for the English global client only.
 
 No Python, Git or Node.js needed. Windows x64.
 
-1. Download [AES-en-v0.0.8-x64.zip](https://github.com/tverzar/AutoEpicSeven/releases/download/AES-en-v0.0.8/AES-en-v0.0.8-x64.zip)
+1. Download [AES-en-v0.0.9-x64.zip](https://github.com/tverzar/AutoEpicSeven/releases/download/AES-en-v0.0.9/AES-en-v0.0.9-x64.zip)
    (about 900 MB), or see [all releases](https://github.com/tverzar/AutoEpicSeven/releases).
 2. Unzip it to a new folder.
 3. Run `toolkit\WebApp\AES.exe`.

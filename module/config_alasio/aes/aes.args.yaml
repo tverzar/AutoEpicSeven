@@ -25,7 +25,7 @@ Notifications:
 AppUpdate:
   args:
     Version:
-      value: 0.0.8
+      value: 0.0.9
       dt: static
     Mode:
       value: notify
