@@ -950,6 +950,7 @@ class CombatRepeatMixin(TaskConfigMixin):
         progress_read = False
         progress_retry = Timer(3, count=8).clear()
         finish_confirm = Timer(0.4, count=2).clear()
+        settle_attempts = 0
         missing_check_confirm = Timer(
             self.COMBAT_MISSING_CHECK_CONFIRM_SECONDS, count=2
         ).clear()
@@ -1055,6 +1056,11 @@ class CombatRepeatMixin(TaskConfigMixin):
             if stage == "settlement":
                 if self.appear_then_click(SETTLEMENT_SETTLE, interval=1):
                     logger.info("Combat: settle server repeat rewards")
+                    # The Calculate button sometimes ignores plain taps; after
+                    # every third tap add a short press.
+                    settle_attempts += 1
+                    if settle_attempts % 3 == 0:
+                        self.device.long_click(SETTLEMENT_SETTLE, duration=(0.25, 0.35))
                     timeout.reset()
                     continue
                 if self.appear(SETTLEMENT_PROCESSING):
